@@ -14,21 +14,21 @@
   <!-- Interactive Chapter HUD (hidden in print/PDF) -->
   <nav class="hud-top" aria-label="Deck chapters">
     <button class="hud-chap is-on" data-chapter="overview" data-goto="0">Overview</button>
-    <button class="hud-chap" data-chapter="game" data-goto="4">The Game</button>
-    <button class="hud-chap" data-chapter="collectibility" data-goto="9">Collectibility</button>
-    <button class="hud-chap" data-chapter="products" data-goto="11">Products &amp; KS</button>
-    <button class="hud-chap" data-chapter="gtm" data-goto="15">GTM &amp; OP</button>
-    <button class="hud-chap" data-chapter="deal" data-goto="17">Deal &amp; Team</button>
+    <button class="hud-chap" data-chapter="market" data-goto="2">Market Proof</button>
+    <button class="hud-chap" data-chapter="game" data-goto="4">Art &amp; Gameplay</button>
+    <button class="hud-chap" data-chapter="products" data-goto="8">Products &amp; Roadmap</button>
+    <button class="hud-chap" data-chapter="op" data-goto="11">Organized Play</button>
+    <button class="hud-chap" data-chapter="deal" data-goto="13">Partnership</button>
   </nav>
 
   <div class="hud-bottom" role="toolbar" aria-label="Slide controls">
     <button class="hud-btn" id="btnPrev" title="Previous slide (Left Arrow)">&#8592;</button>
-    <span class="hud-counter" id="hudCounter">01 / 20</span>
+    <span class="hud-counter" id="hudCounter">01 / 15</span>
     <button class="hud-btn" id="btnNext" title="Next slide (Right Arrow / Space)">&#8594;</button>
     <button class="hud-btn" id="btnGrid" title="Slide Overview (G)">Grid</button>
     <button class="hud-btn" id="btnFs" title="Fullscreen (F)">Full</button>
   </div>
-  <div class="hud-progress" id="hudProgress" style="width: 5%;"></div>
+  <div class="hud-progress" id="hudProgress" style="width: 6.67%;"></div>
 
   <!-- Slide Overview Modal -->
   <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Slide overview">
@@ -43,1199 +43,906 @@
     <div class="deck-stage" id="deckStage">
 
       <!-- ================================================================
-           SLIDE 01: EXPLOSIVE HERO COVER
+           SLIDE 01: COVER (STUDIO AUTHORITY · OFFICIAL RE-LOGIC KEY ART & LOGO)
            ================================================================ -->
       <section class="slide slide--fullbleed is-active" data-chapter="overview" data-title="Cover: Terraria Trading Card Game">
-        <img class="cover-bg" src="assets/hero-vista.jpg" alt="Terraria radiant vertical biome panorama from sunlit floating islands to bioluminescent caverns and magma underworld" />
+        <img class="cover-bg" src="assets/relogic-world-hero.jpg" alt="Official Re-Logic Terraria illustrated world panorama" />
         <div class="cover-scrim"></div>
-        <div class="cover-content">
-          <div style="display:flex; flex-direction:column; align-items:flex-start;">
-            <div class="cover-pill">Confidential Licensing Proposal · 100% Illustrated Fantasy Art</div>
-            <h1 class="cover-title">
-              TERRARIA
-              <span>TRADING CARD GAME</span>
-            </h1>
-            <div class="cover-set">SET 1: BEFORE THE WALL</div>
-            <p class="cover-lead">
-              An original, high-velocity 1v1 trading card game engineered around Terraria's iconic loop: dig deeper, craft gear, survive the night, and conquer colossal bosses. Zero pixel art. Zero overlap with the cooperative board game.
-            </p>
-            <div class="cover-meta-row">
-              <div class="cover-logo-box">
-                <img src="assets/rag-logo.png" alt="Royal Authority Games LLC" />
-              </div>
-              <div class="cover-prep">
-                <strong>Prepared for Re-Logic &amp; Bits + Pixels</strong><br />
-                Ted "Loki" Murphy &amp; Andrew "Redigit" Spinks<br />
-                Royal Authority Games LLC · info@royalauthoritygames.com
-              </div>
-            </div>
+        <div class="cover-inner">
+          <img class="cover-terraria-logo" src="assets/terraria-logo.png" alt="Official Terraria Logo (Re-Logic)" />
+          <div class="cover-rule-band">
+            <h1 class="cover-tcg-title">TRADING CARD GAME</h1>
+            <div class="cover-set-tag">Set 1: Before the Wall · Licensing Proposal for Re-Logic &amp; Bits + Pixels</div>
           </div>
-
-          <div class="cover-fan" aria-label="Sample Set 1 Concept Cards">
-            <div class="tcg-card tcg-card--emerald fan-left">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head">
-                  <span class="tcg-card-name">The Guide, Keeper of Lore</span>
-                  <span class="tcg-card-cost">2 · D1</span>
-                </div>
-                <div class="tcg-card-art"><img src="assets/card-guide-forest.jpg" alt="The Guide" /></div>
-                <div class="tcg-card-type"><span>Town NPC · Neutral</span><span>PROMO</span></div>
-                <div class="tcg-card-box">
-                  <div><b>Daylight Counsel:</b> Exhaust during Day to look at top 3 cards and draw 1 Gear or Biome.</div>
-                  <div class="tcg-card-stats"><span>ARMOR 1</span><span>0 PWR / 4 HP</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="tcg-card tcg-card--crimson fan-center">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head">
-                  <span class="tcg-card-name">Wall of Flesh</span>
-                  <span class="tcg-card-cost">8 · D4</span>
-                </div>
-                <div class="tcg-card-art"><img src="assets/card-wall-flesh.jpg" alt="Wall of Flesh" /></div>
-                <div class="tcg-card-type"><span>Unique Boss · Underworld</span><span>MYTHIC</span></div>
-                <div class="tcg-card-box">
-                  <div><b>Armor 2.</b> On entry, <b>Summon 3</b> 2/1 The Hungry tokens. <b>Hardmode Breach:</b> Survive 2 Cycle Steps to win.</div>
-                  <div class="tcg-card-stats"><span>ARMOR 2</span><span>8 PWR / 12 HP</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="tcg-card tcg-card--violet fan-right">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head">
-                  <span class="tcg-card-name">Eye of Cthulhu</span>
-                  <span class="tcg-card-cost">5 · D2</span>
-                </div>
-                <div class="tcg-card-art"><img src="assets/card-eye-cthulhu.jpg" alt="Eye of Cthulhu" /></div>
-                <div class="tcg-card-type"><span>Unique Boss · Nightfall</span><span>MYTHIC</span></div>
-                <div class="tcg-card-box">
-                  <div><b>Nightfall:</b> Costs 2 less during Night. <b>Enrage (Half HP):</b> +3 Power and First Strike.</div>
-                  <div class="tcg-card-stats"><span>NIGHTFALL</span><span>5 PWR / 8 HP</span></div>
-                </div>
-              </div>
+          <div class="cover-publisher-row">
+            <img src="assets/rag-logo.png" alt="Royal Authority Games LLC" />
+            <div class="cover-publisher-text">
+              <strong>Royal Authority Games LLC</strong><br />
+              Prepared for Ted "Loki" Murphy, Andrew "Redigit" Spinks &amp; Bits + Pixels
             </div>
           </div>
         </div>
-        <div class="concept-stamp">CONCEPT ART · NOT FOR COMMERCIAL USE OR RESALE</div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 02: BIG-NUMBER EDITORIAL PROOF
-           ================================================================ -->
-      <section class="slide biome-surface" data-chapter="overview" data-title="Executive Summary &amp; Verified Proof">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>01 · Executive Summary</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">An Unclaimed Category on a <span class="t-gold">70-Million-Unit</span> Icon</h2>
-        <p class="slide-sub">Terraria's tabletop audience is already verified on Kickstarter, yet the recurring competitive trading card game category sits completely open.</p>
-
-        <div class="slide-body">
-          <div class="mega-stats">
-            <div class="mega-stat">
-              <div class="mega-num t-emerald">70M+</div>
-              <div class="mega-label">Copies Sold</div>
-              <div class="mega-desc">Verified May 2026 Re-Logic 15th Anniversary Steam News report (39.6M PC, 19.7M Mobile, 10.7M Console).</div>
-            </div>
-            <div class="mega-stat mega-stat--gold">
-              <div class="mega-num t-gold">461K</div>
-              <div class="mega-label">Daily PC Players</div>
-              <div class="mega-desc">Peaking at 1.4M daily players with 12.3M tModLoader downloads, proving active multi-generation passion.</div>
-            </div>
-            <div class="mega-stat mega-stat--violet">
-              <div class="mega-num t-violet">$2.08M</div>
-              <div class="mega-label">Board Game Proof</div>
-              <div class="mega-desc">Paper Fort Games raised £1,632,154 from 15,237 backers and finished Kickstarter fulfillment in April 2026.</div>
-            </div>
-            <div class="mega-stat mega-stat--ember">
-              <div class="mega-num t-ember">ZERO</div>
-              <div class="mega-label">Active Tabletop TCG</div>
-              <div class="mega-desc">Clean, uncontested category for a competitive 1v1 collectible TCG with recurring retail velocity.</div>
-            </div>
-          </div>
-
-          <div class="thesis-band">
-            <div class="thesis-item">
-              <span class="thesis-tag" style="background: rgba(16,185,129,0.20); color: #6EE7B7;">Creative Standard</span>
-              <h3>100% Illustrated, Zero Pixel Art</h3>
-              <p>Honoring Re-Logic's verified tabletop creative rule from slide one, every card, boss showcase, and box features luminous hand-painted fantasy artwork approved by your team.</p>
-            </div>
-            <div class="thesis-item">
-              <span class="thesis-tag" style="background: rgba(6,182,212,0.20); color: #7DD3FC;">Two-Phase Engine</span>
-              <h3>Kickstarter MSRP to 40% Wholesale</h3>
-              <p>Validate demand upfront via Kickstarter (full MSRP, collector bundles, deep add-ons) before scaling into Tier-1 hobby distributors and local game stores at 40% of MSRP.</p>
-            </div>
-            <div class="thesis-item">
-              <span class="thesis-tag" style="background: rgba(245,184,61,0.22); color: #FFE07D;">Licensor Upside</span>
-              <h3>10.0% Minimum Royalty · $212K+</h3>
-              <p>Every licensing tier starts at 10.0% on net wholesale with milestone-aligned MGs, projecting $212,464 in 24-month Re-Logic royalties (6.07x MG) under our conservative base case.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">02 / 20</span>
+        <div class="cover-art-note">
+          <strong>Art Direction Note:</strong> Official artwork from <em>Terraria: The Board Game</em> (Paper Fort Games, illustrated by George Doutsiopoulos) and official Re-Logic key art are used throughout this concept pitch as visual references. Royal Authority Games will commission 100% original, Re-Logic-approved illustrated fantasy artwork for every card and package.
         </div>
       </section>
 
       <!-- ================================================================
-           SLIDE 03: DIAGONAL SLASH SPLIT — WHY TERRARIA WINS
+           SLIDE 02: THE PARTNERSHIP & ASK (MIRRORS OUR STUDIO BENCHMARK)
            ================================================================ -->
-      <section class="slide biome-ivory slash-slide" data-chapter="overview" data-title="Why Terraria Wins the TCG Category">
-        <div class="slash-left">
-          <div class="slide-top" style="margin-bottom: 18px;">
-            <div class="kicker"><span class="kicker-dot"></span>02 · Strategic Fit</div>
-            <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+      <section class="slide" data-chapter="overview" data-title="The Partnership & Ask">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
+
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">01 · Executive Overview</div>
+            <h2 class="slide-title">The Partnership <span class="gold">&amp; Ask</span></h2>
+            <p class="slide-sub">A competitive and collectible 1v1 trading card game that brings Terraria's iconic progression to local game stores worldwide.</p>
           </div>
-          <h2 class="slide-title" style="font-size: 58px;">Indie-to-Indie Fit.<br /><span class="t-emerald">Zero Overlap.</span></h2>
-          <p class="slide-sub" style="margin-bottom: 24px;">Paper Fort Games proved Terraria fans buy physical tabletop products. A competitive 1v1 TCG captures a completely distinct, recurring retail loop.</p>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
 
-          <ul class="clean-list" style="gap: 16px;">
-            <li><strong>Clean Category Separation:</strong> Cooperative board game vs. head-to-head 1v1 competitive TCG built for deckbuilding, 3-pack booster drafting, and weekly store leagues.</li>
-            <li><strong>Ideal Market Timing:</strong> Paper Fort finished Kickstarter fulfillment in April 2026 and moved to <em>Cult of the Lamb</em>, leaving a warm, fulfilled tabletop audience with zero campaign collision.</li>
-            <li><strong>571+ Weapons &amp; 373+ Enemies:</strong> Over 52,000 official wiki pages fuel years of authentic expansion sets from Pre-Hardmode through Moon Lord.</li>
-            <li><strong>Dedicated Indie Execution:</strong> Re-Logic's 11-person studio pairs naturally with a nimble, fan-first TCG publisher that protects brand craft at every approval gate.</li>
-          </ul>
+        <div class="ask-layout">
+          <div class="ask-grid">
+            <div class="parchment-card">
+              <h3 class="accent-crimson">What We Ask</h3>
+              <p>A dedicated trading card game license to design, illustrate, publish, and distribute an original competitive 1v1 <strong>Terraria Trading Card Game</strong>, beginning with <em>Set 1: Before the Wall</em> and scaling through quarterly expansions.</p>
+            </div>
+            <div class="parchment-card">
+              <h3 class="accent-crimson">What We Build</h3>
+              <p>Booster packs, 24-pack booster displays, ready-to-play starter decks, a collector launch box, seasonal Organized Play promo kits, and licensed tabletop accessories (playmats, sleeves, deck boxes, and binders).</p>
+            </div>
+            <div class="parchment-card">
+              <h3 class="accent-emerald">How It Runs</h3>
+              <p>A clean two-phase launch: community-backed Kickstarter debut followed by Tier-1 hobby distribution into hundreds of local game stores, supported by weekly store play and an annual championship ladder.</p>
+            </div>
+            <div class="parchment-card">
+              <h3 class="accent-emerald">What Re-Logic Gets</h3>
+              <p>Year-round physical tabletop visibility, a <strong>10.0% royalty on net wholesale</strong>, full creative approval over every card and box, and zero overlap with Paper Fort Games' cooperative board game.</p>
+            </div>
+          </div>
 
-          <div class="slide-foot" style="margin-top: auto;">
-            <span>Royal Authority Games LLC · Clean Category Carve-Out</span>
-            <span class="pg">03 / 20</span>
+          <div class="floating-box-wrap">
+            <img src="assets/pfg-box-angled.png" alt="Terraria: The Board Game official box art by Paper Fort Games" />
+            <div class="floating-box-cap">Visual Ref: Terraria: The Board Game (Paper Fort Games)</div>
           </div>
         </div>
 
-        <div class="slash-right">
-          <img src="assets/card-guide-forest.jpg" alt="The Guide holding lantern and glowing crystal compass surrounded by blue slimes in sunlit forest" />
-          <div class="slash-right-overlay">
-            <div class="slash-quote">Recurring Booster Velocity.<br />Year-Round Store Play.</div>
-            <div class="slash-quote-sub">100% original game engine built exclusively for Terraria.</div>
-          </div>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Visual Reference: Official box photography from <em>Terraria: The Board Game</em> (Paper Fort Games / George Doutsiopoulos) &amp; Re-Logic Steam key art.</span>
+          <span class="slide-num">02 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 04: FULL-BLEED 4-PILLAR ART SHOWCASE
+           SLIDE 03: WHY TERRARIA, WHY NOW
            ================================================================ -->
-      <section class="slide biome-cavern" data-chapter="overview" data-title="Creative Promise: 100% Illustrated Art">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>03 · Visual Direction</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">100% Luminous Fantasy Art. <span class="t-gold">Zero Pixel Art.</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Translating Terraria's iconic world into vibrant, kinetic painted illustration across 126 Set 1 artworks (18 pre-Kickstarter showcase + 108 backer-funded).</p>
+      <section class="slide" data-chapter="market" data-title="Why Terraria, Why Now">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div class="art-strip-4">
-            <div class="art-pillar art-pillar--emerald">
-              <img src="assets/card-guide-forest.jpg" alt="Surface Forest Guide" />
-              <div class="art-pillar-cap">
-                <strong>Surface &amp; Town NPCs</strong>
-                <span>Golden Sunrise · Emerald Canopy · Slimes</span>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">02 · Brand &amp; Category Fit</div>
+            <h2 class="slide-title">Why <span class="gold">Terraria</span>, Why Now</h2>
+            <p class="slide-sub">One of the best-selling video games in history has deep lore, iconic bosses, and an untouched competitive TCG lane.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
+
+        <div class="grid-4" style="margin-bottom: 22px;">
+          <div class="obsidian-card" style="text-align:center;">
+            <div class="stat-num">60M+</div>
+            <div class="stat-label">Copies Sold Globally</div>
+            <p>Top-10 best-selling video game of all time with enduring multi-platform reach across PC, console, and mobile.</p>
+          </div>
+          <div class="obsidian-card" style="text-align:center;">
+            <div class="stat-num">97%</div>
+            <div class="stat-label">Overwhelmingly Positive</div>
+            <p>Over one million Steam reviews and one of the most loyal, vocal, and creator-driven fanbases in gaming.</p>
+          </div>
+          <div class="obsidian-card" style="text-align:center;">
+            <div class="stat-num">400+</div>
+            <div class="stat-label">Enemies, Bosses &amp; Biomes</div>
+            <p>Built-in multi-year set depth from Pre-Hardmode caverns to Hardmode Mechanical Bosses and the Moon Lord.</p>
+          </div>
+          <div class="obsidian-card" style="text-align:center;">
+            <div class="stat-num">ZERO</div>
+            <div class="stat-label">Category Overlap</div>
+            <p>Competitive 1v1 collectible TCG complements Paper Fort Games' cooperative board game without competing for the same shelf.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="flex: 1;">
+          <div class="parchment-card">
+            <div class="parchment-kicker">Natural TCG Loop</div>
+            <h3 class="accent-emerald">Built for Card Strategy</h3>
+            <p>Terraria's core gameplay loop (mine deeper, craft stronger gear, survive Nightfall, and summon escalating bosses) translates effortlessly into a fast, intuitive 1v1 trading card duel.</p>
+          </div>
+          <div class="parchment-card">
+            <div class="parchment-kicker">Collector Depth</div>
+            <h3 class="accent-gold">Unforgettable Iconic Cast</h3>
+            <p>From the Eye of Cthulhu and Wall of Flesh to Night's Edge, The Guide, and The Hallow, players already carry deep emotional attachment to Terraria's bosses, weapons, and biomes.</p>
+          </div>
+          <div class="parchment-card">
+            <div class="parchment-kicker">Category Momentum</div>
+            <h3 class="accent-crimson">Licensed TCGs Are Surging</h3>
+            <p>Local game stores are actively expanding shelf space for recognizable gaming IPs that bring younger, cross-generational video game fans into physical hobby retail.</p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span class="credit">Source: Re-Logic / Steam public milestone data. Background: Official Re-Logic Terraria Steam Library key art.</span>
+          <span class="slide-num">03 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 04: CROWDFUNDING & LICENSED TCG BOOM (MARKET PROOF, ZERO TIERS)
+           ================================================================ -->
+      <section class="slide" data-chapter="market" data-title="Crowdfunding & Licensed TCG Proof">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
+
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">03 · Market &amp; Crowdfunding Validation</div>
+            <h2 class="slide-title">Proven Demand on <span class="gold">Kickstarter</span></h2>
+            <p class="slide-sub">Terraria's fanbase already proved it backs physical tabletop adaptations, and licensed TCG Kickstarters are breaking all-time records.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
+
+        <div class="grid-2" style="flex: 1; align-items: stretch;">
+          <!-- Left: Terraria Board Game Proof -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div><span class="section-pill section-pill--emerald">Terraria Tabletop Proof</span></div>
+            <div class="art-frame" style="height: 280px;">
+              <img src="assets/pfg-banner-wide.jpg" alt="Paper Fort Games Terraria: The Board Game official campaign banner" />
+              <div class="art-caption">
+                <span>Terraria: The Board Game (Paper Fort Games)</span>
+                <span class="src">Official Press Banner</span>
               </div>
             </div>
-            <div class="art-pillar art-pillar--violet">
-              <img src="assets/card-nights-edge.jpg" alt="Night's Edge Cavern Action" />
-              <div class="art-pillar-cap">
-                <strong>Cavern Craft &amp; Action</strong>
-                <span>Arcane Violet · Cyan &amp; Gold Crystals</span>
-              </div>
+            <div class="parchment-card" style="flex:1;">
+              <div class="parchment-kicker">Verified Kickstarter Campaign · June 2024</div>
+              <h3 class="accent-emerald">£1,632,154 (~$2.08M USD) · 15,237 Backers</h3>
+              <p>Paper Fort Games proved Terraria's digital audience converts enthusiastically into physical tabletop buyers, funding in hours and delivering worldwide. A competitive 1v1 TCG unlocks repeat booster purchases and weekly local game store play alongside the cooperative board game.</p>
             </div>
-            <div class="art-pillar art-pillar--crimson">
-              <img src="assets/card-eye-cthulhu.jpg" alt="Eye of Cthulhu Blood Moon" />
-              <div class="art-pillar-cap">
-                <strong>Nightfall Boss Encounters</strong>
-                <span>Blood Moon · Electric Indigo Chiaroscuro</span>
+          </div>
+
+          <!-- Right: Verified TCG Kickstarter Blockbusters -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div><span class="section-pill section-pill--gold">Verified TCG Kickstarter Blockbusters</span></div>
+
+            <div class="comp-row comp-row--highlight">
+              <div class="comp-top">
+                <div>
+                  <div class="comp-name">Cyberpunk TCG <span class="comp-meta">· Weird Co. / CD Projekt Red (Apr 2026)</span></div>
+                  <div class="comp-meta">47,676 backers · #1 most-funded tabletop game in Kickstarter history</div>
+                </div>
+                <div class="comp-amount">$26.95M</div>
               </div>
+              <div class="comp-bar-track"><div class="comp-bar-fill comp-bar-fill--emerald" style="width: 100%;"></div></div>
             </div>
-            <div class="art-pillar art-pillar--ember">
-              <img src="assets/card-wall-flesh.jpg" alt="Wall of Flesh Magma Climax" />
-              <div class="art-pillar-cap">
-                <strong>Underworld Capstone</strong>
-                <span>Molten Magma · Blazing Laser Climax</span>
+
+            <div class="comp-row">
+              <div class="comp-top">
+                <div>
+                  <div class="comp-name">Altered TCG <span class="comp-meta">· Equinox (Feb 2024)</span></div>
+                  <div class="comp-meta">14,997 backers · €6,213,305 pledged · Launched globally with Asmodee</div>
+                </div>
+                <div class="comp-amount">$6.73M</div>
               </div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width: 56%;"></div></div>
+            </div>
+
+            <div class="comp-row">
+              <div class="comp-top">
+                <div>
+                  <div class="comp-name">Sorcery: Contested Realm <span class="comp-meta">· Erik's Curiosa (2022)</span></div>
+                  <div class="comp-meta">6,456 backers · NZ$5,784,804 pledged · Hand-painted fantasy TCG</div>
+                </div>
+                <div class="comp-amount">$3.53M+</div>
+              </div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width: 36%;"></div></div>
+            </div>
+
+            <div class="comp-row">
+              <div class="comp-top">
+                <div>
+                  <div class="comp-name">Terraria: The Board Game <span class="comp-meta">· Paper Fort Games (Jun 2024)</span></div>
+                  <div class="comp-meta">15,237 backers · £1,632,154 pledged · Direct Terraria fanbase proof</div>
+                </div>
+                <div class="comp-amount">$2.08M</div>
+              </div>
+              <div class="comp-bar-track"><div class="comp-bar-fill comp-bar-fill--emerald" style="width: 26%;"></div></div>
+            </div>
+
+            <div class="comp-row">
+              <div class="comp-top">
+                <div>
+                  <div class="comp-name">Elestrals TCG <span class="comp-meta">· Elestrals (Dec 2022)</span></div>
+                  <div class="comp-meta">7,530 backers · Creator-driven debut into national hobby retail</div>
+                </div>
+                <div class="comp-amount">$1.47M</div>
+              </div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width: 20%;"></div></div>
             </div>
           </div>
         </div>
 
-        <div class="slide-foot" style="margin-top: 16px;">
-          <span>CONCEPT ART · NOT FOR COMMERCIAL USE OR RESALE · 10-Business-Day Re-Logic Approval SLA</span>
-          <span class="pg">04 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Sources: Kickstarter public campaign totals &amp; ICv2 reporting (2022 to 2026). Banner: Paper Fort Games official press release.</span>
+          <span class="slide-num">04 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 05: SECTION DIVIDER — THE GAME ENGINE
+           SLIDE 05: VISUAL DIRECTION — 100% ILLUSTRATED FANTASY (REAL OFFICIAL ART)
            ================================================================ -->
-      <section class="slide slide--fullbleed" data-chapter="game" data-title="Section: The Game Engine">
-        <img class="divider-bg" src="assets/card-nights-edge.jpg" alt="Hero mid-leap slashing with electric violet Night's Edge in crystal cavern" style="object-position: center 28%;" />
-        <div class="divider-scrim"></div>
-        <div class="divider-inner">
-          <div class="divider-num">PART 01 · ORIGINAL 1V1 ENGINE</div>
-          <h2 class="divider-title">DIG. CRAFT.<br /><span class="t-gold">SURVIVE THE NIGHT.</span></h2>
-          <p class="divider-lead">
-            A purpose-built 1v1 trading card game engine where Terraria's signature systems drive every turn: 50-card decks, 20-Heart Terrarian Heroes, zero mana screw, vertical Depth progression, and alternating Day/Night combat in crisp 15 to 20 minute matches.
-          </p>
-        </div>
-      </section>
+      <section class="slide" data-chapter="game" data-title="Art Direction: 100% Illustrated Fantasy">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-      <!-- ================================================================
-           SLIDE 06: VERTICAL DEPTH DIAL & CORE MECHANICS
-           ================================================================ -->
-      <section class="slide biome-cavern" data-chapter="game" data-title="Core Mechanics: Depth Dial, Mine &amp; Day/Night">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>04 · Core Engine</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Three IP-Native Systems Drive <span class="t-cyan">Every Turn</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Learnable in five minutes, deeply tactical for tournament play, and unmistakably Terraria from Turn 1 to endgame.</p>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">04 · Visual Identity &amp; Creative Promise</div>
+            <h2 class="slide-title">100% Illustrated Fantasy, <span class="gold">Zero Pixel Art</span></h2>
+            <p class="slide-sub">Paper Fort Games proved how extraordinary Terraria looks when translated into hand-illustrated tabletop fantasy art under Re-Logic's guidance.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
 
-        <div class="slide-body">
-          <div class="mech-grid">
-            <div class="depth-column">
-              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bright);">Vertical Exploration · The Depth Dial (Pay 2 Ore or Trigger Dig)</div>
-              <div class="depth-tier depth-tier--1">
-                <div class="depth-num"><span>LAYER 01</span>DEPTH 1</div>
-                <div class="depth-copy"><strong>Surface Forest:</strong> Copper &amp; Wood starter gear, Town NPCs, Slimes, and early Ore Veins.</div>
-              </div>
-              <div class="depth-tier depth-tier--2">
-                <div class="depth-num"><span>LAYER 02</span>DEPTH 2</div>
-                <div class="depth-copy"><strong>Underground:</strong> Iron &amp; Gold gear, Biomes (Jungle, Corruption), and first Nightfall Bosses like <em>Eye of Cthulhu</em>.</div>
-              </div>
-              <div class="depth-tier depth-tier--3">
-                <div class="depth-num"><span>LAYER 03</span>DEPTH 3</div>
-                <div class="depth-copy"><strong>Crystal Caverns:</strong> Crafted Mythic weapons like <em>Night's Edge</em>, Dungeon traps, and <em>Skeletron</em>.</div>
-              </div>
-              <div class="depth-tier depth-tier--4">
-                <div class="depth-num"><span>LAYER 04</span>DEPTH 4</div>
-                <div class="depth-copy"><strong>Molten Underworld:</strong> Endgame Molten Gear and the Set 1 capstone win-clock, <em>Wall of Flesh</em>.</div>
-              </div>
+        <div class="grid-3" style="flex: 1; margin-bottom: 18px;">
+          <div class="art-frame">
+            <img src="assets/pfg-box-front.jpg" alt="Terraria: The Board Game official cover art by George Doutsiopoulos" />
+            <div class="art-caption">
+              <span>Iconic Hero &amp; Boss Key Art</span>
+              <span class="src">Paper Fort Games</span>
             </div>
-
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-              <div class="mech-band mech-band--emerald" style="flex: 1;">
-                <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--emerald-bright); text-transform: uppercase; margin-bottom: 4px;">Zero Mana Screw</div>
-                <h3>The Mine &amp; Ore Veins</h3>
-                <ul class="clean-list">
-                  <li><strong>Any Card Mines Face-Down:</strong> Generates 1 Universal Ore so players never lose to unplayable hands.</li>
-                  <li><strong>Vein Cards Mine Face-Up:</strong> Generate 1 Ore + 1 Class Affinity (Melee, Ranged, Magic, or Summoner).</li>
-                  <li><strong>Player 2 Mana Crystal Token:</strong> Single-use +1 Ore token neutralizes first-player tempo advantage.</li>
-                </ul>
-              </div>
-
-              <div class="mech-band mech-band--gold" style="flex: 1;">
-                <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold-bright); text-transform: uppercase; margin-bottom: 4px;">Alternating Tempo Rhythm</div>
-                <h3>The Shared Day / Night Token</h3>
-                <ul class="clean-list">
-                  <li><strong>Day Rounds:</strong> Town NPCs (Guide, Merchant, Nurse, Goblin Tinkerer) activate bonuses and Crafting costs drop.</li>
-                  <li><strong>Night Rounds:</strong> <strong>Nightfall</strong> triggers fire, nocturnal threats surge, and Bosses enter at steep discounts.</li>
-                  <li><strong>Tactical Swings:</strong> Cards like <em>Suspicious Looking Eye</em> force Night early to ambush unprepared boards.</li>
-                </ul>
-              </div>
+          </div>
+          <div class="art-frame">
+            <img src="assets/pfg-world-biomes.jpg" alt="Terraria: The Board Game illustrated modular biome tiles" />
+            <div class="art-caption">
+              <span>Vivid Vertical Biome Contrast</span>
+              <span class="src">Paper Fort Games</span>
+            </div>
+          </div>
+          <div class="art-frame">
+            <img src="assets/pfg-playmat.jpg" alt="Terraria: The Board Game official Surface and Underworld playmat art" />
+            <div class="art-caption">
+              <span>Surface-to-Underworld Atmosphere</span>
+              <span class="src">Paper Fort Games</span>
             </div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">06 / 20</span>
+        <div class="parchment-card" style="padding: 16px 24px;">
+          <p><strong>Our Creative Commitment to Re-Logic:</strong> Every card, booster box, and playmat in the <em>Terraria Trading Card Game</em> will be commissioned from vetted human fantasy illustrators with full Re-Logic art-direction approval at sketch, color, and final print stages. No pixel-art screenshots, no shortcuts, and a distinct illustrated card style that stands proudly beside Paper Fort Games' board game.</p>
         </div>
+
+        <footer class="slide-footer">
+          <span class="credit">Visual References: Official artwork from <em>Terraria: The Board Game</em> (Paper Fort Games, illustrated by George Doutsiopoulos, approved by Re-Logic).</span>
+          <span class="slide-num">05 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 07: HOLOGRAPHIC CARD ANATOMY
+           SLIDE 06: CORE GAMEPLAY — DEPTH DIAL & DAY/NIGHT CYCLE
            ================================================================ -->
-      <section class="slide biome-hallow" data-chapter="game" data-title="Anatomy of a Terraria Card">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>05 · Card Frame Architecture</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Engineered for <span class="t-gold">Instant Table Readability</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Prismatic metallic frames, high-contrast cost emblems, and bold rules typography built for timed tournament play.</p>
+      <section class="slide" data-chapter="game" data-title="Core Gameplay: Depth & Day/Night">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div class="anatomy-grid">
-            <div class="callout-stack">
-              <div class="callout-row" style="border-left-color: var(--emerald);">
-                <h4><span class="callout-badge" style="background: var(--emerald);">1</span>Ore Cost, Class &amp; Depth</h4>
-                <p>Top-right emblem displays Total Ore, Class Affinity pip, and minimum Depth Dial tier (D1 to D4) at a glance.</p>
-              </div>
-              <div class="callout-row" style="border-left-color: var(--cyan);">
-                <h4><span class="callout-badge" style="background: var(--cyan);">2</span>Kinetic Painted Art Canvas</h4>
-                <p>Expanded art window spotlights Re-Logic approved fantasy action illustration with zero sprite reuse.</p>
-              </div>
-              <div class="callout-row" style="border-left-color: var(--violet);">
-                <h4><span class="callout-badge" style="background: var(--violet); color: #fff;">3</span>Class Border Identity</h4>
-                <p>Distinct metallic trims: Crimson (Melee), Emerald (Ranged), Sapphire (Magic), Amethyst (Summoner), Gold (Mythic).</p>
-              </div>
-            </div>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">05 · Original Game Engine</div>
+            <h2 class="slide-title">Dig Deeper. Survive the Night. <span class="gold">Slay the Boss.</span></h2>
+            <p class="slide-sub">A fast, 20-minute 1v1 duel built around two signature Terraria mechanics that eliminate mana-screw and reward tactical timing.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
 
-            <div style="display: flex; justify-content: center;">
-              <div class="tcg-card tcg-card--gold interactive-tilt" style="width: 340px; height: 492px; padding: 11px;">
-                <div class="tcg-card-inner">
-                  <div class="tcg-card-head" style="padding: 8px 11px;">
-                    <span class="tcg-card-name" style="font-size: 15px;">Night's Edge</span>
-                    <span class="tcg-card-cost" style="font-size: 12px;">6 ORE · 2M · D3</span>
-                  </div>
-                  <div class="tcg-card-art"><img src="assets/card-nights-edge.jpg" alt="Night's Edge Mythic Weapon" /></div>
-                  <div class="tcg-card-type" style="padding: 6px 11px; font-size: 10.5px;">
-                    <span>Gear: Weapon · Melee</span>
-                    <span>MYTHIC #032/120</span>
-                  </div>
-                  <div class="tcg-card-box" style="padding: 10px 12px; font-size: 12px; min-height: 106px;">
-                    <div><b>Craft 3 Ore</b> <em>(Sacrifice any Weapon with cost 3+)</em></div>
-                    <div style="margin-top: 5px;">Equipped Terrarian has <b>5 Attack Power</b>. When your Terrarian attacks, deal 2 damage to up to one opposing Ally or Boss.</div>
-                    <div class="tcg-card-stats" style="font-size: 11px;"><span>MELEE CAPSTONE</span><span>+5 ATK PWR</span></div>
-                  </div>
+        <div class="grid-2" style="flex: 1; align-items: stretch;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="depth-stack">
+              <div class="depth-step">
+                <div class="depth-badge">Depth 1</div>
+                <div>
+                  <h4>Surface Forest</h4>
+                  <p>Recruit Town NPCs, gather starter ore, and establish early board presence.</p>
+                </div>
+              </div>
+              <div class="depth-step depth-step--2">
+                <div class="depth-badge">Depth 2</div>
+                <div>
+                  <h4>Underground</h4>
+                  <p>Craft tier-2 weapons and armor; unlock early Nightfall bosses like Eye of Cthulhu.</p>
+                </div>
+              </div>
+              <div class="depth-step depth-step--3">
+                <div class="depth-badge">Depth 3</div>
+                <div>
+                  <h4>Glowing Cavern &amp; Dungeon</h4>
+                  <p>Deploy class-defining combos, biome shifts, and mid-game power spikes.</p>
+                </div>
+              </div>
+              <div class="depth-step depth-step--4">
+                <div class="depth-badge">Depth 4</div>
+                <div>
+                  <h4>The Underworld</h4>
+                  <p>Unleash mythic weapons like Night's Edge and summon the Wall of Flesh to close the match.</p>
                 </div>
               </div>
             </div>
 
-            <div class="callout-stack">
-              <div class="callout-row" style="border-left-color: var(--gold);">
-                <h4><span class="callout-badge">4</span>Craft Upgrade Path</h4>
-                <p><strong>Craft</strong> lets starter Copper and Iron gear forge straight into endgame Mythics like <em>Night's Edge</em>.</p>
+            <div class="parchment-card" style="padding: 15px 20px;">
+              <h3 class="accent-gold" style="margin-bottom:6px; font-size:15px;">The Day / Night Cycle</h3>
+              <p style="font-size:13.5px;">Every two turns the arena shifts between <strong>Day</strong> (boosting Town NPCs, crafting, and healing) and <strong>Night</strong> (triggering <em>Nightfall</em> cost discounts and boss ambushes). Players duel from 25 Life to 0, or achieve an alternate boss victory.</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="art-frame art-frame--light art-frame--contain" style="flex: 1;">
+              <img src="assets/pfg-player-board.jpg" alt="Terraria: The Board Game player board, gear slots, and illustrated cards" />
+              <div class="art-caption">
+                <span>Tactile Gear Slots &amp; Illustrated Card Reference</span>
+                <span class="src">Paper Fort Games</span>
               </div>
-              <div class="callout-row" style="border-left-color: var(--magenta);">
-                <h4><span class="callout-badge" style="background: var(--magenta); color: #fff;">5</span>Inline Keyword Tags</h4>
-                <p>Bolded keywords with compact reminder text on Commons let brand-new players learn in five minutes.</p>
-              </div>
-              <div class="callout-row" style="border-left-color: var(--ember);">
-                <h4><span class="callout-badge" style="background: var(--ember); color: #fff;">6</span>Collector Indexing</h4>
-                <p>Clean collector index pairs with Foil, Borderless Full-Art, Alt-Art World Seed, and serialized <code>/100</code> stamps.</p>
-              </div>
+            </div>
+            <div class="obsidian-card" style="padding: 16px 20px;">
+              <h3 style="font-size:15px;">Zero Mana-Screw Resource Flow</h3>
+              <p style="font-size:13.5px;">Players advance their personal Depth Dial once per turn to unlock higher-tier cards while spending <strong>Ore &amp; Mana</strong> generated reliably every turn. Easy to learn in one game, deeply skill-testing at Regional and World Championships.</p>
             </div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>CONCEPT ART · NOT FOR COMMERCIAL USE OR RESALE · Hover card for 3D foil tilt</span>
-          <span class="pg">07 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Visual Reference: Player board and card components from <em>Terraria: The Board Game</em> (Paper Fort Games).</span>
+          <span class="slide-num">06 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 08: VIVID COLOR-BLOCKED CLASSES & KEYWORDS
+           SLIDE 07: FOUR ICONIC CLASSES & COMBAT KEYWORDS
            ================================================================ -->
-      <section class="slide biome-ivory" data-chapter="game" data-title="Four Iconic Classes &amp; Six Keywords">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>06 · Archetypes &amp; Deckbuilding</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Four Iconic Classes. <span class="t-emerald">Six Native Keywords.</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Every Terraria combat class translates into a vivid, unmistakable TCG strategy for Constructed and 3-Pack Booster Draft.</p>
+      <section class="slide" data-chapter="game" data-title="Four Iconic Classes & Keywords">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div class="class-grid">
-            <div class="class-banner class-melee">
-              <div>
-                <div class="class-tag">Forged Steel &amp; Crimson</div>
-                <h3>Melee</h3>
-                <p>High-durability brawlers powered by <strong>Armor X</strong> reduction, rapid weapon Crafting chains (Copper Broadsword to Night's Edge), and resilient frontline blockers.</p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 12px; color: #FDE68A; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.22);">Signature: Night's Edge</div>
-            </div>
-
-            <div class="class-banner class-ranged">
-              <div>
-                <div class="class-tag">Forest Emerald &amp; Amber</div>
-                <h3>Ranged</h3>
-                <p>Agile bows, traps, and rotary firepower (<em>Minishark</em>, <em>Skeleton Archer</em>) that bypass frontline blockers to pressure opposing Town NPCs and control tempo.</p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 12px; color: #FDE68A; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.22);">Signature: Minishark</div>
-            </div>
-
-            <div class="class-banner class-magic">
-              <div>
-                <div class="class-tag">Arcane Sapphire &amp; Cyan</div>
-                <h3>Magic</h3>
-                <p>Instant spellburst Reactions (<em>Water Bolt</em>, <em>Mana Potions</em>), explosive removal, and rapid Depth Dial acceleration to unlock Cavern and Underworld spells early.</p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 12px; color: #FDE68A; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.22);">Signature: Water Bolt</div>
-            </div>
-
-            <div class="class-banner class-summoner">
-              <div>
-                <div class="class-tag">Royal Amethyst &amp; Gold</div>
-                <h3>Summoner</h3>
-                <p>Floods the Battlefield with Hornet, Slime, and Imp tokens via <strong>Summon X</strong>, overwhelming opposing defenses and fueling Nightfall Boss encounters.</p>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 12px; color: #FDE68A; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.22);">Signature: Imp Staff</div>
-            </div>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">06 · Deckbuilding Identity</div>
+            <h2 class="slide-title">Four Iconic <span class="gold">Terraria Classes</span></h2>
+            <p class="slide-sub">Every player chooses a class identity rooted directly in Terraria's beloved combat archetypes, with neutral Town NPCs and Biomes open to all decks.</p>
           </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
 
-          <div class="kw-rail">
-            <div class="kw-chip" style="border-top-color: var(--gold);"><strong>CRAFT</strong><span>Upgrade weaker Gear in play at a steep Ore discount.</span></div>
-            <div class="kw-chip" style="border-top-color: var(--cyan);"><strong>DIG</strong><span>Advance your Depth Dial toward Cavern &amp; Underworld.</span></div>
-            <div class="kw-chip" style="border-top-color: var(--ember);"><strong>ENRAGE</strong><span>Bosses unlock lethal Phase 2 powers at half Health.</span></div>
-            <div class="kw-chip" style="border-top-color: var(--violet);"><strong>NIGHTFALL</strong><span>Discounted costs and ambush triggers during Night.</span></div>
-            <div class="kw-chip" style="border-top-color: var(--emerald);"><strong>ARMOR X</strong><span>Reduces incoming combat damage by X each battle.</span></div>
-            <div class="kw-chip" style="border-top-color: var(--magenta);"><strong>SUMMON X</strong><span>Deploys X Minion tokens onto your Battlefield.</span></div>
+        <div class="grid-4" style="margin-bottom: 20px;">
+          <div class="parchment-card" style="border-top: 6px solid #9E2A2B;">
+            <div class="parchment-kicker">Crimson · Frontline</div>
+            <h3 class="accent-crimson">Melee</h3>
+            <p>High-armor brawlers, broadswords, yo-yos, and devastating close-range finishers like <em>Night's Edge</em>. Excels at board control and absorbing damage.</p>
+          </div>
+          <div class="parchment-card" style="border-top: 6px solid #1E6B43;">
+            <div class="parchment-kicker">Emerald · Precision</div>
+            <h3 class="accent-emerald">Ranged</h3>
+            <p>Bows, guns, and tactical ammunition effects that snipe backline threats before they strike. High tempo and surgical removal.</p>
+          </div>
+          <div class="parchment-card" style="border-top: 6px solid #1D4ED8;">
+            <div class="parchment-kicker">Sapphire · Arcane</div>
+            <h3 class="accent-sapphire">Magic</h3>
+            <p>Spell tomes, staffs, and mana-surge combos that manipulate the Day/Night clock and unleash explosive area-of-effect turns.</p>
+          </div>
+          <div class="parchment-card" style="border-top: 6px solid #6D28D9;">
+            <div class="parchment-kicker">Amethyst · Swarm</div>
+            <h3 class="accent-amethyst">Summoner</h3>
+            <p>Minion armies, whips, and relentless token synergy that overwhelm opposing defenses and turn sacrificed allies into power.</p>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">08 / 20</span>
+        <div class="obsidian-card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <h3 style="margin-bottom: 14px;">Six Signature Combat Keywords</h3>
+          <div class="kw-grid">
+            <div class="kw-item">
+              <strong>Craft</strong>
+              <span>Combine two lower-tier Gear or Ore cards to forge an upgraded mythic weapon mid-match.</span>
+            </div>
+            <div class="kw-item">
+              <strong>Armor X</strong>
+              <span>Reduces incoming combat damage by X each strike, rewarding Terraria's signature gear progression.</span>
+            </div>
+            <div class="kw-item">
+              <strong>Nightfall</strong>
+              <span>Unlocks discounted costs or ambush triggers whenever the arena shifts into Night.</span>
+            </div>
+            <div class="kw-item">
+              <strong>Enrage</strong>
+              <span>Bosses enter Phase 2 at half health, gaining lethal stats and new abilities just like the video game.</span>
+            </div>
+            <div class="kw-item">
+              <strong>Biome Shift</strong>
+              <span>Overrides the active arena with Corruption, Crimson, Jungle, or Dungeon rules for both players.</span>
+            </div>
+            <div class="kw-item">
+              <strong>Summon X</strong>
+              <span>Deploys minion or boss-add tokens (Slimes, Servants of Cthulhu, The Hungry) directly onto the field.</span>
+            </div>
+          </div>
         </div>
+
+        <footer class="slide-footer">
+          <span class="credit">Original TCG mechanical design by Royal Authority Games LLC. Background: Official Re-Logic Terraria Steam Library key art.</span>
+          <span class="slide-num">07 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 09: SET 1 INTERACTIVE HOLOGRAPHIC 4-CARD GALLERY
+           SLIDE 08: BOSS ENCOUNTERS & CARD TYPES (OFFICIAL BOSS ART REF)
            ================================================================ -->
-      <section class="slide biome-hallow" data-chapter="game" data-title="Set 1: Before the Wall Card Showcase">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>07 · Set 1: Before the Wall</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">120 Base Cards Spanning the <span class="t-gold">Pre-Hardmode Journey</span></h2>
-        <p class="slide-sub" style="margin-bottom: 16px;">From your first sunlit lantern with The Guide to staring down the Wall of Flesh across the Underworld bridge.</p>
+      <section class="slide" data-chapter="game" data-title="Boss Encounters & Card Types">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body" style="justify-content: center;">
-          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; justify-items: center;">
-            <div class="tcg-card tcg-card--emerald interactive-tilt" style="width: 320px; height: 460px;">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head"><span class="tcg-card-name">The Guide, Keeper of Lore</span><span class="tcg-card-cost">2 · D1</span></div>
-                <div class="tcg-card-art"><img src="assets/card-guide-forest.jpg" alt="The Guide" /></div>
-                <div class="tcg-card-type"><span>Town NPC · Neutral</span><span>EXPEDITION PROMO</span></div>
-                <div class="tcg-card-box" style="min-height: 86px;">
-                  <div><b>Daylight Counsel:</b> Exhaust during Day to look at top 3 cards of your deck and add 1 Gear or Biome to hand.</div>
-                  <div class="tcg-card-stats"><span>ARMOR 1</span><span>0 PWR / 4 HP</span></div>
-                </div>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">07 · Set 1 Roster: Before the Wall</div>
+            <h2 class="slide-title">Colossal <span class="gold">Boss Encounters</span> &amp; Card Types</h2>
+            <p class="slide-sub">Set 1 brings Terraria's iconic Pre-Hardmode bosses to the center of the table alongside Heroes, Gear, Town NPCs, Spells, and Biomes.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
+
+        <div class="grid-2" style="flex: 1; align-items: stretch;">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="art-frame art-frame--light art-frame--contain" style="flex: 1.15;">
+              <img src="assets/pfg-boss-trays.jpg" alt="Terraria: The Board Game official boss card decks and trays" />
+              <div class="art-caption">
+                <span>Pre-Hardmode Boss Decks (Eye of Cthulhu, Skeletron, Queen Bee, King Slime)</span>
+                <span class="src">Paper Fort Games</span>
               </div>
             </div>
-
-            <div class="tcg-card tcg-card--gold interactive-tilt" style="width: 320px; height: 460px;">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head"><span class="tcg-card-name">Night's Edge</span><span class="tcg-card-cost">6 · 2M · D3</span></div>
-                <div class="tcg-card-art"><img src="assets/card-nights-edge.jpg" alt="Night's Edge" /></div>
-                <div class="tcg-card-type"><span>Gear: Weapon · Melee</span><span>MYTHIC #032/120</span></div>
-                <div class="tcg-card-box" style="min-height: 86px;">
-                  <div><b>Craft 3 Ore</b> (Sacrifice Weapon cost 3+). Equipped Terrarian has <b>5 Attack Power</b> and deals 2 splash damage.</div>
-                  <div class="tcg-card-stats"><span>MELEE CAPSTONE</span><span>+5 ATK PWR</span></div>
-                </div>
+            <div class="art-frame art-frame--light art-frame--contain" style="flex: 0.85;">
+              <img src="assets/pfg-boss-spread.jpg" alt="Terraria: The Board Game King Slime boss card and phase tracker" />
+              <div class="art-caption">
+                <span>Multi-Phase Boss Encounter Inspiration</span>
+                <span class="src">Paper Fort Games</span>
               </div>
             </div>
+          </div>
 
-            <div class="tcg-card tcg-card--violet interactive-tilt" style="width: 320px; height: 460px;">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head"><span class="tcg-card-name">Eye of Cthulhu</span><span class="tcg-card-cost">5 · D2</span></div>
-                <div class="tcg-card-art"><img src="assets/card-eye-cthulhu.jpg" alt="Eye of Cthulhu" /></div>
-                <div class="tcg-card-type"><span>Unique Boss · Nightfall</span><span>MYTHIC #108/120</span></div>
-                <div class="tcg-card-box" style="min-height: 86px;">
-                  <div><b>Nightfall:</b> Costs 2 less Ore during Night. <b>Enrage (Half HP):</b> Gains +3 Power and First Strike until destroyed.</div>
-                  <div class="tcg-card-stats"><span>NIGHTFALL BOSS</span><span>5 PWR / 8 HP</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="tcg-card tcg-card--crimson interactive-tilt" style="width: 320px; height: 460px;">
-              <div class="tcg-card-inner">
-                <div class="tcg-card-head"><span class="tcg-card-name">Wall of Flesh</span><span class="tcg-card-cost">8 · D4</span></div>
-                <div class="tcg-card-art"><img src="assets/card-wall-flesh.jpg" alt="Wall of Flesh" /></div>
-                <div class="tcg-card-type"><span>Unique Boss · Underworld</span><span>MYTHIC #120/120</span></div>
-                <div class="tcg-card-box" style="min-height: 86px;">
-                  <div><b>Armor 2.</b> On entry, <b>Summon 3</b> 2/1 The Hungry tokens. <b>Hardmode Breach:</b> Survive 2 Cycle Steps to win.</div>
-                  <div class="tcg-card-stats"><span>ARMOR 2</span><span>8 PWR / 12 HP</span></div>
-                </div>
-              </div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="parchment-card" style="flex:1;">
+              <div class="parchment-kicker">Six Core Card Types</div>
+              <h3 class="accent-crimson">Clean, Instantly Readable Table Architecture</h3>
+              <ul class="clean-list">
+                <li><strong>Bosses:</strong> High-impact mythic center-pieces (Eye of Cthulhu, King Slime, Eater of Worlds, Brain of Cthulhu, Queen Bee, Skeletron, Wall of Flesh) with multi-phase <em>Enrage</em> triggers.</li>
+                <li><strong>Terrarians &amp; Enemies:</strong> Class-aligned fighters and classic biome creatures that control the board across all four Depth tiers.</li>
+                <li><strong>Gear &amp; Weapons:</strong> Swords, bows, staffs, whips, and armor sets that equip directly or upgrade via <em>Craft</em>.</li>
+                <li><strong>Town NPCs:</strong> Beloved allies (The Guide, Merchant, Nurse, Arms Dealer, Goblin Tinkerer) that provide Daytime utility and resource engines.</li>
+                <li><strong>Spells &amp; Events:</strong> Fast tactical reactions, Blood Moons, Goblin Armies, and potion bursts.</li>
+                <li><strong>Biomes:</strong> Shared arena cards that reshape strategy for both players.</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>CONCEPT ART · NOT FOR COMMERCIAL USE OR RESALE · Hover any card for 3D holographic sheen</span>
-          <span class="pg">09 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Visual References: Official boss decks and component photography from <em>Terraria: The Board Game</em> (Paper Fort Games).</span>
+          <span class="slide-num">08 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 10: RARE COLLECTOR TREATMENTS & PACK ODDS
+           SLIDE 09: BUILT TO BE COLLECTED (QUALITATIVE, ZERO SECONDARY-MARKET HYPE)
            ================================================================ -->
-      <section class="slide biome-hallow" data-chapter="collectibility" data-title="Collector Treatments &amp; Pack Architecture">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>08 · Collector Architecture</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Built for <span class="t-gold">Pack-Opening Excitement</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Every 12-card Booster Pack delivers 1 guaranteed foil card plus three rare collector treatments honoring Terraria's world seeds and Master Mode.</p>
+      <section class="slide" data-chapter="products" data-title="Built to Be Collected">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--cyan-bright); text-transform: uppercase; margin-bottom: 8px;">12-Card Booster Pack Slot Breakdown · 120 Base Cards + 24 Rare Collector Treatments</div>
-          <div class="pack-bar">
-            <div class="pack-seg" style="background: linear-gradient(90deg, #1E293B, #334155);">
-              <strong>7 Commons</strong>
-              <span>Core draft &amp; Vein engine (52 total)</span>
-            </div>
-            <div class="pack-seg" style="background: linear-gradient(90deg, #065F46, #059669);">
-              <strong>3 Uncommons</strong>
-              <span>NPCs, Biomes &amp; synergy (34 total)</span>
-            </div>
-            <div class="pack-seg" style="background: linear-gradient(90deg, #5B21B6, #9333EA);">
-              <strong>1 Rare / Mythic</strong>
-              <span>1:4 Mythic upgrade</span>
-            </div>
-            <div class="pack-seg" style="background: linear-gradient(90deg, #B45309, #F59E0B);">
-              <strong>1 Foil / Chase</strong>
-              <span>Guaranteed every pack</span>
-            </div>
-          </div>
+        <header class="slide-header">
+          <div class="kicker">08 · Collector Craftsmanship</div>
+          <h2 class="slide-title">Built to Be <span class="gold">Collected</span></h2>
+          <p class="slide-sub">Every booster pack delivers playable strategy and memorable collector artistry, honoring Terraria's lore from first pack to master binder.</p>
+        </header>
 
-          <div class="chase-grid">
-            <div class="chase-card chase-card--emerald">
-              <div class="chase-thumb"><img src="assets/card-nights-edge.jpg" alt="Borderless Full Art Mythic" /></div>
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-bright); font-weight: 700;">TIER 1 · 12 CARDS · 1:8 PACKS</div>
-                <h3>Borderless Full-Art Mythics</h3>
-                <p>Edge-to-edge painted illustrations across all 12 Set 1 Mythics with spot-gloss layering and cold-foil title stamping ($0 extra art spend).</p>
-              </div>
-            </div>
-
-            <div class="chase-card chase-card--violet">
-              <div class="chase-thumb"><img src="assets/card-eye-cthulhu.jpg" alt="World Seed Alt Art Boss" /></div>
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 11px; color: #F472B6; font-weight: 700;">TIER 2 · 6 BOSSES · 1:24 PACKS</div>
-                <h3>Alt-Art "World Seed" Bosses</h3>
-                <p>Bespoke alternate-art boss showcases framed in etched metallic borders inspired by fan-favorite world seeds (<em>For the Worthy</em>, <em>Drunk World</em>).</p>
-              </div>
-            </div>
-
-            <div class="chase-card chase-card--gold">
-              <div class="chase-thumb"><img src="assets/card-wall-flesh.jpg" alt="Serialized Master Mode Boss" /></div>
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-bright); font-weight: 700;">TIER 3 · 6 BOSSES · NUMBERED /100</div>
-                <h3>Serialized "Master Mode" Foils</h3>
-                <p>Textured gold-foiled Master Mode boss chase treatments stamped <code>001/100</code> through <code>100/100</code>, celebrating Terraria's hardest mode.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">10 / 20</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 11: CONNECTED 4-SET PROGRESSION TIMELINE
-           ================================================================ -->
-      <section class="slide biome-ivory" data-chapter="collectibility" data-title="Multi-Year 4-Set Expansion Roadmap">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>09 · Multi-Year Franchise Arc</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">A Built-In <span class="t-emerald">Four-Set</span> Progression Arc</h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Predictable 4-month retail release cadence mirroring Terraria's iconic journey from Day 1 Surface survival to Moon Lord.</p>
-
-        <div class="slide-body">
-          <div class="timeline-4">
-            <div class="set-node">
-              <div class="set-circle" style="background: linear-gradient(135deg, #10B981, #047857);">01</div>
-              <div class="set-box">
-                <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #059669;">LAUNCH RELEASE · PRE-HARDMODE</div>
-                <h3>Before the Wall</h3>
-                <ul class="clean-list" style="margin-top: 10px; gap: 8px; font-size: 14px;">
-                  <li><strong>120 Base Cards</strong> + 24 Collector Treatments</li>
-                  <li><strong>Bosses:</strong> King Slime, Eye of Cthulhu, Eater of Worlds, Skeletron, Queen Bee, Wall of Flesh</li>
-                  <li><strong>Starters:</strong> Forest &amp; Corruption</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="set-node">
-              <div class="set-circle" style="background: linear-gradient(135deg, #06B6D4, #0369A1);">02</div>
-              <div class="set-box">
-                <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #0284C7;">MONTH +4 · THE HALLOW</div>
-                <h3>Hardmode Awakening</h3>
-                <ul class="clean-list" style="margin-top: 10px; gap: 8px; font-size: 14px;">
-                  <li><strong>New Biomes:</strong> The Hallow &amp; Crimson spread mechanics</li>
-                  <li><strong>Bosses:</strong> The Twins, The Destroyer, Skeletron Prime, Queen Slime</li>
-                  <li><strong>Gear:</strong> Mythril, Adamantite &amp; Wings</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="set-node">
-              <div class="set-circle" style="background: linear-gradient(135deg, #A855F7, #6D28D9);">03</div>
-              <div class="set-box">
-                <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #7C3AED;">MONTH +8 · TEMPLE &amp; OCEAN</div>
-                <h3>Wrath of the Jungle</h3>
-                <ul class="clean-list" style="margin-top: 10px; gap: 8px; font-size: 14px;">
-                  <li><strong>New Zones:</strong> Lihzahrd Temple, Truffle Ocean, Frost Moon</li>
-                  <li><strong>Bosses:</strong> Plantera, Golem, Duke Fishron, Empress of Light</li>
-                  <li><strong>Mechanics:</strong> Multi-phase Event cards</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="set-node">
-              <div class="set-circle" style="background: linear-gradient(135deg, #F97316, #B91C1C);">04</div>
-              <div class="set-box">
-                <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #EA580C;">MONTH +12 · ENDGAME</div>
-                <h3>Lunar Endgame</h3>
-                <ul class="clean-list" style="margin-top: 10px; gap: 8px; font-size: 14px;">
-                  <li><strong>4 Pillars:</strong> Solar, Vortex, Nebula &amp; Stardust archetypes</li>
-                  <li><strong>Apex Bosses:</strong> Lunatic Cultist &amp; Moon Lord</li>
-                  <li><strong>Capstone:</strong> Ultimate multi-weapon Zenith Craft</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">11 / 20</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 12: SECTION DIVIDER — PRODUCTS, KICKSTARTER & RETAIL
-           ================================================================ -->
-      <section class="slide slide--fullbleed" data-chapter="products" data-title="Section: Products, Kickstarter &amp; Retail">
-        <img class="divider-bg" src="assets/products-lineup.jpg" alt="Terraria Trading Card Game vibrant 3D packaging lineup" />
-        <div class="divider-scrim" style="background: linear-gradient(98deg, rgba(6, 10, 22, 0.94) 0%, rgba(6, 10, 22, 0.68) 44%, rgba(6, 10, 22, 0.12) 100%);"></div>
-        <div class="divider-inner">
-          <div class="divider-num" style="color: var(--emerald-bright);">PART 02 · PRODUCT LINE &amp; REVENUE ENGINE</div>
-          <h2 class="divider-title">BUILT FOR BACKERS.<br /><span class="t-gold">ENGINEERED FOR RETAIL.</span></h2>
-          <p class="divider-lead">
-            A disciplined 4-SKU launch lineup backed by a two-phase revenue engine: full-MSRP Kickstarter bundles and rich collector add-ons transitioning seamlessly into 40%-of-MSRP hobby distribution.
-          </p>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 13: HERO PRODUCT SPLIT & 4-SKU RETAIL LEDGER
-           ================================================================ -->
-      <section class="slide biome-ivory" data-chapter="products" data-title="Lean 4-SKU Retail Lineup">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>10 · Set 1 Product Line</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Disciplined <span class="t-emerald">4-SKU</span> Retail Architecture</h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Priced to industry-standard 40.0% wholesale margins and packed in 12-box distributor master cases for frictionless LGS adoption.</p>
-
-        <div class="slide-body">
-          <div style="display: grid; grid-template-columns: 0.98fr 1.02fr; gap: 34px; align-items: center; flex: 1 1 auto;">
-            <div style="border-radius: 18px; overflow: hidden; background: #060911; border: 2px solid rgba(16, 185, 129, 0.45); box-shadow: 0 24px 50px rgba(13, 19, 32, 0.22);">
-              <img src="assets/products-lineup.jpg" alt="Set 1 Product Lineup" style="width: 100%; height: auto; display: block;" />
-              <div style="padding: 12px 18px; background: #0B1220; display: flex; justify-content: space-between; align-items: center;">
-                <strong style="font-family: var(--font-cond); font-size: 18px; text-transform: uppercase; color: #FFFFFF;">Set 1: Before the Wall · Packaging Concept</strong>
-                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-bright);">4-DIE LEAN PRINT</span>
-              </div>
-            </div>
-
+        <div class="rarity-ladder">
+          <div class="rarity-tier">
             <div>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>SKU &amp; Contents</th>
-                    <th class="num">MSRP</th>
-                    <th class="num">Wholesale (40%)</th>
-                    <th class="num">Case</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Booster Pack</strong><br /><span style="font-size: 12.5px; color: var(--ink-muted);">12 cards, 1 guaranteed foil, 4 metallic art wraps</span></td>
-                    <td class="num">$4.99</td>
-                    <td class="num">$2.00</td>
-                    <td class="num">24 / Box</td>
-                  </tr>
-                  <tr class="hl">
-                    <td><strong>Booster Display Box</strong><br /><span style="font-size: 12.5px; color: var(--ink-soft);">24 Booster Packs · Countertop fold-up retail display</span></td>
-                    <td class="num">$119.76</td>
-                    <td class="num">$47.90</td>
-                    <td class="num">12 Boxes</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Starter Decks (2 SKUs)</strong><br /><span style="font-size: 12.5px; color: var(--ink-muted);"><em>Blades of the Forest</em> &amp; <em>Shadows of the Corruption</em> (55 cards)</span></td>
-                    <td class="num">$19.99</td>
-                    <td class="num">$8.00</td>
-                    <td class="num">24 Decks</td>
-                  </tr>
-                  <tr>
-                    <td><strong>The Guide's Expedition Box</strong><br /><span style="font-size: 12.5px; color: var(--ink-muted);">6 packs, foil promo, rigid storage chest, Depth Dial &amp; tokens</span></td>
-                    <td class="num">$49.99</td>
-                    <td class="num">$20.00</td>
-                    <td class="num">12 Boxes</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div style="margin-top: 16px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5;">
-                Covers every key retail price tier: impulse ($4.99), learn-to-play ($19.99), gift/collector ($49.99), and hobby display box ($119.76) with minimal tooling cube.
-              </div>
+              <div class="rarity-step">Tier 01</div>
+              <h3>Common &amp; Uncommon</h3>
+              <p>Crisp illustrated deckbuilding staples across all four classes, iconic early ores, classic slimes, and foundational tools.</p>
             </div>
+            <div class="rarity-tag">Core Pack Foundation</div>
           </div>
-        </div>
 
-        <div class="slide-foot">
-          <span>CONCEPT ART · NOT FOR COMMERCIAL USE OR RESALE · Royal Authority Games LLC</span>
-          <span class="pg">13 / 20</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 14: TWO-PHASE REVENUE ENGINE FLOW
-           ================================================================ -->
-      <section class="slide biome-surface" data-chapter="products" data-title="Two-Phase Revenue Engine: Kickstarter to Retail">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>11 · Channel &amp; Pricing Strategy</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Two-Phase Engine: <span class="t-gold">Kickstarter MSRP</span> to <span class="t-emerald">40% Wholesale</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Crowdfunding captures high-margin direct cash and self-funds full production before transitioning cleanly into hobby distribution.</p>
-
-        <div class="slide-body">
-          <div class="phase-flow">
-            <div class="phase-box phase-box--1">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.14em;">PHASE 1 · MONTHS 4 TO 7 · CROWDFUNDING &amp; DTC</div>
-                <h3>Kickstarter + BackerKit + DTC</h3>
-                <ul class="clean-list">
-                  <li><strong>Full MSRP &amp; Collector Bundles:</strong> Single SKUs at full/near MSRP ($115–$119.76 Booster Box, $49.99 Expedition Box) paired with discounted Collector &amp; All-In bundles ($130+ avg pledge).</li>
-                  <li><strong>Deep Add-On Ecosystem:</strong> BackerKit drives incremental margin through stitched playmats, 4-class sleeves, metal Depth Dial &amp; Day/Night coins, binders, promo packs, and uncut foil sheets.</li>
-                  <li><strong>Verified Retailer Pledge Tier:</strong> Local game stores lock in allocation at exact <strong>40% of MSRP</strong> with free demo kits and simultaneous Wave 1 shipping.</li>
-                  <li><strong>100% Backer-Funded Print Run:</strong> Covers Stage 2 art ($30K), mass print, ocean freight, and Year 1 MG balance.</li>
-                </ul>
-              </div>
-              <div style="padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16); font-family: var(--font-mono); font-size: 13px; color: var(--gold-bright);">
-                Base Target: $368,470 (~2,835 backers · &lt;18% of Paper Fort's $2.08M)
-              </div>
-            </div>
-
-            <div class="phase-arrow">&#10140;</div>
-
-            <div class="phase-box phase-box--2">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--emerald-bright); letter-spacing: 0.14em;">PHASE 2 · MONTH 8+ · GLOBAL HOBBY DISTRIBUTION</div>
-                <h3>Tier-1 Distributors &amp; Direct LGS</h3>
-                <ul class="clean-list">
-                  <li><strong>40.0% of MSRP Wholesale Standard:</strong> Locked distributor rate across ACD, GTS, PHD, Southern Hobby, and Universal Distribution, plus direct LGS accounts.</li>
-                  <li><strong>12-Box Master Cases:</strong> Standard distributor case packs simplify warehouse slotting, pallet math, and quarterly reorders across Sets 1 through 4.</li>
-                  <li><strong>90-Day MAP Protection:</strong> Enforced Minimum Advertised Price protects brick-and-mortar margins from online discounting.</li>
-                  <li><strong>Recurring Quarterly Velocity:</strong> Pre-Release Weekend, monthly OP promo kits, and 4-month expansion releases lock in year-round shelf presence.</li>
-                </ul>
-              </div>
-              <div style="padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16); font-family: var(--font-mono); font-size: 13px; color: var(--emerald-bright);">
-                Re-Logic Royalty: 10.0% on Net Wholesale (40% MSRP) across all channels
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">14 / 20</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 15: KICKSTARTER ADD-ON ECOSYSTEM SHOWCASE
-           ================================================================ -->
-      <section class="slide biome-cavern" data-chapter="products" data-title="Kickstarter Add-On Ecosystem">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>12 · Collector Add-On Ecosystem</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Tactile Add-Ons Driving <span class="t-gold">$130+ Average Pledges</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">High-margin tabletop accessories delight backers, lift BackerKit basket size, and expand Re-Logic's royalty check.</p>
-
-        <div class="slide-body">
-          <div style="display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 34px; align-items: center; flex: 1 1 auto;">
-            <div style="border-radius: 18px; overflow: hidden; background: #060911; border: 2px solid rgba(6, 182, 212, 0.55); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);">
-              <img src="assets/addons-flatlay.jpg" alt="Kickstarter Add-On Suite: bioluminescent playmats, 4-class jewel foil sleeve packs, gold Depth Dial, Sun/Moon coin, leather binder" style="width: 100%; height: auto; display: block;" />
-            </div>
-
+          <div class="rarity-tier rarity-tier--2">
             <div>
-              <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--cyan-bright); text-transform: uppercase; margin-bottom: 8px;">Kickstarter &amp; BackerKit Menu</div>
-              <table class="data-table" style="font-size: 14.5px;">
-                <thead>
-                  <tr><th>Collector Add-On</th><th class="num">KS Price</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Stitched Illustrated Playmats</strong> (Forest &amp; Cavern)</td><td class="num">$29.99</td></tr>
-                  <tr><td><strong>4-Class Metallic Card Sleeves</strong> (100ct per class)</td><td class="num">$14.99</td></tr>
-                  <tr><td><strong>Metal Depth Dial &amp; Day/Night Coin Set</strong></td><td class="num">$24.99</td></tr>
-                  <tr><td><strong>Gold-Embossed Leather Collector Binder</strong></td><td class="num">$39.99</td></tr>
-                  <tr><td><strong>The Guide's Expedition Box</strong> (Collector Bundle)</td><td class="num">$49.99</td></tr>
-                  <tr class="hl"><td><strong>Boss Foil Promo Pack / Uncut Foil Sheet</strong></td><td class="num">$19 / $149</td></tr>
-                </tbody>
-              </table>
-              <div style="margin-top: 14px; font-size: 13px; color: var(--text-muted);">
-                Verified LGS Retailers also access wholesale accessory bundles at 40% of MSRP for launch-night merchandising.
-              </div>
+              <div class="rarity-step">Tier 02</div>
+              <h3>Rare &amp; Foil Slot</h3>
+              <p>Guaranteed high-impact Rare in every booster plus a dedicated foil slot showcasing weapons, NPCs, and biome events.</p>
             </div>
+            <div class="rarity-tag">Guaranteed Every Pack</div>
+          </div>
+
+          <div class="rarity-tier rarity-tier--3">
+            <div>
+              <div class="rarity-step">Tier 03</div>
+              <h3>Mythic Boss Foils</h3>
+              <p>Textured metallic treatments highlighting Set 1's Pre-Hardmode bosses and signature crafted weapons like Night's Edge.</p>
+            </div>
+            <div class="rarity-tag">Set Headliners</div>
+          </div>
+
+          <div class="rarity-tier rarity-tier--4">
+            <div>
+              <div class="rarity-step">Tier 04</div>
+              <h3>Borderless Alt-Art</h3>
+              <p>Full-bleed vertical biome panoramas and alternate-angle boss portraits commissioned from standout fantasy illustrators.</p>
+            </div>
+            <div class="rarity-tag">Display-Box Chase</div>
+          </div>
+
+          <div class="rarity-tier rarity-tier--5">
+            <div>
+              <div class="rarity-step">Tier 05</div>
+              <h3>Serialized Collector Foils</h3>
+              <p>Individually numbered gold-stamped commemorative editions of iconic bosses and Town NPCs crafted for lifelong Terraria fans.</p>
+            </div>
+            <div class="rarity-tag">Master-Case Crown Jewels</div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>CONCEPT ART · NOT FOR COMMERCIAL USE OR RESALE · Royal Authority Games LLC</span>
-          <span class="pg">15 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Designed for joyful collecting and competitive playability. Background: Official Re-Logic Terraria Steam Library key art.</span>
+          <span class="slide-num">09 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 16: VISUAL FUNNEL & RE-LOGIC 3-BEAT CO-MARKETING
+           SLIDE 10: SET 1 PRODUCT LINE (BRAND-FIRST, ZERO PRICES / ZERO PLEDGE TIERS)
            ================================================================ -->
-      <section class="slide biome-surface" data-chapter="gtm" data-title="Honest Pre-Launch Marketing &amp; Co-Marketing">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>13 · Go-to-Market &amp; Audience Acquisition</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Honest Funnel Math + <span class="t-gold">3-Beat Re-Logic Co-Marketing</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">100% in-house execution saves $75K+ in agency fees. Real CPL-gated paid acquisition standalone, multiplied at $0 cash cost by Re-Logic owned channels.</p>
+      <section class="slide" data-chapter="products" data-title="Set 1 Product Architecture">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1 1 auto; align-items: stretch;">
-            <div style="display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--emerald-bright); letter-spacing: 0.14em; margin-bottom: 12px;">STANDALONE PAID-HEAVY FUNNEL ($25K PRE-KS GTM)</div>
-                <div style="display: flex; flex-direction: column; gap: 10px;">
-                  <div style="padding: 13px 18px; border-radius: 10px; background: linear-gradient(90deg, rgba(16,185,129,0.28), rgba(16,185,129,0.08)); border-left: 5px solid var(--emerald); width: 100%;">
-                    <strong style="font-family: var(--font-cond); font-size: 24px; color: #fff;">6,000+ KS FOLLOWERS</strong>
-                    <span style="display:block; font-size: 13px; color: #CBD5E1;">CPL-gated paid Meta/TikTok/YouTube (&lt;= $3.00/follower) + 50 Creator Kits (ChippyGaming 1.34M, Sipho 604K, WaffleTime 577K, Khaios 364K)</span>
-                  </div>
-                  <div style="padding: 13px 18px; border-radius: 10px; background: linear-gradient(90deg, rgba(6,182,212,0.28), rgba(6,182,212,0.08)); border-left: 5px solid var(--cyan); width: 88%;">
-                    <strong style="font-family: var(--font-cond); font-size: 24px; color: #fff;">800+ $1 VIP RESERVATIONS</strong>
-                    <span style="display:block; font-size: 13px; color: #CBD5E1;">High-intent VIP funnel (&lt;= $14 CPA) converting at 35% to 45% on Day 1</span>
-                  </div>
-                  <div style="padding: 13px 18px; border-radius: 10px; background: linear-gradient(90deg, rgba(168,85,247,0.28), rgba(168,85,247,0.08)); border-left: 5px solid var(--violet); width: 76%;">
-                    <strong style="font-family: var(--font-cond); font-size: 24px; color: #fff;">~1,580 DAY 1–3 BACKERS</strong>
-                    <span style="display:block; font-size: 13px; color: #CBD5E1;">Immediate Kickstarter algorithm velocity into 2,835 total campaign backers</span>
-                  </div>
-                  <div style="padding: 13px 18px; border-radius: 10px; background: linear-gradient(90deg, rgba(245,184,61,0.32), rgba(245,184,61,0.08)); border-left: 5px solid var(--gold); width: 66%;">
-                    <strong style="font-family: var(--font-cond); font-size: 26px; color: var(--gold-bright);">$368,470 BASE KS</strong>
-                    <span style="display:block; font-size: 13px; color: #E2E8F0;">Gate 1 kill-switch ($3K test) protects downside capital</span>
-                  </div>
-                </div>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">09 · Retail &amp; Hobby Lineup</div>
+            <h2 class="slide-title">Set 1 <span class="gold">Product Architecture</span></h2>
+            <p class="slide-sub">A focused, store-friendly four-SKU launch line engineered for fast onboarding, repeat booster pulls, and standout hobby-shelf presence.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
+
+        <div class="grid-2" style="flex: 1; align-items: stretch;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="parchment-card">
+              <div class="parchment-kicker">SKU 01 · Impulse &amp; Draft</div>
+              <h3 class="accent-emerald">Booster Packs</h3>
+              <p>12 illustrated cards per pack featuring curated class balance, a guaranteed Rare, and a dedicated foil slot for casual pulls and draft nights.</p>
+            </div>
+            <div class="parchment-card">
+              <div class="parchment-kicker">SKU 02 · Hobby Core</div>
+              <h3 class="accent-gold">Booster Displays</h3>
+              <p>24-pack retail counter displays shipped in standardized <strong>12-box distributor master cases</strong> built for Tier-1 hobby wholesalers and local game stores.</p>
+            </div>
+            <div class="parchment-card">
+              <div class="parchment-kicker">SKU 03 · Day-One Onboarding</div>
+              <h3 class="accent-sapphire">Starter Decks</h3>
+              <p>Ready-to-play 50-card class decks with Depth Dial tracker, quick-start rules, and exclusive foil hero cards so new fans can play out of the box.</p>
+            </div>
+            <div class="parchment-card">
+              <div class="parchment-kicker">SKU 04 · Gift &amp; Collector</div>
+              <h3 class="accent-crimson">Collector Launch Box</h3>
+              <p>Premium illustrated storage box combining booster packs, commemorative full-art promo cards, custom metal Depth Dial, and art sleeves.</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="art-frame art-frame--light art-frame--contain" style="flex: 1;">
+              <img src="assets/pfg-open-box.jpg" alt="Terraria: The Board Game premium collector box and organizer trays" />
+              <div class="art-caption">
+                <span>Tactile Production-Quality Benchmark</span>
+                <span class="src">Paper Fort Games</span>
               </div>
             </div>
-
-            <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 24px 28px; border-radius: 18px; background: rgba(11, 20, 36, 0.85); border: 2px solid rgba(245, 184, 61, 0.55);">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.14em; margin-bottom: 10px;">ZERO-CASH FORCE MULTIPLIER · RE-LOGIC 3-BEAT SCHEDULE</div>
-                <ul class="clean-list" style="gap: 14px;">
-                  <li><strong>Beat 1 · Pre-Launch Reveal (T-30 Days):</strong> Monthly <em>State of the Game</em> Steam News spotlight, <code>@Terraria_Logic</code> X (466K+ followers), and official Discord.</li>
-                  <li><strong>Beat 2 · Kickstarter Launch Day:</strong> Coordinated Day-1 feature unlocking organic followers at $0 CAC and instant front-page ranking.</li>
-                  <li><strong>Beat 3 · Final 48 Hours &amp; Retail Street Date:</strong> Closing campaign surge followed by global LGS street-date announcement.</li>
-                </ul>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px;">
-                <div style="padding: 14px 16px; border-radius: 12px; background: rgba(6,182,212,0.16); border: 1px solid rgba(56,189,248,0.45);">
-                  <div style="font-family: var(--font-mono); font-size: 11px; color: var(--cyan-bright); font-weight: 700;">PATH A · CASH-MIN</div>
-                  <div style="font-family: var(--font-cond); font-size: 40px; font-weight: 800; color: #fff; line-height: 1.05;">$11K GTM</div>
-                  <div style="font-size: 12.5px; color: #CBD5E1;">Cuts pre-KS ad spend by 56%</div>
-                </div>
-                <div style="padding: 14px 16px; border-radius: 12px; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.5);">
-                  <div style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-bright); font-weight: 700;">PATH B · UPSIDE</div>
-                  <div style="font-family: var(--font-cond); font-size: 40px; font-weight: 800; color: var(--gold-bright); line-height: 1.05;">$750K+ KS</div>
-                  <div style="font-size: 12.5px; color: #CBD5E1;">Lifts Re-Logic royalties to $229K+</div>
-                </div>
+            <div class="art-frame art-frame--light art-frame--contain" style="flex: 0.9;">
+              <img src="assets/pfg-tabletop-spread.jpg" alt="Terraria: The Board Game full tabletop component spread" />
+              <div class="art-caption">
+                <span>Proven Tabletop Presence &amp; Accessory Appeal</span>
+                <span class="src">Paper Fort Games</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">16 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Visual References: Production photography from <em>Terraria: The Board Game</em> (Paper Fort Games). Final TCG packaging will be 100% original.</span>
+          <span class="slide-num">10 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 17: ASCENDING OP STAIRCASE & 40-WEEK ROADMAP
+           SLIDE 11: MULTI-YEAR EXPANSION ROADMAP
            ================================================================ -->
-      <section class="slide biome-ivory" data-chapter="gtm" data-title="Organized Play Ladder &amp; 40-Week Roadmap">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>14 · Community &amp; Execution Timeline</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Four-Tier <span class="t-emerald">Organized Play</span> &amp; 40-Week Sprint</h2>
-        <p class="slide-sub" style="margin-bottom: 16px;">Weekly store play converts casual buyers into lifelong fans, supported by a disciplined 40-week sprint from signature to street date.</p>
+      <section class="slide" data-chapter="products" data-title="Multi-Year Expansion Roadmap">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div class="staircase">
-            <div class="stair stair--1">
-              <div style="font-family: var(--font-mono); font-size: 11px; color: #A7F3D0;">TIER 1 · WEEKLY</div>
-              <h3>Local &amp; Store Champs</h3>
-              <p>Monthly LGS promo kits, 3-Pack Booster Draft (zero land packs needed), and quarterly Store Championships.</p>
+        <header class="slide-header">
+          <div class="kicker">10 · Long-Term Franchise Cadence</div>
+          <h2 class="slide-title">Multi-Year <span class="gold">Expansion Roadmap</span></h2>
+          <p class="slide-sub">Terraria's natural progression gives the TCG years of organic, lore-authentic quarterly sets without ever stretching the IP.</p>
+        </header>
+
+        <div class="grid-4" style="flex: 1; align-items: stretch;">
+          <div class="parchment-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:6px solid #2E8B57;">
+            <div>
+              <div class="parchment-kicker">Set 1 · Launch</div>
+              <h3 class="accent-emerald">Before the Wall</h3>
+              <p>Establishes the four classes, Town NPCs, Surface-to-Underworld Depth Dial, and iconic Pre-Hardmode bosses culminating in the <strong>Wall of Flesh</strong>.</p>
             </div>
-            <div class="stair stair--2">
-              <div style="font-family: var(--font-mono); font-size: 11px; color: #BAE6FD;">TIER 2 · QUARTERLY</div>
-              <h3>Regionals</h3>
-              <p>Major metro and convention tournaments with exclusive foil Boss promos, stitched playmats, and Nationals invites.</p>
-            </div>
-            <div class="stair stair--3">
-              <div style="font-family: var(--font-mono); font-size: 11px; color: #E9D5FF;">TIER 3 · ANNUAL</div>
-              <h3>Nationals</h3>
-              <p>Premier national showcases featuring streamed feature matches, creator exhibitions, and Worlds qualification.</p>
-            </div>
-            <div class="stair stair--4">
-              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-bright);">TIER 4 · PINNACLE</div>
-              <h3>World Championship</h3>
-              <p>Global pinnacle event crowning the Terraria TCG World Champion. Event dates and venues will be announced soon and in upcoming releases.</p>
-            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(24,29,31,0.16); font-family:var(--font-mono); font-size:11px; color:#1E6B43; font-weight:700;">FOUNDATION · PRE-HARDMODE</div>
           </div>
 
-          <div style="background: #0D1320; border-radius: 14px; padding: 18px 24px; color: #E2E8F0;">
-            <div style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.14em; margin-bottom: 10px;">40-WEEK LAUNCH SPRINT (SIGNATURE TO GLOBAL STREET DATE)</div>
-            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
-              <div><strong style="color: var(--emerald-bright); font-family: var(--font-mono); font-size: 12px;">W1–W6</strong><div style="font-weight: 700; color: #fff; font-size: 14px;">Sign &amp; Stage 1 Art</div><div style="font-size: 12px; color: #94A3B8;">18 hero illustrations approved, playable starter kits.</div></div>
-              <div><strong style="color: var(--cyan-bright); font-family: var(--font-mono); font-size: 12px;">W7–W14</strong><div style="font-weight: 700; color: #fff; font-size: 14px;">Pre-Launch &amp; Beat 1</div><div style="font-size: 12px; color: #94A3B8;">50 creator kits, Gate 1 CPL test, 6K+ followers.</div></div>
-              <div><strong style="color: var(--violet-bright); font-family: var(--font-mono); font-size: 12px;">W15–W18</strong><div style="font-weight: 700; color: #fff; font-size: 14px;">21-Day Kickstarter</div><div style="font-size: 12px; color: #94A3B8;">Beat 2 launch, Verified LGS tier, Year 1 MG paid.</div></div>
-              <div><strong style="color: var(--gold-bright); font-family: var(--font-mono); font-size: 12px;">W19–W36</strong><div style="font-weight: 700; color: #fff; font-size: 14px;">Stage 2 Art &amp; Print</div><div style="font-size: 12px; color: #94A3B8;">108 artworks approved, BackerKit, mass print &amp; freight.</div></div>
-              <div><strong style="color: #FB923C; font-family: var(--font-mono); font-size: 12px;">W38–W40</strong><div style="font-weight: 700; color: #fff; font-size: 14px;">Wave 1 &amp; Street Date</div><div style="font-size: 12px; color: #94A3B8;">LGS Pre-Release Weekend, Global Launch + Beat 3.</div></div>
+          <div class="parchment-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:6px solid #7C3AED;">
+            <div>
+              <div class="parchment-kicker">Set 2 · Expansion</div>
+              <h3 class="accent-amethyst">Hardmode Rising</h3>
+              <p>Unlocks <strong>The Hallow</strong>, Corruption/Crimson spread mechanics, and the Mechanical Boss trio (The Twins, The Destroyer, Skeletron Prime).</p>
             </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(24,29,31,0.16); font-family:var(--font-mono); font-size:11px; color:#6D28D9; font-weight:700;">HARDMODE · MECHANICAL BOSSES</div>
+          </div>
+
+          <div class="parchment-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:6px solid #D9A84E;">
+            <div>
+              <div class="parchment-kicker">Set 3 · Expansion</div>
+              <h3 class="accent-gold">Temple of the Jungle</h3>
+              <p>Dives deep into the Underground Jungle and Lihzahrd Temple with <strong>Plantera</strong>, <strong>Golem</strong>, Chlorophyte crafting, and Solar Eclipse events.</p>
+            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(24,29,31,0.16); font-family:var(--font-mono); font-size:11px; color:#8A5A10; font-weight:700;">JUNGLE · SOLAR ECLIPSE</div>
+          </div>
+
+          <div class="parchment-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top:6px solid #9E2A2B;">
+            <div>
+              <div class="parchment-kicker">Set 4 · Finale Arc</div>
+              <h3 class="accent-crimson">Lunar Apocalypse</h3>
+              <p>Introduces the Lunatic Cultist, four Celestial Pillars (Solar, Vortex, Nebula, Stardust), Zenith crafting, and the ultimate boss: <strong>Moon Lord</strong>.</p>
+            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(24,29,31,0.16); font-family:var(--font-mono); font-size:11px; color:#9E2A2B; font-weight:700;">CELESTIAL · MOON LORD</div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>Royal Authority Games LLC · Terraria: Trading Card Game</span>
-          <span class="pg">17 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Quarterly release cadence keeps local game stores active year-round and builds naturally toward annual World Championships.</span>
+          <span class="slide-num">11 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 18: 10.0% MINIMUM ROYALTY DEAL TERMS
+           SLIDE 12: ORGANIZED PLAY LADDER
            ================================================================ -->
-      <section class="slide biome-ivory" data-chapter="deal" data-title="Licensing Proposal: 10.0% Minimum Royalty">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>15 · Proposed Commercial Terms</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Milestone-Aligned Terms at <span class="t-gold">10.0% Minimum Royalty</span></h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Every offer tier honors a 10.0% minimum net wholesale royalty (40% of MSRP), aligning cash milestones with Kickstarter funding and retail scale.</p>
+      <section class="slide" data-chapter="op" data-title="Organized Play Ladder">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div style="background: #FFFFFF; border-radius: 18px; padding: 24px 28px; border: 1px solid var(--line-ivory); box-shadow: 0 16px 40px rgba(13, 19, 32, 0.08); flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between;">
-            <table class="data-table" style="font-size: 15.5px;">
-              <thead>
-                <tr>
-                  <th style="width: 24%;">Commercial Term</th>
-                  <th style="width: 25%;">Tier A · Lead Offer</th>
-                  <th style="width: 26%; background: rgba(16, 185, 129, 0.16); color: #065F46;">Tier B · Target (Modeled)</th>
-                  <th style="width: 25%;">Tier C · Upper Cap</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Contracting Entity</strong></td>
-                  <td>Royal Authority Games LLC</td>
-                  <td style="background: rgba(16, 185, 129, 0.07); font-weight: 600;">Royal Authority Games LLC</td>
-                  <td>Royal Authority Games LLC</td>
-                </tr>
-                <tr class="hl">
-                  <td><strong>Royalty Rate (Net Wholesale)</strong></td>
-                  <td><strong>10.0%</strong> on Net Wholesale</td>
-                  <td><strong>10.0%</strong> on Net Wholesale</td>
-                  <td><strong>10.0%–11.0%</strong> Net Wholesale</td>
-                </tr>
-                <tr>
-                  <td><strong>KS &amp; DTC Royalty Base</strong></td>
-                  <td>Wholesale-Equiv. (4.00% MSRP)</td>
-                  <td style="background: rgba(16, 185, 129, 0.07); font-weight: 600;">Wholesale-Equiv. (4.00% MSRP)</td>
-                  <td>Wholesale-Equiv. (4.0%–4.4%)</td>
-                </tr>
-                <tr>
-                  <td><strong>3-Year Minimum Guarantee</strong></td>
-                  <td><strong>$25,000</strong> Total MG</td>
-                  <td style="background: rgba(16, 185, 129, 0.07);"><strong>$35,000</strong> Total MG</td>
-                  <td><strong>$50,000</strong> Total MG</td>
-                </tr>
-                <tr>
-                  <td><strong>Kickstarter-Gated MG Tranches</strong></td>
-                  <td>$0 sign · $15K KS · $10K Y2</td>
-                  <td style="background: rgba(16, 185, 129, 0.07); font-weight: 600;">$2.5K sign · $17.5K KS · $15K Y2</td>
-                  <td>$5K sign · $22.5K KS · $22.5K Y2</td>
-                </tr>
-                <tr>
-                  <td><strong>Territory &amp; Initial Term</strong></td>
-                  <td>Worldwide English · 3 Yrs (+2)</td>
-                  <td style="background: rgba(16, 185, 129, 0.07); font-weight: 600;">Worldwide English · 3 Yrs (+2)</td>
-                  <td>NA, UK, EU, ANZ English · 3 Yrs</td>
-                </tr>
-                <tr>
-                  <td><strong>Approvals &amp; Reporting</strong></td>
-                  <td colspan="3">10-business-day Re-Logic approval SLA · Quarterly transparent statements &amp; wire settlement · Full audit rights</td>
-                </tr>
-              </tbody>
-            </table>
-            <div style="font-size: 13px; color: var(--ink-muted); padding-top: 12px;">
-              All tiers include explicit non-overlap with Paper Fort Games' cooperative board game and proposed 3-beat zero-cash owned-channel co-marketing.
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">11 · Community &amp; Store Retention</div>
+            <h2 class="slide-title">Organized Play <span class="gold">Across Every Table</span></h2>
+            <p class="slide-sub">Royal Authority Games runs a proven four-tier competitive ladder that turns casual Terraria fans into weekly local game store regulars.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
+
+        <div class="op-stairs">
+          <div class="obsidian-card op-step op-step--1" style="border-top: 5px solid #4ADE80;">
+            <div>
+              <div class="kicker">Tier 1 · Weekly</div>
+              <h3>Weekly Store Play</h3>
+              <p>Turnkey local game store event kits featuring participation promo cards, Learn-to-Play starter sessions, and casual boss-raid nights.</p>
             </div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--emerald-lt);">HUNDREDS OF LOCAL GAME STORES</div>
+          </div>
+
+          <div class="obsidian-card op-step op-step--2" style="border-top: 5px solid #38BDF8;">
+            <div>
+              <div class="kicker">Tier 2 · Quarterly</div>
+              <h3>Store Championships</h3>
+              <p>Set-release prerelease weekends and seasonal Store Championships awarding exclusive full-art champion playmats and foil invites.</p>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:#38BDF8;">4 SEASONS PER YEAR</div>
+          </div>
+
+          <div class="obsidian-card op-step op-step--3" style="border-top: 5px solid #C084FC;">
+            <div>
+              <div class="kicker">Tier 3 · Major Events</div>
+              <h3>Regional Championships</h3>
+              <p>High-energy convention and major-metro tournaments with streamed feature matches, artist signings, and creator showcases.</p>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:#C084FC;">CONVENTION &amp; METRO HUBS</div>
+          </div>
+
+          <div class="parchment-card op-step op-step--4" style="border-top: 6px solid #D9A84E;">
+            <div>
+              <div class="parchment-kicker">Tier 4 · Annual Pinnacle</div>
+              <h3 class="accent-gold">Nationals &amp; Worlds</h3>
+              <p>An annual flagship championship celebrating top competitors and collectors worldwide, anchored by exclusive commemorative trophies and next-year set reveals.</p>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:#8A5A10; font-weight:700;">ANNUAL FLAGSHIP SHOWCASE</div>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>For Discussion · Subject to Definitive License Agreement · Royal Authority Games LLC</span>
-          <span class="pg">18 / 20</span>
-        </div>
+        <footer class="slide-footer">
+          <span class="credit">Supported by full tournament software, judge program, and distributor-aligned store kits.</span>
+          <span class="slide-num">12 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 19: 24-MONTH FINANCIALS & RE-LOGIC ROYALTY UPSIDE
+           SLIDE 13: LAUNCH ROADMAP & GO-TO-MARKET
            ================================================================ -->
-      <section class="slide biome-underworld" data-chapter="deal" data-title="24-Month Financials &amp; Re-Logic Royalty Upside">
-        <div class="slide-top">
-          <div class="kicker"><span class="kicker-dot"></span>16 · Financial Projections (Modeled at 10.0% Royalty)</div>
-          <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
-        </div>
-        <h2 class="slide-title">Projected <span class="t-gold">$212,464</span> in Re-Logic Royalties (<span class="t-emerald">6.07x MG</span>)</h2>
-        <p class="slide-sub" style="margin-bottom: 18px;">Modeled on verified 2026 print, freight, and tariff benchmarks (HTS 9504.40.00.00) with conservative Kickstarter and retail volumes.</p>
+      <section class="slide" data-chapter="op" data-title="Launch Roadmap & Go-To-Market">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div class="slide-body">
-          <div style="display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; flex: 1 1 auto; align-items: stretch;">
-            <div style="padding: 26px 28px; border-radius: 18px; background: rgba(18, 12, 22, 0.85); border: 2px solid rgba(245, 184, 61, 0.55); display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--gold-bright); letter-spacing: 0.14em; margin-bottom: 4px;">RE-LOGIC 24-MONTH ROYALTY OUTCOMES</div>
-                <div style="font-family: var(--font-cond); font-size: 68px; font-weight: 800; color: var(--gold-bright); line-height: 0.95; margin-bottom: 18px;">$212,464 <span style="font-size: 28px; color: var(--emerald-bright);">BASE CASE</span></div>
+        <header class="slide-header">
+          <div class="kicker">12 · Disciplined Execution</div>
+          <h2 class="slide-title">Launch Roadmap <span class="gold">&amp; Go-To-Market</span></h2>
+          <p class="slide-sub">A four-phase rollout designed to build organic Terraria community excitement first, then scale smoothly into permanent hobby retail.</p>
+        </header>
 
-                <div class="bar-row">
-                  <div class="bar-meta"><span>3-Year Minimum Guarantee (Tier B)</span><strong>$35,000</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 15.2%; background: linear-gradient(90deg, #64748B, #94A3B8);"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta"><span>50% Volume Stress Test (3.04x MG)</span><strong>$106,232</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 46.3%; background: linear-gradient(90deg, #9333EA, #C084FC);"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-meta"><span>Base Case Standalone (6.07x MG)</span><strong>$212,464</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 92.6%; background: linear-gradient(90deg, #F59E0B, #FFE07D);"></div></div>
-                </div>
-                <div class="bar-row" style="margin-bottom: 0;">
-                  <div class="bar-meta"><span>Co-Marketing Upside · $750K KS (6.55x MG)</span><strong>$229,422</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #10B981, #34D399);"></div></div>
-                </div>
-              </div>
-              <div style="font-size: 13px; color: #CBD5E1; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14);">
-                Full $35,000 MG recouped in <strong>Month 8</strong> (Set 1 retail release), shifting Re-Logic into quarterly overages across Sets 1–4.
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; justify-content: space-between;">
-              <table class="data-table" style="font-size: 14.5px;">
-                <thead>
-                  <tr>
-                    <th>24-Month Scenario (Tier B · 10.0%)</th>
-                    <th class="num">24-Mo Rev</th>
-                    <th class="num">Re-Logic</th>
-                    <th class="num">Mult.</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="hl">
-                    <td><strong>Base Case Standalone</strong><br /><span style="font-size: 12px; color: #CBD5E1;">$25K pre-KS GTM · $368K KS · Sets 1–3 retail</span></td>
-                    <td class="num">$3,239,318</td>
-                    <td class="num">$212,464</td>
-                    <td class="num">6.07x</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Co-Marketing Path A (Cash-Min)</strong><br /><span style="font-size: 12px; color: #94A3B8;">$11K pre-KS GTM + 3-Beat Re-Logic owned media</span></td>
-                    <td class="num">$3,239,318</td>
-                    <td class="num">$212,464</td>
-                    <td class="num">6.07x</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Co-Marketing Path B (KS Upside)</strong><br /><span style="font-size: 12px; color: #94A3B8;">$25K GTM + 3-Beat owned media ($750K KS)</span></td>
-                    <td class="num">$3,620,848</td>
-                    <td class="num">$229,422</td>
-                    <td class="num">6.55x</td>
-                  </tr>
-                  <tr>
-                    <td><strong>50% Volume Downside Stress Test</strong><br /><span style="font-size: 12px; color: #94A3B8;">Half unit volume across KS, wholesale &amp; DTC</span></td>
-                    <td class="num">$1,619,659</td>
-                    <td class="num">$106,232</td>
-                    <td class="num">3.04x</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px;">
-                <div style="padding: 16px 20px; border-radius: 12px; background: rgba(255,255,255,0.05); border-left: 4px solid var(--emerald);">
-                  <div style="font-family: var(--font-mono); font-size: 11px; color: var(--emerald-bright);">PUBLISHER 24-MO NET PROFIT</div>
-                  <div style="font-family: var(--font-cond); font-size: 38px; font-weight: 800; color: #fff;">$1,700,577</div>
-                  <div style="font-size: 12.5px; color: #94A3B8;">Funds continuous OP &amp; Sets 2–4</div>
-                </div>
-                <div style="padding: 16px 20px; border-radius: 12px; background: rgba(255,255,255,0.05); border-left: 4px solid var(--gold);">
-                  <div style="font-family: var(--font-mono); font-size: 11px; color: var(--gold-bright);">YEAR 2 AVG NET PROFIT / MO</div>
-                  <div style="font-family: var(--font-cond); font-size: 38px; font-weight: 800; color: #fff;">$98,624/MO</div>
-                  <div style="font-size: 12.5px; color: #94A3B8;">12/12 Y2 months above $10K floor</div>
-                </div>
-              </div>
-            </div>
+        <div class="grid-4" style="margin-bottom: 20px;">
+          <div class="parchment-card">
+            <div class="parchment-kicker">Phase 1 · Creative</div>
+            <h3 class="accent-emerald">Art &amp; Approval</h3>
+            <p>Commission original illustrated Set 1 hero artwork, finalize Starter Deck balance, and complete Re-Logic creative sign-off on every card and box.</p>
+          </div>
+          <div class="parchment-card">
+            <div class="parchment-kicker">Phase 2 · Community</div>
+            <h3 class="accent-gold">Kickstarter Debut</h3>
+            <p>Coordinated reveal across Terraria creators, conventions, and Re-Logic community channels, using Kickstarter as a global demand catalyst.</p>
+          </div>
+          <div class="parchment-card">
+            <div class="parchment-kicker">Phase 3 · Retail</div>
+            <h3 class="accent-sapphire">Hobby Distribution</h3>
+            <p>Ship 12-box master cases through Tier-1 hobby distributors into hundreds of local game stores alongside day-one Prerelease Kits.</p>
+          </div>
+          <div class="parchment-card">
+            <div class="parchment-kicker">Phase 4 · Scale</div>
+            <h3 class="accent-crimson">Quarterly Cadence</h3>
+            <p>Launch quarterly expansions (<em>Hardmode Rising</em> and beyond) paired with Store Championships, Regionals, and annual Worlds.</p>
           </div>
         </div>
 
-        <div class="slide-foot">
-          <span>Planning Assumptions for Discussion · Royal Authority Games LLC</span>
-          <span class="pg">19 / 20</span>
+        <div class="obsidian-card" style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center;">
+          <div>
+            <h3>Co-Marketing Alignment with Re-Logic</h3>
+            <p>Following the exact playbook that powered Paper Fort Games' 15,237-backer campaign, light-touch Re-Logic owned-channel beats (Steam news post, State of the Game mention, and Discord/social announcement) multiply organic reach with zero disruption to Re-Logic's development team.</p>
+          </div>
+          <div>
+            <h3>Creator &amp; Convention Activation</h3>
+            <p>Hands-on demo tables at major tabletop conventions (Gen Con, PAX Unplugged, GAMA Expo) paired with Terraria YouTube and Twitch creator preview kits drive authentic word-of-mouth before retail day one.</p>
+          </div>
         </div>
+
+        <footer class="slide-footer">
+          <span class="credit">Launch timing and milestone schedule will be announced soon upon licensing alignment.</span>
+          <span class="slide-num">13 / 15</span>
+        </footer>
       </section>
 
       <!-- ================================================================
-           SLIDE 20: CLOSING HERO — LEADERSHIP, BRAND PROTECTION & NEXT STEPS
+           SLIDE 14: COMMERCIAL PARTNERSHIP OVERVIEW (CLEAN EXECUTIVE LEVEL)
            ================================================================ -->
-      <section class="slide slide--fullbleed" data-chapter="deal" data-title="Leadership, Brand Protection &amp; Next Steps">
-        <img class="divider-bg" src="assets/hero-vista.jpg" alt="Terraria vertical world vista" />
-        <div class="divider-scrim" style="background: linear-gradient(108deg, rgba(6, 10, 20, 0.96) 0%, rgba(6, 10, 20, 0.90) 58%, rgba(6, 10, 20, 0.56) 100%);"></div>
+      <section class="slide" data-chapter="deal" data-title="Commercial Partnership Overview">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
 
-        <div style="position: relative; z-index: 2; height: 100%; padding: 52px 72px 46px; display: flex; flex-direction: column;">
-          <div class="slide-top">
-            <div class="kicker"><span class="kicker-dot"></span>17 · Partnership &amp; Next Steps</div>
-            <div class="brand-pill"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        <header class="slide-header slide-header--left">
+          <div>
+            <div class="kicker">13 · Transparent Economics</div>
+            <h2 class="slide-title">Commercial <span class="gold">Partnership Overview</span></h2>
+            <p class="slide-sub">Simple, licensor-friendly terms built for transparent reporting, full creative control, and long-term franchise growth.</p>
+          </div>
+          <div class="brand-chip"><img src="assets/rag-logo.png" alt="RAG" /><span>Royal Authority Games</span></div>
+        </header>
+
+        <div class="grid-2" style="flex: 1; align-items: stretch;">
+          <div class="parchment-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="parchment-kicker">Core Licensing Framework</div>
+              <h3 class="accent-emerald">Aligned Incentives from Day One</h3>
+              <ul class="clean-list" style="margin-top: 12px;">
+                <li><strong>Royalty Rate:</strong> <strong>10.0% minimum royalty</strong> on net wholesale revenue across all TCG products and licensed accessories.</li>
+                <li><strong>Two-Phase Commercial Engine:</strong> Direct-to-community Kickstarter launch followed by permanent Tier-1 hobby distribution at standard <strong>40% wholesale</strong> in <strong>12-box distributor master cases</strong>.</li>
+                <li><strong>Minimum Guarantee:</strong> Milestone-structured minimum guarantee aligned to agreement execution, creative approval, and Set 1 launch.</li>
+                <li><strong>Quarterly Reporting:</strong> Clean quarterly royalty statements with full audit rights through <strong>Royal Authority Games LLC</strong> (Wyoming LLC).</li>
+              </ul>
+            </div>
           </div>
 
-          <h2 class="slide-title" style="font-size: 66px;">Let's Bring <span class="t-gold">Terraria</span> to Every Local Game Store</h2>
-          <p class="slide-sub" style="margin-bottom: 24px;">Proven indie TCG leadership, ironclad brand stewardship, and a fast path from intro call to signed term sheet.</p>
+          <div class="obsidian-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="kicker">Brand Stewardship Guarantees</div>
+              <h3>Protecting What Makes Terraria Special</h3>
+              <ul class="clean-list" style="margin-top: 12px;">
+                <li><strong>100% Re-Logic Creative Sign-Off:</strong> Full approval rights on card mechanics, lore flavor, original illustrations, packaging, and marketing copy.</li>
+                <li><strong>Zero Board Game Overlap:</strong> Strictly scoped to competitive 1v1 collectible trading card products, amplifying Paper Fort Games' cooperative board game ecosystem.</li>
+                <li><strong>Experienced Print &amp; Freight Supply Chain:</strong> Established TCG manufacturing partners delivering tournament-grade card stock, crisp foil treatments, and reliable global fulfillment.</li>
+                <li><strong>Dedicated Organized Play Investment:</strong> Ongoing publisher funding for store kits, tournament software, and championship events.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: 28px; flex: 1 1 auto;">
-            <div style="padding: 24px 26px; border-radius: 16px; background: rgba(9, 16, 30, 0.84); border-top: 4px solid var(--emerald);">
-              <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--emerald-bright); font-weight: 700; margin-bottom: 6px;">PUBLISHER LEADERSHIP</div>
-              <h3 style="font-family: var(--font-cond); font-size: 32px; color: #fff; text-transform: uppercase; margin-bottom: 12px;">Royal Authority Games LLC</h3>
-              <ul class="clean-list" style="font-size: 15px;">
+        <footer class="slide-footer">
+          <span class="credit">Detailed financial model and draft term sheet available immediately for Re-Logic &amp; Bits + Pixels review.</span>
+          <span class="slide-num">14 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 15: ROYAL AUTHORITY GAMES & NEXT STEPS
+           ================================================================ -->
+      <section class="slide" data-chapter="deal" data-title="Royal Authority Games & Next Steps">
+        <img class="slide-bg-art" src="assets/relogic-world-hero.jpg" alt="" />
+        <div class="slide-bg-vignette"></div>
+
+        <header class="slide-header">
+          <div class="kicker">14 · Let's Build Together</div>
+          <h2 class="slide-title">Let's Bring <span class="gold">Terraria</span> to Every Local Game Store</h2>
+          <p class="slide-sub">Proven indie TCG leadership, ironclad brand stewardship, and a direct path from intro call to Set 1 art sprint.</p>
+        </header>
+
+        <div class="grid-3" style="flex: 1; align-items: stretch;">
+          <div class="parchment-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="parchment-kicker">Publisher Leadership</div>
+              <h3 class="accent-emerald">Royal Authority Games LLC</h3>
+              <ul class="clean-list">
                 <li><strong>Garett Kiley, CEO:</strong> Licensing, operations, manufacturing, hobby distribution, and Kickstarter delivery.</li>
                 <li><strong>Ridge Kiley, Co-Founder &amp; Creative:</strong> TCG game design, lore stewardship, community, and Organized Play.</li>
-                <li><strong>Track Record:</strong> Proven leadership taking TCGs from Kickstarter into hundreds of local game stores and championship ladders.</li>
+                <li><strong>Proven Track Record:</strong> Hands-on experience launching collectible card games from crowdfunding into hundreds of local game stores and championship play.</li>
               </ul>
             </div>
-
-            <div style="padding: 24px 26px; border-radius: 16px; background: rgba(9, 16, 30, 0.84); border-top: 4px solid var(--gold);">
-              <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--gold-bright); font-weight: 700; margin-bottom: 6px;">OUR PLEDGE TO RE-LOGIC</div>
-              <h3 style="font-family: var(--font-cond); font-size: 32px; color: #fff; text-transform: uppercase; margin-bottom: 12px;">Three Brand Guarantees</h3>
-              <ul class="clean-list" style="font-size: 15px;">
-                <li><strong>100% Illustrated Fantasy Art:</strong> Zero pixel art, zero shortcuts, full Re-Logic creative sign-off on every card and box.</li>
-                <li><strong>Zero Category Overlap:</strong> Competitive 1v1 TCG that amplifies Terraria alongside Paper Fort's cooperative board game.</li>
-                <li><strong>Transparent Economics:</strong> Clean Wyoming LLC, 10.0% minimum net wholesale royalty, quarterly reporting, open audit rights.</li>
-              </ul>
-            </div>
-
-            <div style="padding: 24px 26px; border-radius: 16px; background: linear-gradient(155deg, rgba(245, 184, 61, 0.22), rgba(9, 16, 30, 0.92)); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--gold-bright); font-weight: 700; margin-bottom: 6px;">IMMEDIATE NEXT STEPS</div>
-                <h3 style="font-family: var(--font-cond); font-size: 32px; color: #fff; text-transform: uppercase; margin-bottom: 12px;">Fast Path to Kickoff</h3>
-                <ul class="clean-list" style="font-size: 15px;">
-                  <li><strong>1. 20-Minute Intro Call:</strong> Review Set 1 rules, starter decklists, and illustrated art direction with Ted, Andrew, and Bits + Pixels.</li>
-                  <li><strong>2. Term Sheet Alignment:</strong> Confirm 10.0% royalty tier, MG milestones, and 3-beat co-marketing cadence.</li>
-                  <li><strong>3. Stage 1 Art Sprint:</strong> Commission 18 hero illustrations for Re-Logic sign-off and reveal.</li>
-                </ul>
-              </div>
-              <div style="margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: rgba(6, 9, 17, 0.85); border: 1px solid rgba(245, 184, 61, 0.5);">
-                <div style="font-size: 14px; font-weight: 800; color: #FFFFFF;">Garett Kiley · CEO, Royal Authority Games LLC</div>
-                <div style="font-family: var(--font-mono); font-size: 13.5px; color: var(--gold-bright); margin-top: 3px;">info@royalauthoritygames.com</div>
-                <div style="font-size: 12.5px; color: #CBD5E1; margin-top: 2px;">https://www.royalauthoritygames.com</div>
-              </div>
+            <div style="margin-top:16px; display:flex; align-items:center; gap:12px;">
+              <img src="assets/rag-logo.png" alt="Royal Authority Games LLC" style="height:44px; width:auto; background:#FFF; padding:4px 8px; border-radius:6px; border:1px solid rgba(0,0,0,0.12);" />
+              <span style="font-family:var(--font-mono); font-size:10.5px; color:#5E676B;">CLEAN WYOMING LLC</span>
             </div>
           </div>
 
-          <div class="slide-foot" style="margin-top: 20px;">
-            <span>Royal Authority Games LLC · Confidential Proposal for Re-Logic &amp; Bits + Pixels</span>
-            <span class="pg">20 / 20</span>
+          <div class="obsidian-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="kicker">Immediate Next Steps</div>
+              <h3>Fast Path to Kickoff</h3>
+              <ul class="clean-list" style="margin-top: 10px;">
+                <li><strong>1. 20-Minute Intro Call:</strong> Walk Ted, Andrew, and Bits + Pixels through Set 1 gameplay, starter decklists, and our original illustrated art brief.</li>
+                <li><strong>2. Term Sheet Alignment:</strong> Confirm territory scope, 10.0% royalty structure, minimum guarantee milestones, and light-touch co-marketing beats.</li>
+                <li><strong>3. Stage 1 Original Art Sprint:</strong> Commission initial original Set 1 hero illustrations for Re-Logic creative review and approval.</li>
+              </ul>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 8px; background: rgba(217, 168, 78, 0.12); border: 1px solid var(--gold-line);">
+              <div style="font-weight: 700; color: var(--text-light); font-size: 14px;">Garett Kiley · CEO, Royal Authority Games LLC</div>
+              <div style="font-family: var(--font-mono); font-size: 12px; color: var(--gold-bright); margin-top: 3px;">info@royalauthoritygames.com</div>
+              <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); margin-top: 2px;">https://www.royalauthoritygames.com</div>
+            </div>
+          </div>
+
+          <div class="floating-box-wrap" style="padding: 10px;">
+            <img src="assets/pfg-box-angled.png" alt="Terraria: The Board Game official box art reference" style="max-height: 410px;" />
+            <div class="floating-box-cap">Visual Ref: Terraria: The Board Game (Paper Fort Games)</div>
           </div>
         </div>
+
+        <footer class="slide-footer">
+          <span class="credit">Confidential Licensing Proposal · Royal Authority Games LLC · Official visual references credited to Paper Fort Games &amp; Re-Logic.</span>
+          <span class="slide-num">15 / 15</span>
+        </footer>
       </section>
 
     </div>
