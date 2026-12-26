@@ -213,3 +213,116 @@ window.addEventListener('scroll', function(){
   if(prog) prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
 }, { passive: true });
 })();
+
+/* Terraria TCG Vol. 1 treatment showcase (added on vol1-main-deck-update) */
+(function(){
+  var CHARS = {
+    guide:     {slug:'01-the-guide',      name:'The Guide',      faction:'Forest Faction',  role:'Helpful Survivor',     pwr:'3 PWR', grit:'5 GRIT',  a1:'Guiding Light',    t1:'Look at the top 3 cards of your deck and put one into your hand.', a2:'Flaming Arrow',   t2:'Fire a burning shot. Target takes 2 damage over time.', num:'01/05'},
+    eye:       {slug:'02-eye-of-cthulhu', name:'Eye of Cthulhu', faction:'Crimson Faction', role:'Terrifying Boss',      pwr:'7 PWR', grit:'10 GRIT', a1:'Swarm Attack',     t1:'Summon 2 Servants to intercept incoming attacks.',                 a2:'Rapid Dash',      t2:'Ram forward with fury. Deal massive impact damage to one foe.', num:'02/05'},
+    dryad:     {slug:'03-the-dryad',      name:'The Dryad',      faction:'Gold Faction',    role:"Nature's Protector",   pwr:'4 PWR', grit:'6 GRIT',  a1:"Dryad's Blessing", t1:'All allies gain +1 GRIT defense and a protective nature aura.',     a2:'Purifying Roots', t2:'Tangle one enemy and remove negative status effects from an ally.', num:'03/05'},
+    skeletron: {slug:'04-skeletron',      name:'Skeletron',      faction:'Purple Faction',  role:'Dungeon Guardian',     pwr:'8 PWR', grit:'12 GRIT', a1:'Hand Sweep',       t1:'Strike 2 targets simultaneously with giant skeletal hands.',       a2:'Spinning Skull',  t2:'Skeletron spins rapidly, dealing heavy damage across the board.', num:'04/05'},
+    truffle:   {slug:'05-the-truffle',    name:'The Truffle',    faction:'Blue Faction',    role:'Glowing Fungi Friend', pwr:'3 PWR', grit:'6 GRIT',  a1:'Shroomite Spores', t1:'Scatter glowing spores that blind enemies and illuminate the area.', a2:'Fungi Shield',    t2:'Absorb incoming attack and heal 1 GRIT to an ally.', num:'05/05'}
+  };
+  var TREATS = {
+    'full-art':  {label:'Full Art',      desc:'Full Art: edge to edge painted scenes with the card frame carried by the art itself.'},
+    'half-art':  {label:'Half Art',      desc:'Half Art: illustrated art window above a clear rules panel, framed in each faction color.'},
+    'comic-alt': {label:'Comic Alt Art', desc:'Comic Alt Art: black and white comic book inks with bold outlines, halftone shading and panel energy.'},
+    'pixel-alt': {label:'Pixel Alt Art', desc:"Pixel Alt Art: a tribute to Terraria's pixel roots, with the same scenes redrawn in chunky pixel art."}
+  };
+  var ORDER = ['full-art','half-art','comic-alt','pixel-alt'];
+  var grid = document.getElementById('v1-grid');
+  if(!grid) return;
+  var desc = document.getElementById('v1-desc');
+  var tabs = [].slice.call(document.querySelectorAll('.v1tab'));
+  var figs = [].slice.call(grid.querySelectorAll('.v1-card'));
+  var current = 'full-art';
+
+  function set(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt; }
+
+  function buildAll(){
+    if(grid.getAttribute('data-built-all')) return;
+    ORDER.forEach(function(t){
+      figs.forEach(function(f){
+        var key = f.getAttribute('data-v1'), c = CHARS[key];
+        var n = f.cloneNode(true);
+        n.setAttribute('data-treat', t);
+        var img = n.querySelector('img');
+        img.src = 'assets/vol1/' + t + '-' + c.slug + '.jpg';
+        img.alt = c.name + ' ' + TREATS[t].label + ', Terraria TCG Vol. 1';
+        img.loading = 'lazy';
+        n.querySelector('figcaption i').textContent = c.faction + ' \u00b7 ' + TREATS[t].label;
+        grid.appendChild(n);
+        bindCard(n);
+      });
+    });
+    grid.setAttribute('data-built-all', '1');
+  }
+
+  function setTreat(t){
+    current = t;
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-treat') === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if(t === 'all'){
+      buildAll();
+      grid.classList.add('all');
+      grid.setAttribute('data-treat', 'all');
+      figs.forEach(function(f){ f.style.display = 'none'; });
+      if(desc) desc.textContent = 'All 20 Vol. 1 cards, grouped by treatment: Full Art, Half Art, Comic Alt Art and Pixel Alt Art.';
+      return;
+    }
+    grid.classList.remove('all');
+    grid.setAttribute('data-treat', t);
+    figs.forEach(function(f){
+      f.style.display = '';
+      var c = CHARS[f.getAttribute('data-v1')];
+      var img = f.querySelector('img');
+      img.src = 'assets/vol1/' + t + '-' + c.slug + '.jpg';
+      img.alt = c.name + ' ' + TREATS[t].label + ', Terraria TCG Vol. 1';
+      f.querySelector('figcaption i').textContent = c.faction + ' \u00b7 ' + TREATS[t].label;
+      f.setAttribute('data-treat', t);
+    });
+    if(desc) desc.textContent = TREATS[t].desc;
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ setTreat(b.getAttribute('data-treat')); }); });
+
+  function inspect(key, t){
+    var c = CHARS[key]; if(!c) return;
+    var tl = TREATS[t].label;
+    [].slice.call(document.querySelectorAll('#rar-grid figure')).forEach(function(f){ f.classList.remove('active'); });
+    [].slice.call(document.querySelectorAll('[data-v1]')).forEach(function(f){
+      var ft = f.getAttribute('data-treat') || (f.closest('.v1-grid') ? f.closest('.v1-grid').getAttribute('data-treat') : null);
+      f.classList.toggle('active', f.getAttribute('data-v1') === key && ft === t);
+    });
+    set('ci-lbl-cost', 'Faction:'); set('ci-lbl-atk', 'Power:'); set('ci-lbl-hp', 'Grit:'); set('ci-lbl-depth', 'Role:');
+    set('ci-tier', 'Vol. 1 \u00b7 ' + tl);
+    set('ci-rarity', tl + ' \u00b7 Vol. 1 ' + c.num);
+    set('ci-role', c.faction + ' \u00b7 ' + c.role);
+    set('ci-name', c.name);
+    set('ci-cost', c.faction.replace(' Faction', ''));
+    set('ci-atk', c.pwr); set('ci-hp', c.grit); set('ci-depth', c.role);
+    set('ci-trig-t', c.a1 + ' & ' + c.a2);
+    set('ci-trig-p', c.a1 + ': ' + c.t1 + ' ' + c.a2 + ': ' + c.t2);
+    set('ci-lore-p', c.name + ' in the Vol. 1 ' + tl + ' treatment, printed as Terraria TCG ' + c.num + ' (' + c.faction + ').');
+  }
+  function bindCard(el){
+    function go(){
+      var t = el.getAttribute('data-treat');
+      if(!t){ var g = el.closest('.v1-grid'); t = g ? g.getAttribute('data-treat') : 'full-art'; }
+      if(t === 'all') t = 'full-art';
+      inspect(el.getAttribute('data-v1'), t);
+    }
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  }
+  figs.forEach(bindCard);
+  [].slice.call(document.querySelectorAll('.v1c-cell')).forEach(bindCard);
+  [].slice.call(document.querySelectorAll('#rar-grid figure')).forEach(function(f){
+    f.addEventListener('click', function(){
+      [].slice.call(document.querySelectorAll('[data-v1]')).forEach(function(v){ v.classList.remove('active'); });
+    });
+  });
+  setTreat('full-art');
+})();
