@@ -47,22 +47,22 @@ CARDS = [
         "pip": "#c084fc",
     },
     {
-        "file": "tier-3-fullart.png",
-        "tier": "fullart",
+        "file": "tier-3-blood-moon.png",
+        "tier": "blood_moon",
         "name": "Eater of Worlds",
         "type_line": "BOSS · CORRUPTION LEVIATHAN",
         "badge": "CORRUPTION",
-        "accent": "#9333ea",
-        "accent2": "#22d3ee",
+        "accent": "#dc2626",
+        "accent2": "#fb7185",
         "cost": "6",
         "atk": "7",
         "hp": "6",
         "keyword": "ENRAGE",
-        "kw_color": "#6b21a8",
+        "kw_color": "#991b1b",
         "rules": "Whenever Eater of Worlds takes non-lethal damage, create a <b>2/2 Segment</b> token in your frontline.",
         "art": "assets/art-eater-of-worlds.jpg",
-        "num": "126/120 · FULL ART",
-        "pip": "#2dd4bf",
+        "num": "126/120 · BLOOD MOON",
+        "pip": "#f43f5e",
     },
     {
         "file": "tier-4-gold.png",
@@ -79,7 +79,7 @@ CARDS = [
         "kw_color": "#b45309",
         "rules": "On attack, summon two <b>1/1 Stinger</b> tokens. Whenever a Jungle ally attacks, restore <b>1 HP</b> to Queen Bee.",
         "art": "assets/art-queen-bee.jpg",
-        "num": "134/120 · GOLD ETCHED",
+        "num": "134/120 · 24K GOLD",
         "pip": "#facc15",
     },
     {
@@ -271,9 +271,28 @@ def card_html(c, port):
     background:
       linear-gradient(180deg, rgba(4,8,18,0.62) 0%, rgba(4,8,18,0.08) 18%, rgba(4,8,18,0) 48%, rgba(4,8,18,0.38) 68%, rgba(4,8,18,0.92) 100%);
   }}
-  .tier-fullart .vignette {{
+  .tier-blood_moon {{
+    background: linear-gradient(150deg, #1a0206 0%, #450a0a 45%, #7f1d1d 75%, #120205 100%) !important;
+  }}
+  .tier-blood_moon .art {{
+    filter: grayscale(0.42) sepia(1) saturate(4.4) hue-rotate(-52deg) contrast(1.28) brightness(0.84);
+  }}
+  .tier-blood_moon .vignette {{
     background:
-      linear-gradient(180deg, rgba(4,8,18,0.48) 0%, rgba(4,8,18,0) 16%, rgba(4,8,18,0) 56%, rgba(4,8,18,0.30) 74%, rgba(4,8,18,0.84) 100%);
+      radial-gradient(circle at 74% 20%, rgba(254,202,202,0.55) 0%, rgba(239,68,68,0.48) 14%, rgba(185,28,28,0.22) 30%, transparent 56%),
+      linear-gradient(180deg, rgba(24,2,6,0.58) 0%, rgba(69,10,10,0.08) 20%, rgba(69,10,10,0.06) 52%, rgba(36,4,8,0.56) 72%, rgba(16,2,5,0.94) 100%);
+  }}
+  .tier-gold {{
+    background: linear-gradient(145deg, #5c3702 0%, #c88a0c 35%, #f7d154 55%, #a16207 82%, #4a2b02 100%) !important;
+  }}
+  .tier-gold .art {{
+    filter: sepia(1) saturate(3.2) hue-rotate(-10deg) contrast(1.24) brightness(1.06);
+    opacity: 0.94;
+  }}
+  .tier-gold .vignette {{
+    background:
+      radial-gradient(circle at 50% 34%, rgba(254,249,195,0.28) 0%, rgba(245,158,11,0.14) 44%, rgba(66,32,6,0.68) 100%),
+      linear-gradient(180deg, rgba(69,36,4,0.55) 0%, rgba(120,66,6,0.08) 22%, rgba(120,66,6,0.05) 52%, rgba(66,32,6,0.58) 72%, rgba(36,18,2,0.92) 100%);
   }}
 
   /* Tier-specific holographic & gold-etched foil overlays */
@@ -289,14 +308,34 @@ def card_html(c, port):
         rgba(56,189,248,0) 78%);
     mix-blend-mode: screen;
   }}
+  .tier-blood_moon .holo {{
+    background:
+      radial-gradient(circle at 74% 20%, rgba(254,226,226,0.42) 0%, rgba(244,63,94,0.30) 18%, transparent 46%),
+      linear-gradient(128deg,
+        rgba(244,63,94,0) 10%,
+        rgba(244,63,94,0.32) 28%,
+        rgba(254,202,202,0.26) 44%,
+        rgba(220,38,38,0.22) 60%,
+        rgba(251,113,133,0.28) 76%,
+        rgba(244,63,94,0) 92%);
+    mix-blend-mode: screen;
+  }}
   .tier-gold .holo {{
     background:
-      linear-gradient(132deg,
-        rgba(253,224,71,0) 10%,
-        rgba(253,224,71,0.24) 30%,
-        rgba(245,158,11,0.14) 48%,
-        rgba(254,240,138,0.28) 64%,
-        rgba(245,158,11,0) 82%);
+      repeating-linear-gradient(90deg,
+        rgba(254,249,195,0.09) 0px, rgba(254,249,195,0.09) 1px,
+        transparent 1px, transparent 4px),
+      repeating-radial-gradient(circle at 50% 36%,
+        rgba(254,240,138,0.20) 0px, rgba(254,240,138,0.20) 2px,
+        transparent 2px, transparent 14px),
+      linear-gradient(125deg,
+        rgba(254,249,195,0) 6%,
+        rgba(254,249,195,0.48) 24%,
+        rgba(250,204,21,0.24) 40%,
+        rgba(255,251,235,0.54) 56%,
+        rgba(245,158,11,0.28) 72%,
+        rgba(254,240,138,0.44) 86%,
+        rgba(245,158,11,0) 96%);
     mix-blend-mode: screen;
   }}
   .tier-serialized .holo {{
@@ -418,14 +457,20 @@ def card_html(c, port):
     border: 1.5px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }}
-  .tier-fullart .glass-panel {{
-    background: linear-gradient(180deg, rgba(8, 14, 26, 0.54) 0%, rgba(5, 9, 18, 0.76) 100%);
-    border-color: rgba(45, 212, 191, 0.34);
+  .tier-blood_moon .glass-panel {{
+    background: linear-gradient(180deg, rgba(36, 4, 10, 0.82) 0%, rgba(18, 2, 6, 0.94) 100%);
+    border: 2px solid rgba(244, 63, 94, 0.85);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.68), inset 0 1px 0 rgba(254,202,202,0.45), 0 0 28px rgba(220,38,38,0.35);
   }}
+  .tier-blood_moon .biome-pill {{
+    border-color: rgba(244,63,94,0.75);
+    background: rgba(34, 4, 10, 0.84);
+  }}
+  .tier-blood_moon .type-line {{ color: rgba(253, 164, 175, 0.90); }}
   .tier-gold .glass-panel {{
-    background: linear-gradient(180deg, rgba(22, 16, 8, 0.74) 0%, rgba(12, 9, 4, 0.90) 100%);
-    border: 1.5px solid rgba(253, 224, 71, 0.55);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.62), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    background: linear-gradient(180deg, rgba(64, 40, 4, 0.84) 0%, rgba(32, 18, 2, 0.93) 100%);
+    border: 2.5px solid rgba(254, 240, 138, 0.95);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,251,235,0.72), 0 0 32px rgba(250,204,21,0.40);
   }}
   .tier-serialized .glass-panel {{
     background: linear-gradient(180deg, rgba(26, 10, 10, 0.74) 0%, rgba(12, 6, 8, 0.90) 100%);
@@ -543,24 +588,49 @@ def card_html(c, port):
     <svg class="frame-svg" viewBox="0 0 750 1050" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="fg" x1="0" y1="0" x2="750" y2="1050" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="{"#fef08a" if tier in ("gold","serialized") else ("#67e8f9" if tier=="foil" else ("#6ee7b7" if tier=="vg_altart" else "#e2e8f0"))}" stop-opacity="0.92"/>
-          <stop offset="48%" stop-color="{"#f59e0b" if tier in ("gold","serialized") else ("#c084fc" if tier=="foil" else ("#a78bfa" if tier=="vg_altart" else "#64748b"))}" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="{"#fde047" if tier in ("gold","serialized") else ("#38bdf8" if tier=="foil" else ("#34d399" if tier=="vg_altart" else "#cbd5e1"))}" stop-opacity="0.92"/>
+          <stop offset="0%" stop-color="{"#fef08a" if tier in ("gold","serialized") else ("#67e8f9" if tier=="foil" else ("#fda4af" if tier=="blood_moon" else ("#6ee7b7" if tier=="vg_altart" else "#e2e8f0")))}" stop-opacity="0.92"/>
+          <stop offset="48%" stop-color="{"#f59e0b" if tier in ("gold","serialized") else ("#c084fc" if tier=="foil" else ("#dc2626" if tier=="blood_moon" else ("#a78bfa" if tier=="vg_altart" else "#64748b")))}" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="{"#fde047" if tier in ("gold","serialized") else ("#38bdf8" if tier=="foil" else ("#f43f5e" if tier=="blood_moon" else ("#34d399" if tier=="vg_altart" else "#cbd5e1")))}" stop-opacity="0.92"/>
         </linearGradient>
       </defs>
-      {"" if tier == "fullart" else '''
-      <path d="M 42 14 L 708 14 L 736 42 L 736 1008 L 708 1036 L 42 1036 L 14 1008 L 14 42 Z"
-            stroke="url(#fg)" stroke-width="''' + ("3" if tier in ("gold","serialized") else "1.8") + '''" stroke-opacity="0.9"/>
-      '''}
       {'''
-      <path d="M 20 82 L 20 38 L 38 20 L 82 20 M 668 20 L 712 20 L 730 38 L 730 82 M 20 968 L 20 1012 L 38 1030 L 82 1030 M 668 1030 L 712 1030 L 730 1012 L 730 968"
-            stroke="url(#fg)" stroke-width="2.6" stroke-linecap="round"/>
-      ''' if tier == "fullart" else ('''
+      <rect x="6" y="6" width="738" height="1038" rx="34" fill="none" stroke="url(#fg)" stroke-width="18" stroke-opacity="0.98"/>
+      <rect x="17" y="17" width="716" height="1016" rx="25" fill="none" stroke="#fffbeb" stroke-width="2.6" stroke-opacity="0.90"/>
+      <path d="M 46 25 L 704 25 L 725 46 L 725 1004 L 704 1025 L 46 1025 L 25 1004 L 25 46 Z"
+            stroke="#fde047" stroke-width="2.2" stroke-opacity="0.78"/>
+      <path d="M 25 108 L 25 46 L 46 25 L 108 25 M 642 25 L 704 25 L 725 46 L 725 108 M 25 942 L 25 1004 L 46 1025 L 108 1025 M 642 1025 L 704 1025 L 725 1004 L 725 942"
+            stroke="#fffbeb" stroke-width="6" stroke-linecap="square"/>
+      <g stroke="#fef08a" stroke-opacity="0.24" stroke-width="1.3">
+        <line x1="375" y1="360" x2="25" y2="25"/><line x1="375" y1="360" x2="375" y2="25"/><line x1="375" y1="360" x2="725" y2="25"/>
+        <line x1="375" y1="360" x2="725" y2="360"/><line x1="375" y1="360" x2="25" y2="360"/>
+        <line x1="375" y1="360" x2="725" y2="680"/><line x1="375" y1="360" x2="25" y2="680"/>
+      </g>
+      ''' if tier == "gold" else ('''
+      <defs>
+        <radialGradient id="bmoon" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe4e6" stop-opacity="0.95"/>
+          <stop offset="42%" stop-color="#ef4444" stop-opacity="0.92"/>
+          <stop offset="78%" stop-color="#991b1b" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="566" cy="212" r="108" fill="url(#bmoon)" opacity="0.72"/>
+      <circle cx="566" cy="212" r="64" fill="#ef4444" fill-opacity="0.34" stroke="#fecaca" stroke-width="2.2" stroke-opacity="0.72"/>
+      <circle cx="548" cy="202" r="52" fill="#1a0206" fill-opacity="0.46"/>
+      <rect x="8" y="8" width="734" height="1034" rx="32" fill="none" stroke="url(#fg)" stroke-width="10" stroke-opacity="0.96"/>
+      <path d="M 44 20 L 706 20 L 730 44 L 730 1006 L 706 1030 L 44 1030 L 20 1006 L 20 44 Z"
+            stroke="#fda4af" stroke-width="2" stroke-opacity="0.82"/>
+      <path d="M 20 100 L 20 44 L 44 20 L 100 20 M 650 20 L 706 20 L 730 44 L 730 100 M 20 950 L 20 1006 L 44 1030 L 100 1030 M 650 1030 L 706 1030 L 730 1006 L 730 950"
+            stroke="#ffe4e6" stroke-width="4.5" stroke-linecap="square"/>
+      ''' if tier == "blood_moon" else ('''
+      <path d="M 42 14 L 708 14 L 736 42 L 736 1008 L 708 1036 L 42 1036 L 14 1008 L 14 42 Z"
+            stroke="url(#fg)" stroke-width="''' + ("3" if tier == "serialized" else "1.8") + '''" stroke-opacity="0.9"/>
+      ''' + ('''
       <path d="M 48 22 L 702 22 L 728 48 L 728 1002 L 702 1028 L 48 1028 L 22 1002 L 22 48 Z"
             stroke="url(#fg)" stroke-width="1" stroke-opacity="0.45"/>
       <path d="M 14 90 L 14 42 L 42 14 L 90 14 M 660 14 L 708 14 L 736 42 L 736 90 M 14 960 L 14 1008 L 42 1036 L 90 1036 M 660 1036 L 708 1036 L 736 1008 L 736 960"
             stroke="#fef08a" stroke-width="4" stroke-linecap="square"/>
-      ''' if tier in ("gold","serialized") else "")}
+      ''' if tier == "serialized" else "")))}
     </svg>
 
     <div class="top-hud">
@@ -716,7 +786,7 @@ def main():
     httpd.shutdown()
 
     # Build a 6-tier close-up contact sheet (3x2) on deep slate background for visual inspection & Creative Studio audit
-    tiers = ["tier-1-normal.png","tier-2-foil.png","tier-3-fullart.png","tier-4-gold.png","tier-5-serialized.png","tier-6-vg-altart.png"]
+    tiers = ["tier-1-normal.png","tier-2-foil.png","tier-3-blood-moon.png","tier-4-gold.png","tier-5-serialized.png","tier-6-vg-altart.png"]
     CW, CH, PAD = 420, 588, 36
     sheet = Image.new("RGB", (CW*3 + PAD*4, CH*2 + PAD*3), (10, 15, 26))
     for i, fn in enumerate(tiers):
@@ -724,8 +794,8 @@ def main():
         x = PAD + (i % 3) * (CW + PAD)
         y = PAD + (i // 3) * (CH + PAD)
         sheet.paste(im, (x, y), im)
-    sheet.save(ROOT / "qa_renders/v94-cards-6tier-closeup.png")
-    print("Saved qa_renders/v94-cards-6tier-closeup.png")
+    sheet.save(ROOT / "qa_renders/v96-cards-6tier-closeup.png")
+    print("Saved qa_renders/v96-cards-6tier-closeup.png")
 
 if __name__ == "__main__":
     main()

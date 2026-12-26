@@ -968,8 +968,8 @@ HTML = r"""<!doctype html>
 
       <div class="hfan" aria-label="Featured Terraria TCG sample cards">
         <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v9/card-solar-vanguard.png" alt="Solar Vanguard Terrarian Hero sample card"></figure>
-        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v9/tier-3-fullart.png" alt="Eater of Worlds Full Art sample card"></figure>
-        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Etched Gold Foil sample card" fetchpriority="high"></figure>
+        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v9/tier-3-blood-moon.png" alt="Eater of Worlds Blood Moon sample card"></figure>
+        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee 24K Gold sample card" fetchpriority="high"></figure>
       </div>
     </div>
   </div>
@@ -1031,14 +1031,14 @@ HTML = r"""<!doctype html>
       <div>
         <div class="pillar rv"><h3>Set 1: Beneath the World (120-Card Pre-Hardmode Core)</h3><p>48 Common, 36 Uncommon, 24 Rare, and 12 Mythic cards anchoring Terraria's Pre-Hardmode journey: Surface Forest, Glowing Mushroom, Jungle Hive, Corruption, Dungeon, and Underworld, climaxing with Wall of Flesh.</p></div>
         <div class="pillar rv" style="--d:1"><h3>50-Card Decks + 1 Hero Built for Box Velocity</h3><p>Fast 15 to 20 minute matches with zero dead land draws. Players dig through Depth 1 to 4, mine Ore from their Active Biome, forge weapons onto their Terrarian Hero, and summon Nightfall bosses.</p></div>
-        <div class="pillar rv" style="--d:2"><h3>6 Collector Rarity Tiers &amp; Local Store Play</h3><p>Normal, Foil, Borderless Full Art, Etched Gold, Serialized (/100), and an optional retro 16-bit tribute chase tier paired with DRM-free cosmetic pack codes.</p></div>
+        <div class="pillar rv" style="--d:2"><h3>6 Collector Rarity Tiers &amp; Local Store Play</h3><p>Normal, Foil, Blood Moon, 24K Gold, Serialized (/100), and an optional retro 16-bit tribute chase tier paired with DRM-free cosmetic pack codes.</p></div>
       </div>
       <div>
         <div class="k" style="justify-content:center;width:100%">Set 1 Sample Card Showcase</div>
         <div class="fan">
           <figure class="tcard"><img src="assets/cards_v9/card-the-guide.png" alt="The Guide Town NPC sample card" loading="lazy"></figure>
           <figure class="tcard"><img src="assets/cards_v9/card-solar-vanguard.png" alt="Solar Vanguard Hero sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Etched Gold Foil sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee 24K Gold sample card" loading="lazy"></figure>
           <figure class="tcard"><img src="assets/cards_v9/card-glowing-mushroom.png" alt="Glowing Mushroom Biome sample card" loading="lazy"></figure>
           <figure class="tcard"><img src="assets/cards_v9/card-shadow-seeker.png" alt="Shadow Seeker Hero sample card" loading="lazy"></figure>
         </div>
@@ -1052,38 +1052,38 @@ HTML = r"""<!doctype html>
     <div class="k rv"><span class="marker">2</span>Interactive 6-Tier Card Showcase</div>
     <h2 class="rv" style="--d:1">Six collector tiers.<br><span class="y">Every pack tells a story.</span></h2>
     <div class="tape"></div>
-    <p class="lead rv">From crisp tournament-grade Normals to Etched Gold frames and Serialized /100 collector chases. Hover any card to tilt in 3D, or tap to inspect its Set 1 stats, Ore cost, and Pre-Hardmode rules.</p>
+    <p class="lead rv">From crisp tournament-grade Normals to 24K Gold chase cards and Serialized /100 collector chases. Hover any card to tilt in 3D, or tap to inspect its Set 1 stats, Ore cost, and Pre-Hardmode rules.</p>
     <div class="tiers rv">
       <span style="--t:#DCEBF5">01 Normal</span>
       <span style="--t:var(--b)">02 Foil</span>
-      <span style="--t:var(--g)">03 Full Art</span>
-      <span style="--t:var(--y)">04 Etched Gold</span>
+      <span style="--t:#f43f5e">03 Blood Moon</span>
+      <span style="--t:var(--y)">04 24K Gold</span>
       <span style="--t:var(--fire)">05 Serialized /100</span>
       <span style="--t:var(--ep)">06 Video Game Alt-Art</span>
     </div>
 
     <div class="rar">
-      <figure class="rv" data-card="eye" style="--d:0">
+      <figure data-card="eye">
         <div class="card"><img src="assets/cards_v9/tier-1-normal.png" alt="Eye of Cthulhu Tier 1 Normal card" loading="lazy"></div>
         <figcaption><b>Eye of Cthulhu</b><i>Tier 01 &middot; Normal</i></figcaption>
       </figure>
-      <figure class="rv" data-card="nights_edge" style="--d:1">
+      <figure data-card="nights_edge">
         <div class="card"><img src="assets/cards_v9/tier-2-foil.png" alt="Night's Edge Tier 2 Foil card" loading="lazy"></div>
         <figcaption><b>Night's Edge</b><i>Tier 02 &middot; Foil</i></figcaption>
       </figure>
-      <figure class="rv" data-card="eater" style="--d:2">
-        <div class="card"><img src="assets/cards_v9/tier-3-fullart.png" alt="Eater of Worlds Tier 3 Full Art card" loading="lazy"></div>
-        <figcaption><b>Eater of Worlds</b><i>Tier 03 &middot; Full Art</i></figcaption>
+      <figure data-card="eater">
+        <div class="card"><img src="assets/cards_v9/tier-3-blood-moon.png" alt="Eater of Worlds Tier 3 Blood Moon card" loading="lazy"></div>
+        <figcaption><b>Eater of Worlds</b><i>Tier 03 &middot; Blood Moon</i></figcaption>
       </figure>
-      <figure class="rv active" data-card="queen_bee" style="--d:3">
-        <div class="card"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Tier 4 Etched Gold card" loading="lazy"></div>
+      <figure class="active" data-card="queen_bee">
+        <div class="card"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Tier 4 24K Gold card" loading="lazy"></div>
         <figcaption><b>Queen Bee</b><i>Tier 04 &middot; Gold</i></figcaption>
       </figure>
-      <figure class="rv" data-card="wall_of_flesh" style="--d:4">
+      <figure data-card="wall_of_flesh">
         <div class="card"><img src="assets/cards_v9/tier-5-serialized.png" alt="Wall of Flesh Tier 5 Serialized card" loading="lazy"></div>
         <figcaption><b>Wall of Flesh</b><i>Tier 05 &middot; Serialized</i></figcaption>
       </figure>
-      <figure class="rv" data-card="skeletron" style="--d:5">
+      <figure data-card="skeletron">
         <div class="card"><img src="assets/cards_v9/tier-6-vg-altart.png" alt="Skeletron Tier 6 Video Game Alt-Art card" loading="lazy"></div>
         <figcaption><b>Skeletron</b><i>Tier 06 &middot; Retro Tribute</i></figcaption>
       </figure>
@@ -1093,25 +1093,25 @@ HTML = r"""<!doctype html>
       <div>
         <div class="ci-head">
           <span class="ci-badge" id="ci-tier">Tier 04 &middot; Gold</span>
-          <span class="ci-badge sub" id="ci-rarity">Etched Gold Foil &middot; BTW 051/120</span>
-          <span class="ci-badge sub" id="ci-role">Boss &middot; Jungle Hive &middot; Swarm</span>
+          <span class="ci-badge sub" id="ci-rarity">24K Gold &middot; BTW 134/120</span>
+          <span class="ci-badge sub" id="ci-role">Boss &middot; Jungle Sovereign</span>
         </div>
         <h3 id="ci-name" style="font-size:clamp(26px,3vw,36px);color:var(--y)">Queen Bee</h3>
         <div class="ci-stats">
           <div class="ci-stat"><b>Cost:</b> <span id="ci-cost">5 Ore</span></div>
           <div class="ci-stat"><b>Attack:</b> <span id="ci-atk">6 ATK</span></div>
-          <div class="ci-stat"><b>Health:</b> <span id="ci-hp">10 HP</span></div>
+          <div class="ci-stat"><b>Health:</b> <span id="ci-hp">6 HP</span></div>
           <div class="ci-stat"><b>Unlock:</b> <span id="ci-depth">Depth 2</span></div>
         </div>
       </div>
       <div class="ci-abilities">
         <div class="ci-box">
-          <small id="ci-trig-t">Royal Swarm &amp; Enraged</small>
-          <p id="ci-trig-p">When Queen Bee attacks, summon two 1/1 Hornet tokens with Swift. Gains +2 ATK outside a Jungle Biome.</p>
+          <small id="ci-trig-t">Swift</small>
+          <p id="ci-trig-p">On attack, summon two 1/1 Stinger tokens. Whenever a Jungle ally attacks, restore 1 HP to Queen Bee.</p>
         </div>
         <div class="ci-box ult">
           <small>Collector Print Treatment</small>
-          <p id="ci-lore-p">Etched metallic gold frame and micro-textured foil finish.</p>
+          <p id="ci-lore-p">Full 24K gilded metallic gold chase card with etched foil relief and beveled gold borders.</p>
         </div>
       </div>
     </div>
@@ -1282,7 +1282,7 @@ HTML = r"""<!doctype html>
       <div class="rv"><h3>Physical Packs</h3><p>Boosters, Starter Decks, and Collector Boxes drive fresh engagement back into Re-Logic's PC and console worlds.</p></div>
       <div class="rv" style="--d:1"><h3>Re-Logic Ecosystem</h3><p>Steam News, Discord, and social co-marketing introduce millions of active Terraria fans to the physical TCG at launch.</p></div>
       <div class="rv" style="--d:2"><h3>LGS Biome Nights</h3><p>Weekly local game store play turns digital Terraria fans into thriving real-world tabletop communities.</p></div>
-      <div class="rv" style="--d:3"><h3>Collector Chase</h3><p>Foil, Full Art, Etched Gold, Serialized /100, and retro pixel-tribute chase cards reward collectors across every release.</p></div>
+      <div class="rv" style="--d:3"><h3>Collector Chase</h3><p>Foil, Blood Moon, 24K Gold, Serialized /100, and retro pixel-tribute chase cards reward collectors across every release.</p></div>
     </div>
   </div>
 </section>
