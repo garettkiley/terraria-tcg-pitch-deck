@@ -785,9 +785,15 @@ html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,h
   var vid=uuid(), openedAt=null, openedMs=0;
   var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, maxScroll=0;
   var LABELS={top:'Hero / cover',opportunity:'The opportunity',proposal:'The proposal',cards:'Cards',vol1:'Vol. 1 treatments',gameplay:'Gameplay',products:'Products',synergy:'Physical + Digital',gtm:'Go-To-Market',roadmap:'Roadmap','track-record':'Team',contact:'Contact'};
-  function post(body){
+  function beacon(body){
+    try{return !!(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,new Blob([body],{type:'text/plain'})));}catch(e){return false;}
+  }
+  function post(body,preferBeacon){
     if(!body)return;
-    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}});}catch(e){}
+    if(preferBeacon&&beacon(body))return;
+    try{
+      fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}}).catch(function(){beacon(body);});
+    }catch(e){beacon(body);}
   }
   function setupSections(){
     Object.keys(LABELS).forEach(function(id){var el=document.getElementById(id);if(el){sections.push({label:LABELS[id],el:el});spent[LABELS[id]]=0;}});
@@ -818,19 +824,19 @@ html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,h
       user_agent:navigator.userAgent.slice(0,250),referrer:(document.referrer||'').slice(0,200),screen:screen.width+'x'+screen.height,
       viewport:window.innerWidth+'x'+window.innerHeight,lang:navigator.language||'',tz:tz,page:location.pathname};
   }
-  function send(kind,force){
+  function send(kind,force,preferBeacon){
     if(!email||locked)return;
     tick();
     var a=Math.round(totalActive);
     if(!force&&a===lastSentActive)return;
     lastSentActive=a;
-    post(JSON.stringify(payload(kind)));
+    post(JSON.stringify(payload(kind)),preferBeacon);
   }
   var lastHide=0;
   function onHide(){
     if(!email||locked)return;
     var nowMs=Date.now(); if(nowMs-lastHide<1500)return; lastHide=nowMs;
-    send('hidden',true);
+    send('hidden',true,true);
   }
   function unlock(em){
     email=em; locked=false; gate.hidden=true; root.classList.remove('tr-locked');
