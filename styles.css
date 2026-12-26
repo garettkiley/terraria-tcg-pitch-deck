@@ -34,16 +34,21 @@ html, body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background: radial-gradient(circle at 50% 45%, #111829 0%, #03050a 80%);
 }
 
 #slides-wrapper {
   position: relative;
+  flex: 0 0 auto;
   width: 1600px;
+  min-width: 1600px;
   height: 900px;
+  min-height: 900px;
   transform-origin: center center;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
   overflow: hidden;

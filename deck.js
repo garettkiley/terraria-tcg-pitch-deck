@@ -23,8 +23,9 @@
       wrapper.style.transform = 'none';
       return;
     }
-    const sw = window.innerWidth;
-    const sh = window.innerHeight;
+    const vv = window.visualViewport;
+    const sw = vv ? vv.width : window.innerWidth;
+    const sh = vv ? vv.height : window.innerHeight;
     const scale = Math.min(sw / 1600, sh / 900);
     wrapper.style.transform = `scale(${scale})`;
   }
@@ -79,7 +80,30 @@
     }
   });
 
+  // Touch swipe support for mobile
+  let touchStartX = null;
+  let touchStartY = null;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchStartX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) showSlide(current + 1);
+      else showSlide(current - 1);
+    }
+  }, { passive: true });
+
   window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
+  window.visualViewport?.addEventListener('resize', fitStage);
   fitStage();
 
   // Initial slide from ?slide=N or #slide-N
