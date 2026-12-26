@@ -92,8 +92,8 @@ def render_2d_faces(page):
 
     # 2. Two Starter Deck Fronts (640x940) & Seamless Wrap-Around Sides (220x940) — ZERO thick pasted border, full-bleed edge-to-edge retail finish
     decks = [
-        ("solar", "art-hero-solar.jpg", "MELEE CLASS", "SOLAR VANGUARD", "#f5a623", "#4e2005", "#ffe396"),
-        ("seeker", "art-hero-seeker.jpg", "RANGED CLASS", "SHADOW SEEKER", "#9c5cff", "#1c0a3d", "#e2c8ff"),
+        ("solar", "art-hero-solar.jpg", "MELEE CLASS", "MELEE TERRARIAN", "#f5a623", "#4e2005", "#ffe396"),
+        ("seeker", "art-hero-seeker.jpg", "RANGED CLASS", "RANGED TERRARIAN", "#9c5cff", "#1c0a3d", "#e2c8ff"),
     ]
     for slug, art_file, tag, title, accent, dark, light in decks:
         art = data_uri(ROOT / "assets" / art_file)
@@ -316,7 +316,7 @@ def render_2d_faces(page):
         <div class="top-g"></div><div class="bot-g"></div>
         <div class="hairline"></div>
         <div class="logo">{lockup_html(1.28, True)}</div>
-        <div class="pill">SOLAR VANGUARD VS. SHADOW SEEKER</div>
+        <div class="pill">MELEE TERRARIAN VS. RANGED TERRARIAN</div>
         <div class="title">COLLECTOR LAUNCH BOX</div>
         <div class="foot-strip">
           <b>TWO-PLAYER COLLECTOR EDITION</b>
