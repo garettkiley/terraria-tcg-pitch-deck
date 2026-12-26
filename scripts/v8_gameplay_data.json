@@ -14,12 +14,12 @@
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Forest Biome \u00b7 Town NPC",
       "rarity": "Full Art \u00b7 BTW 001/120",
-      "cost": "Forest",
-      "atk": "3 PWR",
-      "hp": "5 GRIT",
-      "depth": "Starter NPC",
+      "cost": "2 Ore",
+      "atk": "3 ATK",
+      "hp": "5 HP",
+      "depth": "Depth 1",
       "trigTitle": "Guiding Light & Flaming Arrow",
-      "trigText": "Guiding Light: Look at the top 3 cards of your deck and put one into your hand. Flaming Arrow: Fire a burning shot. Target takes 2 damage over time.",
+      "trigText": "Guiding Light: Day: Look at the top 3 cards of your deck and add 1 Weapon or Biome to your hand. Flaming Arrow: Exhaust: Deal 2 damage to an opposing unit or Boss.",
       "loreNote": "Terraria's iconic first Town NPC rendered in full-bleed 2027 comic illustration with bold action lettering and metallic stat emblems."
     },
     "eye_fa": {
@@ -28,12 +28,12 @@
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
       "rarity": "Full Art \u00b7 BTW 014/120",
-      "cost": "Nightfall",
-      "atk": "7 PWR",
-      "hp": "10 GRIT",
-      "depth": "Pre-Hardmode Boss",
+      "cost": "5 Ore",
+      "atk": "5 ATK",
+      "hp": "9 HP",
+      "depth": "Depth 2",
       "trigTitle": "Swarm Attack & Rapid Dash",
-      "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
+      "trigText": "Swarm Attack: Nightfall: Summon two 1/1 Servant tokens with Intercept. Rapid Dash: Attack: Deal +3 ATK burst damage if your opponent controls no Biome.",
       "loreNote": "Terraria's signature first night-time boss encounter, showcasing Phase 2 jaws and Servants of Cthulhu in full-bleed print-ready art."
     },
     "dryad_fa": {
@@ -42,12 +42,12 @@
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Forest & Hallow \u00b7 Town NPC",
       "rarity": "Full Art \u00b7 BTW 022/120",
-      "cost": "Forest & Hallow",
-      "atk": "4 PWR",
-      "hp": "6 GRIT",
-      "depth": "Support NPC",
+      "cost": "3 Ore",
+      "atk": "4 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 1",
       "trigTitle": "Dryad's Blessing & Purifying Roots",
-      "trigText": "Dryad's Blessing: All allies gain +1 GRIT defense and a protective nature aura. Purifying Roots: Tangle one enemy and remove negative status effects from an ally.",
+      "trigText": "Dryad's Blessing: Your Town NPCs and Hero gain +1 HP at the start of each Day. Purifying Roots: Exhaust: Restore 2 HP to an ally and clear Nightfall debuffs.",
       "loreNote": "Guardian of world purity who moves in after defeating a Pre-Hardmode boss, buffing allies with her signature Dryad's Blessing aura."
     },
     "skeletron_fa": {
@@ -56,26 +56,26 @@
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
       "rarity": "Full Art \u00b7 BTW 068/120",
-      "cost": "Dungeon",
-      "atk": "8 PWR",
-      "hp": "12 GRIT",
-      "depth": "Dungeon Boss",
+      "cost": "6 Ore",
+      "atk": "7 ATK",
+      "hp": "10 HP",
+      "depth": "Depth 3",
       "trigTitle": "Hand Sweep & Spinning Skull",
-      "trigText": "Hand Sweep: Strike 2 targets simultaneously with giant skeletal hands. Spinning Skull: Skeletron spins rapidly, dealing heavy damage across the board.",
+      "trigText": "Hand Sweep: Attack: Deal 3 damage to up to two opposing Town NPCs or units. Spinning Skull: Nightfall: Exhaust 1 opposing blocker and deal 2 damage to the opposing Hero.",
       "loreNote": "Cursed boss summoned at the Dungeon entrance by freeing the Old Man at night, unlocking access to Dungeon loot upon defeat."
     },
     "truffle_fa": {
       "img": "assets/cards_v98/fullart-the-truffle.jpg",
       "name": "The Truffle",
       "tier": "Tier 03 \u00b7 Borderless Full Art",
-      "role": "Glowing Mushroom \u00b7 Hardmode NPC",
+      "role": "Glowing Mushroom \u00b7 Hardmode Preview",
       "rarity": "Full Art \u00b7 BTW 095/120",
-      "cost": "Mushroom",
-      "atk": "3 PWR",
-      "hp": "6 GRIT",
-      "depth": "Hardmode NPC",
+      "cost": "4 Ore",
+      "atk": "3 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 2",
       "trigTitle": "Shroomite Spores & Fungi Shield",
-      "trigText": "Shroomite Spores: Scatter glowing spores that blind enemies and illuminate the area. Fungi Shield: Absorb incoming attack and heal 1 GRIT to an ally.",
+      "trigText": "Shroomite Spores: Glowing Mushroom Biome: Generate +1 Ore at the start of your turn. Fungi Shield: Intercept: Prevent 2 combat damage and restore 1 HP to an ally.",
       "loreNote": "Fan-favorite Hardmode Town NPC who inhabits surface Glowing Mushroom biomes, showcased here as a collector preview of Terraria's iconic cast."
     },
     "dryad_pixel": {
@@ -84,12 +84,12 @@
       "tier": "Tier 06 \u00b7 Pixel Variant",
       "role": "Forest & Hallow \u00b7 Town NPC",
       "rarity": "Pixel Variant \u00b7 BTW 022/120",
-      "cost": "Forest & Hallow",
-      "atk": "4 PWR",
-      "hp": "6 GRIT",
-      "depth": "Hi-Bit Chase",
+      "cost": "3 Ore",
+      "atk": "4 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 1",
       "trigTitle": "Dryad's Blessing & Purifying Roots",
-      "trigText": "Dryad's Blessing: All allies gain +1 GRIT defense and a protective nature aura. Purifying Roots: Tangle one enemy and remove negative status effects from an ally.",
+      "trigText": "Dryad's Blessing: Your Town NPCs and Hero gain +1 HP at the start of each Day. Purifying Roots: Exhaust: Restore 2 HP to an ally and clear Nightfall debuffs.",
       "loreNote": "Crisp hi-bit pixel art collector chase honoring Terraria's 16-bit heritage inside a framed metallic-gold collector border."
     },
     "guide_ink": {
@@ -98,12 +98,12 @@
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Forest Biome \u00b7 Town NPC",
       "rarity": "Ink Variant \u00b7 BTW 001/120",
-      "cost": "Forest",
-      "atk": "3 PWR",
-      "hp": "5 GRIT",
-      "depth": "Ink Chase",
+      "cost": "2 Ore",
+      "atk": "3 ATK",
+      "hp": "5 HP",
+      "depth": "Depth 1",
       "trigTitle": "Guiding Light & Flaming Arrow",
-      "trigText": "Guiding Light: Look at the top 3 cards of your deck and put one into your hand. Flaming Arrow: Fire a burning shot. Target takes 2 damage over time.",
+      "trigText": "Guiding Light: Day: Look at the top 3 cards of your deck and add 1 Weapon or Biome to your hand. Flaming Arrow: Exhaust: Deal 2 damage to an opposing unit or Boss.",
       "loreNote": "High-contrast comic ink & spot-color collector variant printed on textured stock with spot-gloss biome accents."
     },
     "eye_ink": {
@@ -112,12 +112,12 @@
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
       "rarity": "Ink Variant \u00b7 BTW 014/120",
-      "cost": "Nightfall",
-      "atk": "7 PWR",
-      "hp": "10 GRIT",
-      "depth": "Ink Chase",
+      "cost": "5 Ore",
+      "atk": "5 ATK",
+      "hp": "9 HP",
+      "depth": "Depth 2",
       "trigTitle": "Swarm Attack & Rapid Dash",
-      "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
+      "trigText": "Swarm Attack: Nightfall: Summon two 1/1 Servant tokens with Intercept. Rapid Dash: Attack: Deal +3 ATK burst damage if your opponent controls no Biome.",
       "loreNote": "Dramatic black-and-crimson ink illustration with halftone shading and metallic crimson foil border."
     },
     "dryad_ink": {
@@ -126,12 +126,12 @@
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Forest & Hallow \u00b7 Town NPC",
       "rarity": "Ink Variant \u00b7 BTW 022/120",
-      "cost": "Forest & Hallow",
-      "atk": "4 PWR",
-      "hp": "6 GRIT",
-      "depth": "Ink Chase",
+      "cost": "3 Ore",
+      "atk": "4 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 1",
       "trigTitle": "Dryad's Blessing & Purifying Roots",
-      "trigText": "Dryad's Blessing: All allies gain +1 GRIT defense and a protective nature aura. Purifying Roots: Tangle one enemy and remove negative status effects from an ally.",
+      "trigText": "Dryad's Blessing: Your Town NPCs and Hero gain +1 HP at the start of each Day. Purifying Roots: Exhaust: Restore 2 HP to an ally and clear Nightfall debuffs.",
       "loreNote": "Graphic ink-and-gold chase variant highlighting glowing nature energy ribbons over monochrome comic linework."
     },
     "skeletron_ink": {
@@ -140,27 +140,27 @@
       "tier": "Tier 05 \u00b7 Ink Variant",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
       "rarity": "Ink Variant \u00b7 BTW 068/120",
-      "cost": "Dungeon",
-      "atk": "8 PWR",
-      "hp": "12 GRIT",
-      "depth": "Ink Chase",
+      "cost": "6 Ore",
+      "atk": "7 ATK",
+      "hp": "10 HP",
+      "depth": "Depth 3",
       "trigTitle": "Hand Sweep & Spinning Skull",
-      "trigText": "Hand Sweep: Strike 2 targets simultaneously with giant skeletal hands. Spinning Skull: Skeletron spins rapidly, dealing heavy damage across the board.",
+      "trigText": "Hand Sweep: Attack: Deal 3 damage to up to two opposing Town NPCs or units. Spinning Skull: Nightfall: Exhaust 1 opposing blocker and deal 2 damage to the opposing Hero.",
       "loreNote": "Cursed Dungeon Boss reimagined in stark comic ink with glowing violet accents and textured parchment frame."
     },
     "truffle_ink": {
       "img": "assets/cards_v98/ink-the-truffle.jpg",
       "name": "The Truffle (Ink Variant)",
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
-      "role": "Glowing Mushroom \u00b7 Hardmode NPC",
+      "role": "Glowing Mushroom \u00b7 Hardmode Preview",
       "rarity": "Ink Variant \u00b7 BTW 095/120",
-      "cost": "Mushroom",
-      "atk": "3 PWR",
-      "hp": "6 GRIT",
-      "depth": "Ink Chase",
+      "cost": "4 Ore",
+      "atk": "3 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 2",
       "trigTitle": "Shroomite Spores & Fungi Shield",
-      "trigText": "Shroomite Spores: Scatter glowing spores that blind enemies and illuminate the area. Fungi Shield: Absorb incoming attack and heal 1 GRIT to an ally.",
-      "loreNote": "Glowing Mushroom Hardmode NPC rendered in crisp comic ink with luminous cyan spot-color highlights."
+      "trigText": "Shroomite Spores: Glowing Mushroom Biome: Generate +1 Ore at the start of your turn. Fungi Shield: Intercept: Prevent 2 combat damage and restore 1 HP to an ally.",
+      "loreNote": "Glowing Mushroom Hardmode Preview NPC rendered in crisp comic ink with luminous cyan spot-color highlights."
     },
     "eater": {
       "img": "assets/cards_v9/tier-3-blood-moon.png",
@@ -210,12 +210,12 @@
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Forest Biome \u00b7 Town NPC",
       "rarity": "Normal \u00b7 BTW 001/120",
-      "cost": "Forest",
-      "atk": "3 PWR",
-      "hp": "5 GRIT",
-      "depth": "Starter NPC",
+      "cost": "2 Ore",
+      "atk": "3 ATK",
+      "hp": "5 HP",
+      "depth": "Depth 1",
       "trigTitle": "Guiding Light & Flaming Arrow",
-      "trigText": "Guiding Light: Look at the top 3 cards of your deck and put one into your hand. Flaming Arrow: Fire a burning shot. Target takes 2 damage over time.",
+      "trigText": "Guiding Light: Day: Look at the top 3 cards of your deck and add 1 Weapon or Biome to your hand. Flaming Arrow: Exhaust: Deal 2 damage to an opposing unit or Boss.",
       "loreNote": "Tournament-grade Framed Base card with biome-colored border, bold readability, and crisp comic framing for everyday deckbuilding."
     },
     "eye_norm": {
@@ -224,12 +224,12 @@
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
       "rarity": "Normal \u00b7 BTW 014/120",
-      "cost": "Nightfall",
-      "atk": "7 PWR",
-      "hp": "10 GRIT",
-      "depth": "Pre-Hardmode Boss",
+      "cost": "5 Ore",
+      "atk": "5 ATK",
+      "hp": "9 HP",
+      "depth": "Depth 2",
       "trigTitle": "Swarm Attack & Rapid Dash",
-      "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
+      "trigText": "Swarm Attack: Nightfall: Summon two 1/1 Servant tokens with Intercept. Rapid Dash: Attack: Deal +3 ATK burst damage if your opponent controls no Biome.",
       "loreNote": "Standard Framed Base printing of Terraria's iconic first night-time boss, featuring bold crimson borders and clear combat callouts."
     },
     "eye_foil": {
@@ -238,12 +238,12 @@
       "tier": "Tier 02 \u00b7 Foil",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
       "rarity": "Foil \u00b7 BTW 014/120",
-      "cost": "Nightfall",
-      "atk": "7 PWR",
-      "hp": "10 GRIT",
-      "depth": "Pre-Hardmode Boss",
+      "cost": "5 Ore",
+      "atk": "5 ATK",
+      "hp": "9 HP",
+      "depth": "Depth 2",
       "trigTitle": "Swarm Attack & Rapid Dash",
-      "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
+      "trigText": "Swarm Attack: Nightfall: Summon two 1/1 Servant tokens with Intercept. Rapid Dash: Attack: Deal +3 ATK burst damage if your opponent controls no Biome.",
       "loreNote": "Framed Base card elevated with full-surface prismatic holographic foil refraction, diagonal rainbow specular streaks, and etched micro-starlight highlights."
     },
     "dryad_norm": {
@@ -252,12 +252,12 @@
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Forest & Hallow \u00b7 Town NPC",
       "rarity": "Normal \u00b7 BTW 022/120",
-      "cost": "Forest & Hallow",
-      "atk": "4 PWR",
-      "hp": "6 GRIT",
-      "depth": "Support NPC",
+      "cost": "3 Ore",
+      "atk": "4 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 1",
       "trigTitle": "Dryad's Blessing & Purifying Roots",
-      "trigText": "Dryad's Blessing: All allies gain +1 GRIT defense and a protective nature aura. Purifying Roots: Tangle one enemy and remove negative status effects from an ally.",
+      "trigText": "Dryad's Blessing: Your Town NPCs and Hero gain +1 HP at the start of each Day. Purifying Roots: Exhaust: Restore 2 HP to an ally and clear Nightfall debuffs.",
       "loreNote": "Standard Framed Base printing of Terraria's Forest & Hallow purity guardian in warm metallic-ochre framing."
     },
     "skeletron_norm": {
@@ -266,26 +266,26 @@
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
       "rarity": "Normal \u00b7 BTW 068/120",
-      "cost": "Dungeon",
-      "atk": "8 PWR",
-      "hp": "12 GRIT",
-      "depth": "Dungeon Boss",
+      "cost": "6 Ore",
+      "atk": "7 ATK",
+      "hp": "10 HP",
+      "depth": "Depth 3",
       "trigTitle": "Hand Sweep & Spinning Skull",
-      "trigText": "Hand Sweep: Strike 2 targets simultaneously with giant skeletal hands. Spinning Skull: Skeletron spins rapidly, dealing heavy damage across the board.",
+      "trigText": "Hand Sweep: Attack: Deal 3 damage to up to two opposing Town NPCs or units. Spinning Skull: Nightfall: Exhaust 1 opposing blocker and deal 2 damage to the opposing Hero.",
       "loreNote": "Standard Framed Base printing of the Cursed Dungeon Boss, summoned at night to unlock the Dungeon."
     },
     "truffle_norm": {
       "img": "assets/cards_v98/framed-the-truffle.jpg",
       "name": "The Truffle (Framed Base)",
       "tier": "Tier 01 \u00b7 Normal",
-      "role": "Glowing Mushroom \u00b7 Hardmode NPC",
+      "role": "Glowing Mushroom \u00b7 Hardmode Preview",
       "rarity": "Normal \u00b7 BTW 095/120",
-      "cost": "Mushroom",
-      "atk": "3 PWR",
-      "hp": "6 GRIT",
-      "depth": "Hardmode NPC",
+      "cost": "4 Ore",
+      "atk": "3 ATK",
+      "hp": "6 HP",
+      "depth": "Depth 2",
       "trigTitle": "Shroomite Spores & Fungi Shield",
-      "trigText": "Shroomite Spores: Scatter glowing spores that blind enemies and illuminate the area. Fungi Shield: Absorb incoming attack and heal 1 GRIT to an ally.",
+      "trigText": "Shroomite Spores: Glowing Mushroom Biome: Generate +1 Ore at the start of your turn. Fungi Shield: Intercept: Prevent 2 combat damage and restore 1 HP to an ally.",
       "loreNote": "Standard Framed Base printing of Terraria's beloved Hardmode Glowing Mushroom biome NPC."
     },
     "eye_bloodmoon": {
@@ -294,12 +294,12 @@
       "tier": "Tier 04 \u00b7 Blood Moon Chase",
       "role": "Blood Moon \u00b7 Pre-Hardmode Boss",
       "rarity": "Blood Moon \u00b7 BTW 014/120",
-      "cost": "Blood Moon",
-      "atk": "7 PWR",
-      "hp": "10 GRIT",
-      "depth": "Event Chase",
+      "cost": "5 Ore",
+      "atk": "5 ATK",
+      "hp": "9 HP",
+      "depth": "Depth 2",
       "trigTitle": "Swarm Attack & Rapid Dash",
-      "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
+      "trigText": "Swarm Attack: Nightfall: Summon two 1/1 Servant tokens with Intercept. Rapid Dash: Attack: Deal +3 ATK burst damage if your opponent controls no Biome.",
       "loreNote": "Terraria-native Blood Moon eclipse chase featuring crimson-and-obsidian rim lighting, ruby holo borders, and a Blood Moon Chase badge. Future expansions (Set 2+) build on this lore-event chase lineup with Shimmered and Hallowed variants."
     }
   },
@@ -311,11 +311,11 @@
       "isNight": false,
       "orePips": 2,
       "oreLabel": "2 / 8 Ore \u00b7 Active Forest Biome",
-      "heroLabel": "Solar Vanguard (20 HP) \u00b7 Day Buff Active",
+      "heroLabel": "Melee Terrarian (20 HP) \u00b7 Day Buff Active",
       "zones": {
         "hero": {
           "cls": "active",
-          "status": "Solar Vanguard (20 HP) \u00b7 Dig & Forge (+1 Ore)"
+          "status": "Melee Terrarian (20 HP) \u00b7 Dig & Forge (+1 Ore)"
         },
         "biome": {
           "cls": "active",
@@ -339,7 +339,7 @@
       "zones": {
         "hero": {
           "cls": "claimed",
-          "status": "Solar Vanguard + Night's Edge (+4 ATK)"
+          "status": "Melee Terrarian + Night's Edge (+4 ATK)"
         },
         "biome": {
           "cls": "active",
@@ -347,7 +347,7 @@
         },
         "boss": {
           "cls": "contested",
-          "status": "Eye of Cthulhu (5/9) \u00b7 Nightfall Ambush!"
+          "status": "Eye of Cthulhu (5 ATK / 9 HP) \u00b7 Nightfall Ambush!"
         }
       },
       "cap": "Step 02 (Descend & Forge): Advance your Depth Dial to Depth 2 Underground. Swap into Glowing Mushroom for +2 Ore, forge Night's Edge onto your Hero, and brace for Nightfall Bosses."
@@ -363,7 +363,7 @@
       "zones": {
         "hero": {
           "cls": "contested",
-          "status": "Shadow Seeker (18 HP) \u00b7 Nightfall Surge (-1 Ore)"
+          "status": "Ranged Terrarian (18 HP) \u00b7 Minishark Volley (-1 Ore)"
         },
         "biome": {
           "cls": "claimed",
@@ -371,7 +371,7 @@
         },
         "boss": {
           "cls": "contested",
-          "status": "Skeletron (7/10) exhausting opposing NPCs!"
+          "status": "Skeletron (7 ATK / 10 HP) exhausting opposing NPCs."
         }
       },
       "cap": "Step 03 (Biome Tug-of-War & Boss Combat): Control the Active Biome to fuel multi-card combos while Dungeon and Jungle Bosses shatter opposing defenses."
@@ -383,7 +383,7 @@
       "isNight": true,
       "orePips": 8,
       "oreLabel": "8 / 8 Ore \u00b7 Underworld Peak",
-      "heroLabel": "Wall of Flesh (8/12) \u00b7 Pre-Hardmode Finisher!",
+      "heroLabel": "Wall of Flesh (8 ATK / 9 HP) \u00b7 Pre-Hardmode Finisher",
       "zones": {
         "hero": {
           "cls": "claimed",
@@ -395,7 +395,7 @@
         },
         "boss": {
           "cls": "claimed",
-          "status": "Wall of Flesh (8/12) \u00b7 Drop Enemy Hero to 0 HP!"
+          "status": "Wall of Flesh (8 ATK / 9 HP) \u00b7 Drop Enemy Hero to 0 HP."
         }
       },
       "cap": "Step 04 (Underworld Climax & Victory): Reach Depth 4 Underworld to unleash the Wall of Flesh, banish Surface Biomes, and reduce the opposing Terrarian Hero to 0 HP to win."

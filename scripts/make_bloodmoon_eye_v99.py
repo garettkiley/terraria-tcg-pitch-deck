@@ -90,9 +90,9 @@ def draw_rot_pill(base_im, cx, cy, w, h, ang, bg, txt, fg, fs=26):
 
 draw_rot_pill(out_im, 368, 356, 488, 44, 11.2, (132, 14, 28), "BLOOD MOON • PRE-HARDMODE BOSS", (255, 240, 242), fs=25)
 
-# 7. Sleek BLOOD MOON CHASE badge cleanly tucked in upper-right below PWR/GRIT emblems (x=835..1142, y=288..338)
+# 7. Sleek BLOOD MOON CHASE badge tucked in upper-right below the ATK/HP shields and the 5 ORE · D2 pill (v10: y=338..386, zero overlap)
 draw = ImageDraw.Draw(out_im, "RGBA")
-bx1, by1, bx2, by2 = 828, 294, 1144, 342
+bx1, by1, bx2, by2 = 836, 340, 1136, 388
 draw.rounded_rectangle([bx1, by1, bx2, by2], radius=24, fill=(24, 6, 12, 232), outline=(244, 63, 94, 255), width=3)
 # Crimson moon icon inside badge
 draw.ellipse([bx1 + 14, by1 + 11, bx1 + 40, by1 + 37], fill=(244, 63, 94, 255), outline=(255, 185, 195, 255), width=2)
