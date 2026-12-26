@@ -75,7 +75,7 @@ draw.rounded_rectangle([14, 14, W - 15, H - 15], radius=38, outline=(228, 38, 64
 draw.rounded_rectangle([22, 22, W - 23, H - 23], radius=32, outline=(255, 130, 148, 185), width=3)
 draw.rounded_rectangle([27, 27, W - 28, H - 28], radius=28, outline=(62, 10, 20, 230), width=4)
 
-# 6. Update top ribbon -> BLOOD MOON • PRE-HARDMODE BOSS (matching exact rotated pill angle on fullart-eye-of-cthulhu)
+# 6. Update top ribbon -> BLOOD MOON CHASE · DEPTH 2 (matching exact rotated pill angle on fullart-eye-of-cthulhu)
 def draw_rot_pill(base_im, cx, cy, w, h, ang, bg, txt, fg, fs=26):
     pad = 12
     layer = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
@@ -88,18 +88,17 @@ def draw_rot_pill(base_im, cx, cy, w, h, ang, bg, txt, fg, fs=26):
     rot = layer.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True)
     base_im.paste(rot, (int(cx - rot.width // 2), int(cy - rot.height // 2)), rot)
 
-draw_rot_pill(out_im, 368, 356, 488, 44, 11.2, (132, 14, 28), "BLOOD MOON • PRE-HARDMODE BOSS", (255, 240, 242), fs=25)
+draw_rot_pill(out_im, 368, 356, 488, 44, 11.2, (132, 14, 28), "BLOOD MOON CHASE \u00b7 DEPTH 2", (255, 240, 242), fs=27)
 
-# 7. Sleek BLOOD MOON CHASE badge tucked in upper-right below the ATK/HP shields and the 5 ORE · D2 pill (v10: y=338..386, zero overlap)
+# 7. v10.1: NO floating chase pill over the art. BLOOD MOON CHASE · DEPTH 2 lives inside the subtitle ribbon (step 6),
+#    and the top-left sculpted Ore Cost hex is re-struck in the Blood Moon ruby palette after grading.
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ore_hex_v101 import paste_hex
+_rgba = out_im.convert("RGBA")
+paste_hex(_rgba, 120, 398, 116, "bloodmoon", 5)
+out_im = _rgba.convert("RGB")
 draw = ImageDraw.Draw(out_im, "RGBA")
-bx1, by1, bx2, by2 = 836, 340, 1136, 388
-draw.rounded_rectangle([bx1, by1, bx2, by2], radius=24, fill=(24, 6, 12, 232), outline=(244, 63, 94, 255), width=3)
-# Crimson moon icon inside badge
-draw.ellipse([bx1 + 14, by1 + 11, bx1 + 40, by1 + 37], fill=(244, 63, 94, 255), outline=(255, 185, 195, 255), width=2)
-f_badge = ImageFont.truetype(FONT_BOLD, 25)
-btxt = "BLOOD MOON CHASE"
-bb = draw.textbbox((0, 0), btxt, font=f_badge)
-draw.text((bx1 + 52, by1 + (48 - (bb[3] - bb[1])) // 2 - bb[1]), btxt, font=f_badge, fill=(255, 236, 240, 255))
 
 # 8. Crisp collector footer -> TERRARIA TCG • 014/120 • BLOOD MOON CHASE
 draw.rectangle([168, 1538, 1032, 1578], fill=(28, 6, 12, 248))
