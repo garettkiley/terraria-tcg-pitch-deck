@@ -276,6 +276,7 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
 @keyframes beeHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
 @media (max-width: 720px) {
+  .sku-grid { grid-template-columns: 1fr; gap: 18px; }
   .chase-track { height: 60px; margin-top: 2px; }
   .chase-group { gap: 18px; }
   .chase-eye { height: 48px; margin-bottom: 6px; }
@@ -425,18 +426,41 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
 .step small { display: block; font-family: var(--mono); font-size: 12px; color: var(--y); margin-bottom: 3px; }
 .step b { display: block; font-size: 13.5px; }
 
-/* Products (#products) */
-.prod-stage {
-  border-radius: 22px; padding: 24px; margin-bottom: 24px;
-  background: radial-gradient(circle at 50% 60%, rgba(76, 176, 255, 0.22), transparent 56%), rgba(6, 18, 30, 0.85);
-  border: 1.5px solid rgba(76, 176, 255, 0.34); text-align: center;
+/* Products (#products) — 4 Studio-Lit 3D SKU Hero Cards (v9.5) */
+.sku-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sku-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(11, 27, 42, 0.92), rgba(6, 15, 25, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.prod-stage img { margin: 0 auto; max-height: 430px; width: auto; object-fit: contain; }
-.sku-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.sku-card { padding: 20px; border-radius: 16px; background: rgba(8, 24, 38, 0.82); border: 1px solid rgba(255,255,255,.14); border-top: 3px solid var(--y); }
-.sku-card small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--t); margin-bottom: 7px; }
-.sku-card h3 { font-size: 17.5px; color: #fff; margin-bottom: 7px; }
-.sku-card p { margin: 0; font-size: 13.8px; color: var(--mute); }
+.sku-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 208, 72, 0.50);
+  box-shadow: 0 28px 58px rgba(0, 0, 0, 0.55);
+}
+.sku-media {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  background: #060e17;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.sku-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.sku-card:hover .sku-media img { transform: scale(1.03); }
+.sku-body { padding: 22px 24px 24px; }
+.sku-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sku-card small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--t); margin: 0; }
+.sku-tag {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255, 208, 72, 0.14); border: 1px solid rgba(255, 208, 72, 0.42); color: var(--y);
+}
+.sku-card h3 { font-size: 20px; color: #fff; margin-bottom: 8px; }
+.sku-card p { margin: 0; font-size: 14.2px; line-height: 1.55; color: var(--mute); }
 
 /* Physical + Digital Synergy (#synergy) */
 .unlock-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 28px; align-items: start; }
@@ -1173,30 +1197,49 @@ HTML = r"""<!doctype html>
     <div class="tape"></div>
     <p class="lead rv">True trading card game retail packaging engineered for countertop visibility, release-weekend sealed play, and repeat booster velocity across local game stores and direct collector bundles.</p>
 
-    <div class="prod-stage rv">
-      <img src="assets/packaging_v9/packaging-lineup-3d.png" alt="Terraria TCG Wave 1 3D product lineup: 24-pack open-tray booster display, duel slipcase, starter decks, and foil booster packs" loading="lazy">
-    </div>
-
     <div class="sku-grid">
-      <article class="sku-card rv">
-        <small>SKU 01 &middot; Core Driver</small>
-        <h3>12-Card Foil Booster Pack</h3>
-        <p>Four collectible pack artworks featuring 1 guaranteed Foil per pack, chase slots across all 6 collector tiers, and 1 DRM-free cosmetic voucher card.</p>
+      <article class="sku-card">
+        <div class="sku-media">
+          <img src="assets/packaging_v95/sku-booster-pack.png" alt="Terraria TCG Set 1 12-Card Foil Booster Packs featuring Queen Bee, Eater of Worlds, and Eye of Cthulhu" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="sku-body">
+          <div class="sku-top"><small>SKU 01 &middot; Core Driver</small><span class="sku-tag">12 Cards + 1 Foil</span></div>
+          <h3>12-Card Foil Booster Pack</h3>
+          <p>Pillowed metallic foil packs across iconic Pre-Hardmode boss artworks, featuring 1 guaranteed Foil per pack, chase slots across all 6 collector tiers, and 1 DRM-free cosmetic voucher card.</p>
+        </div>
       </article>
-      <article class="sku-card rv" style="--d:1">
-        <small>SKU 02 &middot; LGS Countertop</small>
-        <h3>24-Pack Booster Display</h3>
-        <p>Open-tray retail countertop display showcasing upright foil packs for local game store draft pods, sealed release events, and collector box openings.</p>
+
+      <article class="sku-card">
+        <div class="sku-media">
+          <img src="assets/packaging_v95/sku-booster-box.png" alt="Terraria TCG Set 1 24-Pack Open-Tray Booster Display Box with die-cut pop-up header" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="sku-body">
+          <div class="sku-top"><small>SKU 02 &middot; LGS Countertop</small><span class="sku-tag">24 Booster Packs</span></div>
+          <h3>24-Pack Booster Display</h3>
+          <p>Open-tray retail countertop display with die-cut pop-up boss header and 24 upright foil packs, engineered for local game store draft pods, sealed release events, and collector box openings.</p>
+        </div>
       </article>
-      <article class="sku-card rv" style="--d:2">
-        <small>SKU 03 &middot; Onboarding</small>
-        <h3>Ready-to-Play Starter Decks</h3>
-        <p>Two balanced 50-card decks (Solar Vanguard vs. Shadow Seeker) with Depth dials, Day/Night tokens, quick-start rules, and a companion cosmetic voucher.</p>
+
+      <article class="sku-card">
+        <div class="sku-media">
+          <img src="assets/packaging_v95/sku-starter-decks.png" alt="Terraria TCG Ready-to-Play Starter Decks: Solar Vanguard and Shadow Seeker" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="sku-body">
+          <div class="sku-top"><small>SKU 03 &middot; Onboarding</small><span class="sku-tag">50-Card Decks</span></div>
+          <h3>Ready-to-Play Starter Decks</h3>
+          <p>Two balanced 50-card decks (Solar Vanguard Melee Rush vs. Shadow Seeker Control), each complete with a foil Terrarian Hero card, Depth dial, Day/Night token, quick-start rules, and cosmetic voucher.</p>
+        </div>
       </article>
-      <article class="sku-card rv" style="--d:3">
-        <small>SKU 04 &middot; Launch Collector</small>
-        <h3>2-Player Duel &amp; Collector Box</h3>
-        <p>Premium slipcase housing both starter decks, bonus booster packs, metallic Depth trackers, and an exclusive alternate-art foil promo.</p>
+
+      <article class="sku-card">
+        <div class="sku-media">
+          <img src="assets/packaging_v95/sku-collector-box.png" alt="Terraria TCG Two-Player Collector Launch Box with fanned 2027 flagship chase cards" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="sku-body">
+          <div class="sku-top"><small>SKU 04 &middot; Launch Collector</small><span class="sku-tag">2-Player Edition</span></div>
+          <h3>Collector Launch Box</h3>
+          <p>Rigid two-player presentation box uniting both ready-to-play starter decks, 4 booster packs, an exclusive foil chase promo, dual-zone paper playmat, and an official Pre-Hardmode rules guide.</p>
+        </div>
       </article>
     </div>
   </div>
