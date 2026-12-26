@@ -1157,9 +1157,9 @@ HTML = r"""<!doctype html>
       </div>
 
       <div class="hfan" aria-label="Featured Terraria TCG print-ready concept cards">
-        <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v98/fullart-the-guide.jpg" alt="The Guide Full Art print-ready Terraria TCG card"></figure>
-        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v98/ink-skeletron.jpg" alt="Skeletron Ink Variant print-ready Terraria TCG card"></figure>
-        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v98/fullart-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Full Art print-ready Terraria TCG card" fetchpriority="high"></figure>
+        <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v98/fullart-the-guide.jpg?v=101" alt="The Guide Full Art print-ready Terraria TCG card"></figure>
+        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v98/ink-skeletron.jpg?v=101" alt="Skeletron Ink Variant print-ready Terraria TCG card"></figure>
+        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v98/fullart-eye-of-cthulhu.jpg?v=101" alt="Eye of Cthulhu Full Art print-ready Terraria TCG card" fetchpriority="high"></figure>
       </div>
     </div>
   </div>
@@ -1226,11 +1226,11 @@ HTML = r"""<!doctype html>
       <div>
         <div class="k" style="justify-content:center;width:100%">Set 1 Sample Card Showcase</div>
         <div class="fan">
-          <figure class="tcard"><img src="assets/cards_v98/fullart-the-guide.jpg" alt="The Guide Full Art concept card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v98/fullart-the-dryad.jpg" alt="The Dryad Full Art concept card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v98/pixel-the-dryad.jpg" alt="The Dryad Pixel Variant concept card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v98/fullart-skeletron.jpg" alt="Skeletron Full Art concept card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v98/fullart-the-truffle.jpg" alt="The Truffle Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-the-guide.jpg?v=101" alt="The Guide Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-the-dryad.jpg?v=101" alt="The Dryad Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/pixel-the-dryad.jpg?v=101" alt="The Dryad Pixel Variant concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-skeletron.jpg?v=101" alt="Skeletron Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-the-truffle.jpg?v=101" alt="The Truffle Full Art concept card" loading="lazy"></figure>
         </div>
       </div>
     </div>
@@ -1262,27 +1262,27 @@ HTML = r"""<!doctype html>
 
     <div class="rar" id="rar-grid">
       <figure data-card="guide_norm">
-        <div class="card"><img src="assets/cards_v98/framed-the-guide.jpg" alt="The Guide Tier 01 Framed Normal card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v98/framed-the-guide.jpg?v=101" alt="The Guide Tier 01 Framed Normal card" loading="lazy"></div>
         <figcaption><b>The Guide</b><i>Tier 01 &middot; Normal</i></figcaption>
       </figure>
       <figure class="is-foil" data-card="eye_foil">
-        <div class="card"><img src="assets/cards_v98/foil-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Tier 02 Holographic Foil card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v98/foil-eye-of-cthulhu.jpg?v=101" alt="Eye of Cthulhu Tier 02 Holographic Foil card" loading="lazy"></div>
         <figcaption><b>Eye of Cthulhu</b><i>Tier 02 &middot; Holo Foil</i></figcaption>
       </figure>
       <figure data-card="truffle_fa">
-        <div class="card"><img src="assets/cards_v98/fullart-the-truffle.jpg" alt="The Truffle Tier 03 Borderless Full Art card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v98/fullart-the-truffle.jpg?v=101" alt="The Truffle Tier 03 Borderless Full Art card" loading="lazy"></div>
         <figcaption><b>The Truffle</b><i>Tier 03 &middot; Full Art</i></figcaption>
       </figure>
       <figure class="active" data-card="eye_bloodmoon">
-        <div class="card"><img src="assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Tier 04 Blood Moon Chase card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg?v=101" alt="Eye of Cthulhu Tier 04 Blood Moon Chase card" loading="lazy"></div>
         <figcaption><b>Eye of Cthulhu</b><i>Tier 04 &middot; Blood Moon</i></figcaption>
       </figure>
       <figure data-card="skeletron_ink">
-        <div class="card"><img src="assets/cards_v98/ink-skeletron.jpg" alt="Skeletron Tier 05 Ink Variant card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v98/ink-skeletron.jpg?v=101" alt="Skeletron Tier 05 Ink Variant card" loading="lazy"></div>
         <figcaption><b>Skeletron</b><i>Tier 05 &middot; Ink Variant</i></figcaption>
       </figure>
       <figure data-card="dryad_pixel">
-        <div class="card"><img src="assets/cards_v98/pixel-the-dryad.jpg" alt="The Dryad Tier 06 Pixel Variant card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v98/pixel-the-dryad.jpg?v=101" alt="The Dryad Tier 06 Pixel Variant card" loading="lazy"></div>
         <figcaption><b>The Dryad</b><i>Tier 06 &middot; Pixel Variant</i></figcaption>
       </figure>
     </div>
@@ -1398,7 +1398,7 @@ HTML = r"""<!doctype html>
     <div class="sku-grid">
       <article class="sku-card">
         <div class="sku-media">
-          <img src="assets/packaging_v95/sku-booster-pack.png" alt="Terraria TCG Set 1 12-Card Foil Booster Packs featuring Queen Bee, Eater of Worlds, and Eye of Cthulhu" width="1200" height="900" loading="lazy">
+          <img src="assets/packaging_v95/sku-booster-pack.png?v=101" alt="Terraria TCG Set 1 12-Card Foil Booster Packs featuring Queen Bee, Eater of Worlds, and Eye of Cthulhu" width="1200" height="900" loading="lazy">
         </div>
         <div class="sku-body">
           <div class="sku-top"><small>SKU 01 &middot; Core Driver</small><span class="sku-tag">12 Cards + 1 Foil</span></div>
@@ -1409,7 +1409,7 @@ HTML = r"""<!doctype html>
 
       <article class="sku-card">
         <div class="sku-media">
-          <img src="assets/packaging_v95/sku-booster-box.png" alt="Terraria TCG Set 1 24-Pack Open-Tray Booster Display Box with die-cut pop-up header" width="1200" height="900" loading="lazy">
+          <img src="assets/packaging_v95/sku-booster-box.png?v=101" alt="Terraria TCG Set 1 24-Pack Open-Tray Booster Display Box with die-cut pop-up header" width="1200" height="900" loading="lazy">
         </div>
         <div class="sku-body">
           <div class="sku-top"><small>SKU 02 &middot; LGS Countertop</small><span class="sku-tag">24 Booster Packs</span></div>
@@ -1420,7 +1420,7 @@ HTML = r"""<!doctype html>
 
       <article class="sku-card">
         <div class="sku-media">
-          <img src="assets/packaging_v95/sku-starter-decks.png" alt="Terraria TCG Ready-to-Play Starter Decks: Melee Terrarian and Ranged Terrarian" width="1200" height="900" loading="lazy">
+          <img src="assets/packaging_v95/sku-starter-decks.png?v=101" alt="Terraria TCG Ready-to-Play Starter Decks: Melee Terrarian and Ranged Terrarian" width="1200" height="900" loading="lazy">
         </div>
         <div class="sku-body">
           <div class="sku-top"><small>SKU 03 &middot; Onboarding</small><span class="sku-tag">50-Card Decks</span></div>
@@ -1431,7 +1431,7 @@ HTML = r"""<!doctype html>
 
       <article class="sku-card">
         <div class="sku-media">
-          <img src="assets/packaging_v95/sku-collector-box.png" alt="Terraria TCG Two-Player Collector Launch Box with fanned 2027 flagship chase cards" width="1200" height="900" loading="lazy">
+          <img src="assets/packaging_v95/sku-collector-box.png?v=101" alt="Terraria TCG Two-Player Collector Launch Box with fanned 2027 flagship chase cards" width="1200" height="900" loading="lazy">
         </div>
         <div class="sku-body">
           <div class="sku-top"><small>SKU 04 &middot; Launch Collector</small><span class="sku-tag">2-Player Edition</span></div>

@@ -9,7 +9,7 @@
   },
   "cards": {
     "guide_fa": {
-      "img": "assets/cards_v98/fullart-the-guide.jpg",
+      "img": "assets/cards_v98/fullart-the-guide.jpg?v=101",
       "name": "The Guide",
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Forest Biome \u00b7 Town NPC",
@@ -23,7 +23,7 @@
       "loreNote": "Terraria's iconic first Town NPC rendered in full-bleed 2027 comic illustration with bold action lettering and metallic stat emblems."
     },
     "eye_fa": {
-      "img": "assets/cards_v98/fullart-eye-of-cthulhu.jpg",
+      "img": "assets/cards_v98/fullart-eye-of-cthulhu.jpg?v=101",
       "name": "Eye of Cthulhu",
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
@@ -37,7 +37,7 @@
       "loreNote": "Terraria's signature first night-time boss encounter, showcasing Phase 2 jaws and Servants of Cthulhu in full-bleed print-ready art."
     },
     "dryad_fa": {
-      "img": "assets/cards_v98/fullart-the-dryad.jpg",
+      "img": "assets/cards_v98/fullart-the-dryad.jpg?v=101",
       "name": "The Dryad",
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Forest & Hallow \u00b7 Town NPC",
@@ -51,7 +51,7 @@
       "loreNote": "Guardian of world purity who moves in after defeating a Pre-Hardmode boss, buffing allies with her signature Dryad's Blessing aura."
     },
     "skeletron_fa": {
-      "img": "assets/cards_v98/fullart-skeletron.jpg",
+      "img": "assets/cards_v98/fullart-skeletron.jpg?v=101",
       "name": "Skeletron",
       "tier": "Full Art \u00b7 Print-Ready Concept",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
@@ -65,7 +65,7 @@
       "loreNote": "Cursed boss summoned at the Dungeon entrance by freeing the Old Man at night, unlocking access to Dungeon loot upon defeat."
     },
     "truffle_fa": {
-      "img": "assets/cards_v98/fullart-the-truffle.jpg",
+      "img": "assets/cards_v98/fullart-the-truffle.jpg?v=101",
       "name": "The Truffle",
       "tier": "Tier 03 \u00b7 Borderless Full Art",
       "role": "Glowing Mushroom \u00b7 Hardmode Preview",
@@ -79,7 +79,7 @@
       "loreNote": "Fan-favorite Hardmode Town NPC who inhabits surface Glowing Mushroom biomes, showcased here as a collector preview of Terraria's iconic cast."
     },
     "dryad_pixel": {
-      "img": "assets/cards_v98/pixel-the-dryad.jpg",
+      "img": "assets/cards_v98/pixel-the-dryad.jpg?v=101",
       "name": "The Dryad (Pixel Variant)",
       "tier": "Tier 06 \u00b7 Pixel Variant",
       "role": "Forest & Hallow \u00b7 Town NPC",
@@ -93,7 +93,7 @@
       "loreNote": "Crisp hi-bit pixel art collector chase honoring Terraria's 16-bit heritage inside a framed metallic-gold collector border."
     },
     "guide_ink": {
-      "img": "assets/cards_v98/ink-the-guide.jpg",
+      "img": "assets/cards_v98/ink-the-guide.jpg?v=101",
       "name": "The Guide (Ink Variant)",
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Forest Biome \u00b7 Town NPC",
@@ -107,7 +107,7 @@
       "loreNote": "High-contrast comic ink & spot-color collector variant printed on textured stock with spot-gloss biome accents."
     },
     "eye_ink": {
-      "img": "assets/cards_v98/ink-eye-of-cthulhu.jpg",
+      "img": "assets/cards_v98/ink-eye-of-cthulhu.jpg?v=101",
       "name": "Eye of Cthulhu (Ink Variant)",
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
@@ -121,7 +121,7 @@
       "loreNote": "Dramatic black-and-crimson ink illustration with halftone shading and metallic crimson foil border."
     },
     "dryad_ink": {
-      "img": "assets/cards_v98/ink-the-dryad.jpg",
+      "img": "assets/cards_v98/ink-the-dryad.jpg?v=101",
       "name": "The Dryad (Ink Variant)",
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Forest & Hallow \u00b7 Town NPC",
@@ -135,7 +135,7 @@
       "loreNote": "Graphic ink-and-gold chase variant highlighting glowing nature energy ribbons over monochrome comic linework."
     },
     "skeletron_ink": {
-      "img": "assets/cards_v98/ink-skeletron.jpg",
+      "img": "assets/cards_v98/ink-skeletron.jpg?v=101",
       "name": "Skeletron (Ink Variant)",
       "tier": "Tier 05 \u00b7 Ink Variant",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
@@ -149,7 +149,7 @@
       "loreNote": "Cursed Dungeon Boss reimagined in stark comic ink with glowing violet accents and textured parchment frame."
     },
     "truffle_ink": {
-      "img": "assets/cards_v98/ink-the-truffle.jpg",
+      "img": "assets/cards_v98/ink-the-truffle.jpg?v=101",
       "name": "The Truffle (Ink Variant)",
       "tier": "Ink Variant \u00b7 Manga-Style Chase",
       "role": "Glowing Mushroom \u00b7 Hardmode Preview",
@@ -205,7 +205,7 @@
       "loreNote": "Numbered collector chase stamp (001/100 to 100/100) on deep crimson-gold metallic foil."
     },
     "guide_norm": {
-      "img": "assets/cards_v98/framed-the-guide.jpg",
+      "img": "assets/cards_v98/framed-the-guide.jpg?v=101",
       "name": "The Guide (Framed Base)",
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Forest Biome \u00b7 Town NPC",
@@ -219,7 +219,7 @@
       "loreNote": "Tournament-grade Framed Base card with biome-colored border, bold readability, and crisp comic framing for everyday deckbuilding."
     },
     "eye_norm": {
-      "img": "assets/cards_v98/framed-eye-of-cthulhu.jpg",
+      "img": "assets/cards_v98/framed-eye-of-cthulhu.jpg?v=101",
       "name": "Eye of Cthulhu (Framed Base)",
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
@@ -233,7 +233,7 @@
       "loreNote": "Standard Framed Base printing of Terraria's iconic first night-time boss, featuring bold crimson borders and clear combat callouts."
     },
     "eye_foil": {
-      "img": "assets/cards_v98/foil-eye-of-cthulhu.jpg",
+      "img": "assets/cards_v98/foil-eye-of-cthulhu.jpg?v=101",
       "name": "Eye of Cthulhu (Holographic Foil)",
       "tier": "Tier 02 \u00b7 Foil",
       "role": "Nightfall \u00b7 Pre-Hardmode Boss",
@@ -247,7 +247,7 @@
       "loreNote": "Framed Base card elevated with full-surface prismatic holographic foil refraction, diagonal rainbow specular streaks, and etched micro-starlight highlights."
     },
     "dryad_norm": {
-      "img": "assets/cards_v98/framed-the-dryad.jpg",
+      "img": "assets/cards_v98/framed-the-dryad.jpg?v=101",
       "name": "The Dryad (Framed Base)",
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Forest & Hallow \u00b7 Town NPC",
@@ -261,7 +261,7 @@
       "loreNote": "Standard Framed Base printing of Terraria's Forest & Hallow purity guardian in warm metallic-ochre framing."
     },
     "skeletron_norm": {
-      "img": "assets/cards_v98/framed-skeletron.jpg",
+      "img": "assets/cards_v98/framed-skeletron.jpg?v=101",
       "name": "Skeletron (Framed Base)",
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
@@ -275,7 +275,7 @@
       "loreNote": "Standard Framed Base printing of the Cursed Dungeon Boss, summoned at night to unlock the Dungeon."
     },
     "truffle_norm": {
-      "img": "assets/cards_v98/framed-the-truffle.jpg",
+      "img": "assets/cards_v98/framed-the-truffle.jpg?v=101",
       "name": "The Truffle (Framed Base)",
       "tier": "Tier 01 \u00b7 Normal",
       "role": "Glowing Mushroom \u00b7 Hardmode Preview",
@@ -289,7 +289,7 @@
       "loreNote": "Standard Framed Base printing of Terraria's beloved Hardmode Glowing Mushroom biome NPC."
     },
     "eye_bloodmoon": {
-      "img": "assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg",
+      "img": "assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg?v=101",
       "name": "Eye of Cthulhu (Blood Moon Chase)",
       "tier": "Tier 04 \u00b7 Blood Moon Chase",
       "role": "Blood Moon \u00b7 Pre-Hardmode Boss",
