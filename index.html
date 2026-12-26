@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#3f8fe0">
 <link rel="icon" href="assets/rag/royal-authority-logo.png">
 <title>Terraria: The Trading Card Game | Licensing Proposal for Re-Logic</title>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{if(!localStorage.getItem('tr_email'))document.documentElement.classList.add('tr-locked')}catch(e){document.documentElement.classList.add('tr-locked')}</script>
+<style id="tr-lock-css">html.tr-locked,html.tr-locked body{overflow:hidden!important}html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,html.tr-locked body>footer{filter:blur(9px)}</style>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="terraria-theme.css">
 </head>
@@ -720,5 +721,148 @@
 </footer>
 
 <script src="main.js"></script>
+<style id="tr-gate-css">
+html.tr-locked,html.tr-locked body{overflow:hidden!important}
+html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,html.tr-locked body>footer{filter:blur(9px);transition:filter .35s ease}
+#tr-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(18,30,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow:auto}
+#tr-gate[hidden]{display:none}
+#tr-gate .tr-card{position:relative;width:100%;max-width:450px;box-sizing:border-box;background:linear-gradient(180deg,#5e3a18 0%,#4a2f17 55%,#3a2410 100%);color:#fff6d6;border:4px solid #241405;border-radius:0;padding:26px 30px 22px;box-shadow:0 0 0 3px #8a5a2b,0 0 0 6px #241405,8px 8px 0 rgba(0,0,0,.45),0 30px 80px rgba(0,0,0,.6);font-family:'Pixelify Sans','Trebuchet MS',sans-serif;image-rendering:pixelated}
+#tr-gate .tr-card:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#4fbf3a 0 14px,#3ea12d 14px 22px,#2c7a22 22px 28px);border-bottom:3px solid #241405}
+#tr-gate .tr-card:after{content:"";position:absolute;left:0;right:0;top:10px;height:6px;background:#8a5a2b;border-bottom:3px solid #5a3717}
+#tr-gate .tr-logo{display:block;height:92px;width:auto;max-width:100%;margin:14px auto 6px;image-rendering:pixelated}
+#tr-gate .tr-eyebrow{margin:0;text-align:center;font:400 10px 'Press Start 2P','Courier New',monospace;letter-spacing:.18em;text-transform:uppercase;color:#9be87f}
+#tr-gate h2.tr-title{display:block;margin:12px 0 4px;text-align:center;font:700 40px/1 'Pixelify Sans','Trebuchet MS',sans-serif;letter-spacing:.02em;color:#ffd83d;text-transform:none;text-shadow:3px 3px 0 #2a1a08}
+#tr-gate h2.tr-title i{display:block;font:700 19px/1.2 'Pixelify Sans','Trebuchet MS',sans-serif;font-style:normal;color:#fff6d6;letter-spacing:.04em;margin-top:8px;text-shadow:2px 2px 0 #2a1a08}
+#tr-gate .tr-sub{margin:10px 0 18px;text-align:center;font:500 17px/1.4 'Pixelify Sans','Trebuchet MS',sans-serif;color:#f1dfb8}
+#tr-gate label.tr-field{display:block;margin:0 0 12px}
+#tr-gate label.tr-field span{display:block;margin:0 0 6px;font:700 15px 'Pixelify Sans','Trebuchet MS',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffd83d}
+#tr-gate input[type=email]{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:0;border:3px solid #241405;background:#fff8e6;color:#2a1a08;font:600 17px 'Pixelify Sans','Trebuchet MS',sans-serif;outline:none;box-shadow:inset 3px 3px 0 rgba(42,26,8,.18)}
+#tr-gate input[type=email]:focus{border-color:#ffd83d;box-shadow:inset 3px 3px 0 rgba(42,26,8,.18),0 0 0 3px rgba(255,216,61,.35)}
+#tr-gate label.tr-consent{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font:500 14.5px/1.4 'Pixelify Sans','Trebuchet MS',sans-serif;color:#f1dfb8;cursor:pointer}
+#tr-gate label.tr-consent input{margin:2px 0 0;width:18px;height:18px;accent-color:#4fbf3a;flex:none}
+#tr-gate .tr-err{min-height:18px;margin:0 0 10px;font:700 15px 'Pixelify Sans','Trebuchet MS',sans-serif;color:#ffb3a8}
+#tr-gate button.tr-btn{width:100%;padding:12px 16px;border:3px solid #2a1a08;border-radius:0;background:#ffd83d;color:#2a1a08;font:700 19px 'Pixelify Sans','Trebuchet MS',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 #8a5a08}
+#tr-gate button.tr-btn:hover{filter:brightness(1.06)}
+#tr-gate button.tr-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #8a5a08}
+#tr-gate .tr-foot{margin:16px 0 0;text-align:center;font:700 12.5px 'Pixelify Sans','Trebuchet MS',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9b48a}
+@media (max-width:480px){#tr-gate{padding:12px}#tr-gate .tr-card{padding:22px 18px 18px}#tr-gate h2.tr-title{font-size:34px}#tr-gate .tr-logo{height:74px}}
+@media (max-height:700px){#tr-gate .tr-logo{height:64px;margin-top:10px}#tr-gate .tr-sub{margin-bottom:12px}}
+</style>
+<div id="tr-gate" role="dialog" aria-modal="true" aria-labelledby="tr-gate-title" hidden>
+  <div class="tr-card">
+    <img class="tr-logo" src="assets/terraria-logo.png" alt="Terraria">
+    <p class="tr-eyebrow">Private proposal</p>
+    <h2 class="tr-title" id="tr-gate-title">Terraria<i>Trading Card Game Proposal</i></h2>
+    <p class="tr-sub">Enter your email to read the proposal.</p>
+    <form id="tr-gate-form" novalidate>
+      <label class="tr-field"><span>Email address</span><input type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+      <label class="tr-consent"><input type="checkbox" name="consent" required><span>I agree that my email address and reading activity on this proposal may be recorded, so Royal Authority Games can follow up.</span></label>
+      <p class="tr-err" role="alert" aria-live="polite"></p>
+      <button class="tr-btn" type="submit">Agree and enter</button>
+    </form>
+    <p class="tr-foot">Royal Authority Games &middot; Confidential</p>
+  </div>
+</div>
+<script id="tr-track-js">
+(function(){
+  /* Email entry gate + visit tracking: entered email and time, open time, active time on page, link tag (?r=), max scroll, sections viewed, device. */
+  try{
+  var ENDPOINT='https://ntfy.sh/rag-terraria-7e59be4ffdebc29633ac9b4c5cd1d4e4', HEARTBEAT_MS=30000;
+  var KEY_EMAIL='tr_email', KEY_EMAIL_AT='tr_email_at', KEY_BROWSER='tr_browser';
+  var root=document.documentElement, gate=document.getElementById('tr-gate');
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function uuid(){try{return crypto.randomUUID();}catch(e){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
+  function valid(e){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(e);}
+  var email=ls(KEY_EMAIL)||'', emailAt=ls(KEY_EMAIL_AT)||'', returning=!!email, enteredNow=false;
+  if(email&&!valid(email)){email='';returning=false;}
+  var browser=ls(KEY_BROWSER)||'';
+  if(!browser){browser=uuid();ls(KEY_BROWSER,browser);}
+  var tag='';
+  try{var q=new URLSearchParams(location.search);tag=(q.get('r')||'').trim().slice(0,40).replace(/[^A-Za-z0-9_.\-]/g,'');}catch(e){}
+  if(!tag){try{tag=(sessionStorage.getItem('tr_tag')||'');}catch(e){}}
+  else{try{sessionStorage.setItem('tr_tag',tag);}catch(e){}}
+  var pageOpenedAt=new Date().toISOString();
+  var vid=uuid(), openedAt=null, openedMs=0;
+  var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, maxScroll=0;
+  var LABELS={top:'Hero / cover',opportunity:'The opportunity',proposal:'The proposal',cards:'Cards',vol1:'Vol. 1 treatments',gameplay:'Gameplay',products:'Products',synergy:'Physical + Digital',gtm:'Go-To-Market',roadmap:'Roadmap','track-record':'Team',contact:'Contact'};
+  function post(body){
+    if(!body)return;
+    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}});}catch(e){}
+  }
+  function setupSections(){
+    Object.keys(LABELS).forEach(function(id){var el=document.getElementById(id);if(el){sections.push({label:LABELS[id],el:el});spent[LABELS[id]]=0;}});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)inView.add(e.target);else inView.delete(e.target);});},{threshold:[0,0.25,0.5,0.75,1]});
+      sections.forEach(function(s){io.observe(s.el);});
+    } else sections.forEach(function(s){inView.add(s.el);});
+  }
+  function visiblePx(el){var r=el.getBoundingClientRect(),h=window.innerHeight||root.clientHeight;return Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0));}
+  function scrollPct(){try{var d=document.documentElement,h=d.scrollHeight-window.innerHeight;return h>0?Math.min(100,Math.round(100*(window.scrollY||d.scrollTop)/h)):100;}catch(e){return 0;}}
+  function tick(){
+    var now=performance.now();
+    if(lastTick&&!locked&&document.visibilityState==='visible'){
+      var dt=Math.min((now-lastTick)/1000,5); totalActive+=dt;
+      var best=null,bestPx=0;
+      sections.forEach(function(s){if(!inView.has(s.el))return;var px=visiblePx(s.el);if(px>bestPx){best=s;bestPx=px;}});
+      if(best)spent[best.label]+=dt;
+      maxScroll=Math.max(maxScroll,scrollPct());
+    }
+    lastTick=now;
+  }
+  function payload(kind){
+    var secs={};Object.keys(spent).forEach(function(k){if(spent[k]>=1)secs[k]=Math.round(spent[k]);});
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    return {kind:kind,deck:'terraria-tcg-pitch',visit_id:vid,browser_id:browser,email:email,email_entered_at:emailAt||openedAt,entered_now:enteredNow,returning:returning,tag:tag,
+      page_opened_at:pageOpenedAt,opened_at:openedAt,sent_at:new Date().toISOString(),
+      active_seconds:Math.round(totalActive),elapsed_seconds:openedMs?Math.round((Date.now()-openedMs)/1000):0,sections:secs,max_scroll_pct:maxScroll,
+      user_agent:navigator.userAgent.slice(0,250),referrer:(document.referrer||'').slice(0,200),screen:screen.width+'x'+screen.height,
+      viewport:window.innerWidth+'x'+window.innerHeight,lang:navigator.language||'',tz:tz,page:location.pathname};
+  }
+  function send(kind,force){
+    if(!email||locked)return;
+    tick();
+    var a=Math.round(totalActive);
+    if(!force&&a===lastSentActive)return;
+    lastSentActive=a;
+    post(JSON.stringify(payload(kind)));
+  }
+  var lastHide=0;
+  function onHide(){
+    if(!email||locked)return;
+    var nowMs=Date.now(); if(nowMs-lastHide<1500)return; lastHide=nowMs;
+    send('hidden',true);
+  }
+  function unlock(em){
+    email=em; locked=false; gate.hidden=true; root.classList.remove('tr-locked');
+    openedAt=new Date().toISOString(); openedMs=Date.now(); lastTick=performance.now();
+    if(!emailAt){emailAt=openedAt;}
+    send('open',true);
+  }
+  function lock(){locked=true;gate.hidden=false;root.classList.add('tr-locked');setTimeout(function(){try{var i=gate.querySelector('input[type=email]');if(i)i.focus({preventScroll:true});}catch(e){}},50);}
+  function init(){
+    try{
+      setupSections();
+      var form=document.getElementById('tr-gate-form'), err=gate.querySelector('.tr-err');
+      form.addEventListener('submit',function(ev){
+        ev.preventDefault();
+        var em=form.email.value.trim().toLowerCase();
+        if(!valid(em)){err.textContent='Please enter a valid email address.';form.email.focus();return;}
+        if(!form.consent.checked){err.textContent='Please tick the box to agree before entering.';return;}
+        err.textContent='';
+        emailAt=new Date().toISOString(); enteredNow=true;
+        ls(KEY_EMAIL,em); ls(KEY_EMAIL_AT,emailAt);
+        unlock(em);
+      });
+      if(email)unlock(email); else lock();
+      setInterval(tick,1000);
+      setInterval(function(){if(document.visibilityState==='visible')send('heartbeat');},HEARTBEAT_MS);
+      document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();else{if(!locked)lastTick=performance.now();lastHide=0;}});
+      window.addEventListener('pagehide',onHide);
+    }catch(e){gate.hidden=true;root.classList.remove('tr-locked');}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+  }catch(e){try{document.documentElement.classList.remove('tr-locked');}catch(x){}}
+})();
+</script>
 </body>
 </html>
