@@ -376,6 +376,28 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
 
 /* Interactive 6-Tier Card Showcase (#cards) */
 
+
+@keyframes holoSweep {
+  0% { background-position: -180% 0%; }
+  100% { background-position: 220% 0%; }
+}
+.rar figure.is-foil .card { position: relative; overflow: hidden; }
+.rar figure.is-foil .card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.34) 38%,
+    rgba(120, 235, 255, 0.30) 46%,
+    rgba(255, 130, 240, 0.28) 54%,
+    rgba(255, 240, 140, 0.26) 60%,
+    transparent 74%
+  );
+  background-size: 260% 100%;
+  mix-blend-mode: screen;
+  animation: holoSweep 4.2s ease-in-out infinite;
+}
+
 .vtabs {
   display: inline-flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px;
   padding: 6px; border-radius: 999px;
@@ -396,8 +418,8 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
   box-shadow: 0 6px 18px rgba(250, 204, 21, .28);
 }
 @media (max-width: 640px) {
-  .vtabs { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; border-radius: 14px; gap: 5px; padding: 5px; }
-  .vtab { padding: 9px 6px; font-size: 10px; letter-spacing: .04em; text-align: center; border-radius: 10px; }
+  .vtabs { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; border-radius: 14px; gap: 5px; padding: 5px; }
+  .vtab { flex: 1 1 30%; padding: 9px 8px; font-size: 10px; letter-spacing: .04em; text-align: center; border-radius: 10px; }
 }
 
 .tiers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }

@@ -81,7 +81,7 @@
     "dryad_pixel": {
       "img": "assets/cards_v98/pixel-the-dryad.jpg",
       "name": "The Dryad (Pixel Variant)",
-      "tier": "Tier 05 \u00b7 Pixel Variant",
+      "tier": "Tier 06 \u00b7 Pixel Variant",
       "role": "Forest & Hallow \u00b7 Town NPC",
       "rarity": "Pixel Variant \u00b7 BTW 022/120",
       "cost": "Forest & Hallow",
@@ -137,7 +137,7 @@
     "skeletron_ink": {
       "img": "assets/cards_v98/ink-skeletron.jpg",
       "name": "Skeletron (Ink Variant)",
-      "tier": "Tier 04 \u00b7 Ink Variant",
+      "tier": "Tier 05 \u00b7 Ink Variant",
       "role": "Dungeon \u00b7 Cursed Dungeon Boss",
       "rarity": "Ink Variant \u00b7 BTW 068/120",
       "cost": "Dungeon",
@@ -244,7 +244,7 @@
       "depth": "Pre-Hardmode Boss",
       "trigTitle": "Swarm Attack & Rapid Dash",
       "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
-      "loreNote": "Framed Base card elevated with full-surface prismatic holographic foil sheen and metallic stat emblem highlights."
+      "loreNote": "Framed Base card elevated with full-surface prismatic holographic foil refraction, diagonal rainbow specular streaks, and etched micro-starlight highlights."
     },
     "dryad_norm": {
       "img": "assets/cards_v98/framed-the-dryad.jpg",
@@ -287,6 +287,20 @@
       "trigTitle": "Shroomite Spores & Fungi Shield",
       "trigText": "Shroomite Spores: Scatter glowing spores that blind enemies and illuminate the area. Fungi Shield: Absorb incoming attack and heal 1 GRIT to an ally.",
       "loreNote": "Standard Framed Base printing of Terraria's beloved Hardmode Glowing Mushroom biome NPC."
+    },
+    "eye_bloodmoon": {
+      "img": "assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg",
+      "name": "Eye of Cthulhu (Blood Moon Chase)",
+      "tier": "Tier 04 \u00b7 Blood Moon Chase",
+      "role": "Blood Moon \u00b7 Pre-Hardmode Boss",
+      "rarity": "Blood Moon \u00b7 BTW 014/120",
+      "cost": "Blood Moon",
+      "atk": "7 PWR",
+      "hp": "10 GRIT",
+      "depth": "Event Chase",
+      "trigTitle": "Swarm Attack & Rapid Dash",
+      "trigText": "Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.",
+      "loreNote": "Terraria-native Blood Moon eclipse chase featuring crimson-and-obsidian rim lighting, ruby holo borders, and a Blood Moon Chase badge. Future expansions (Set 2+) build on this lore-event chase lineup with Shimmered and Hallowed variants."
     }
   },
   "phases": [

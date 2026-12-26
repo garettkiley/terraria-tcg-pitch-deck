@@ -149,7 +149,7 @@
       <div>
         <div class="pillar rv"><h3>Set 1: Beneath the World (120-Card Pre-Hardmode Core)</h3><p>48 Common, 36 Uncommon, 24 Rare, and 12 Mythic cards anchoring Terraria's Pre-Hardmode journey: Surface Forest, Glowing Mushroom, Jungle Hive, Corruption, Dungeon, and Underworld, climaxing with Wall of Flesh.</p></div>
         <div class="pillar rv" style="--d:1"><h3>50-Card Decks + 1 Hero Built for Box Velocity</h3><p>Fast 15 to 20 minute matches with zero dead land draws. Players dig through Depth 1 to 4, mine Ore from their Active Biome, forge weapons onto their Terrarian Hero, and summon Nightfall bosses.</p></div>
-        <div class="pillar rv" style="--d:2"><h3>6 Collector Rarity Tiers &amp; Local Store Play</h3><p>Framed Normal, Holographic Foil, Borderless Full Art, Manga-Style Ink Variants, Hi-Bit Pixel Variants, and 24K Gold / Serialized (/100) chases paired with DRM-free cosmetic pack codes.</p></div>
+        <div class="pillar rv" style="--d:2"><h3>6 Collector Rarity Tiers &amp; Local Store Play</h3><p>Framed Normal, Borderless Full Art, Blood Moon Event Chases, Manga-Style Ink Variants, Hi-Bit Pixel Variants, and 24K Gold / Serialized (/100) chases, expanding in Set 2+ with Shimmered and Hallowed variants.</p></div>
       </div>
       <div>
         <div class="k" style="justify-content:center;width:100%">Set 1 Sample Card Showcase</div>
@@ -170,14 +170,14 @@
     <div class="k rv"><span class="marker">2</span>Print-Ready 2027 Collector Variants</div>
     <h2 class="rv" style="--d:1">Six distinct rarity tiers.<br><span class="y">Every pack tells a story.</span></h2>
     <div class="tape"></div>
-    <p class="lead rv">See the complete visual progression from Framed Normal and Foil to Borderless Full Art, Manga-style Ink Variants, Hi-Bit Pixel Variants, and 24K Gold / Serialized /100 chases. Switch views below to compare all 16 print-ready concept cards and tap any card to inspect its exact stats, abilities, and Terraria lore.</p>
+    <p class="lead rv">See the complete visual progression from Framed Normal and Borderless Full Art to Blood Moon Event Chases, Manga-style Ink Variants, Hi-Bit Pixel Variants, and 24K Gold / Serialized /100 chases. Set 2+ expands Terraria's biome and event chases with Shimmered and Hallowed variants. Switch views below to compare all 16 print-ready concept cards plus the Blood Moon chase.</p>
     <div class="tiers rv">
-      <span style="--t:#DCEBF5">01 Normal (Framed)</span>
-      <span style="--t:var(--b)">02 Foil</span>
+      <span style="--t:#DCEBF5">01 Normal (Matte)</span>
+      <span style="--t:var(--b)">02 Holo Foil</span>
       <span style="--t:#4ade80">03 Full Art</span>
-      <span style="--t:#e2e8f0">04 Ink Variant</span>
-      <span style="--t:#38bdf8">05 Pixel Variant</span>
-      <span style="--t:var(--y)">06 24K Gold / Serialized</span>
+      <span style="--t:#f43f5e">04 Blood Moon</span>
+      <span style="--t:#e2e8f0">05 Ink Variant</span>
+      <span style="--t:#38bdf8">06 Pixel / Gold Chase</span>
     </div>
 
     <div class="vtabs rv" role="tablist" aria-label="Card variant collections">
@@ -185,6 +185,7 @@
       <button class="vtab" type="button" data-vmode="framed" aria-selected="false">Framed Base (5)</button>
       <button class="vtab" type="button" data-vmode="fullart" aria-selected="false">Full Art (5)</button>
       <button class="vtab" type="button" data-vmode="ink" aria-selected="false">Ink Variants (5)</button>
+      <button class="vtab" type="button" data-vmode="chases" aria-selected="false">Gold &amp; Chases (5)</button>
     </div>
 
     <div class="rar" id="rar-grid">
@@ -192,25 +193,25 @@
         <div class="card"><img src="assets/cards_v98/framed-the-guide.jpg" alt="The Guide Tier 01 Framed Normal card" loading="lazy"></div>
         <figcaption><b>The Guide</b><i>Tier 01 &middot; Normal</i></figcaption>
       </figure>
-      <figure data-card="eye_foil">
-        <div class="card"><img src="assets/cards_v98/foil-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Tier 02 Foil card" loading="lazy"></div>
-        <figcaption><b>Eye of Cthulhu</b><i>Tier 02 &middot; Foil</i></figcaption>
+      <figure class="is-foil" data-card="eye_foil">
+        <div class="card"><img src="assets/cards_v98/foil-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Tier 02 Holographic Foil card" loading="lazy"></div>
+        <figcaption><b>Eye of Cthulhu</b><i>Tier 02 &middot; Holo Foil</i></figcaption>
       </figure>
-      <figure class="active" data-card="truffle_fa">
+      <figure data-card="truffle_fa">
         <div class="card"><img src="assets/cards_v98/fullart-the-truffle.jpg" alt="The Truffle Tier 03 Borderless Full Art card" loading="lazy"></div>
         <figcaption><b>The Truffle</b><i>Tier 03 &middot; Full Art</i></figcaption>
       </figure>
+      <figure class="active" data-card="eye_bloodmoon">
+        <div class="card"><img src="assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Tier 04 Blood Moon Chase card" loading="lazy"></div>
+        <figcaption><b>Eye of Cthulhu</b><i>Tier 04 &middot; Blood Moon</i></figcaption>
+      </figure>
       <figure data-card="skeletron_ink">
-        <div class="card"><img src="assets/cards_v98/ink-skeletron.jpg" alt="Skeletron Tier 04 Ink Variant card" loading="lazy"></div>
-        <figcaption><b>Skeletron</b><i>Tier 04 &middot; Ink Variant</i></figcaption>
+        <div class="card"><img src="assets/cards_v98/ink-skeletron.jpg" alt="Skeletron Tier 05 Ink Variant card" loading="lazy"></div>
+        <figcaption><b>Skeletron</b><i>Tier 05 &middot; Ink Variant</i></figcaption>
       </figure>
       <figure data-card="dryad_pixel">
-        <div class="card"><img src="assets/cards_v98/pixel-the-dryad.jpg" alt="The Dryad Tier 05 Pixel Variant card" loading="lazy"></div>
-        <figcaption><b>The Dryad</b><i>Tier 05 &middot; Pixel Variant</i></figcaption>
-      </figure>
-      <figure data-card="queen_bee">
-        <div class="card"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Tier 06 24K Gold card" loading="lazy"></div>
-        <figcaption><b>Queen Bee</b><i>Tier 06 &middot; 24K Gold</i></figcaption>
+        <div class="card"><img src="assets/cards_v98/pixel-the-dryad.jpg" alt="The Dryad Tier 06 Pixel Variant card" loading="lazy"></div>
+        <figcaption><b>The Dryad</b><i>Tier 06 &middot; Pixel Variant</i></figcaption>
       </figure>
     </div>
 
