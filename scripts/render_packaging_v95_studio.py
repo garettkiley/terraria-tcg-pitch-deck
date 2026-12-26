@@ -92,8 +92,8 @@ def render_2d_faces(page):
 
     # 2. Two Starter Deck Fronts (640x940) & Seamless Wrap-Around Sides (220x940) — ZERO thick pasted border, full-bleed edge-to-edge retail finish
     decks = [
-        ("solar", "art-hero-solar.jpg", "MELEE RUSH", "SOLAR VANGUARD", "#f5a623", "#4e2005", "#ffe396"),
-        ("seeker", "art-hero-seeker.jpg", "SHADOW CONTROL", "SHADOW SEEKER", "#9c5cff", "#1c0a3d", "#e2c8ff"),
+        ("solar", "art-hero-solar.jpg", "MELEE CLASS", "SOLAR VANGUARD", "#f5a623", "#4e2005", "#ffe396"),
+        ("seeker", "art-hero-seeker.jpg", "RANGED CLASS", "SHADOW SEEKER", "#9c5cff", "#1c0a3d", "#e2c8ff"),
     ]
     for slug, art_file, tag, title, accent, dark, light in decks:
         art = data_uri(ROOT / "assets" / art_file)

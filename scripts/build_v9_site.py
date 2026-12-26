@@ -58,16 +58,51 @@ a:hover { text-decoration: underline; }
 }
 .bar .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .bar .brand img { height: 38px; width: auto; object-fit: contain; flex: none; }
-.bar .brand span {
+.bar .brand .brand-full {
   font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-  color: #DCEBF5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: #DCEBF5; white-space: nowrap;
 }
-.bar nav { display: flex; align-items: center; gap: 16px; }
-.bar nav a {
+.bar .brand .brand-short {
+  display: none; font-size: 13px; font-weight: 900; letter-spacing: .11em; text-transform: uppercase;
+  color: #FFFFFF; white-space: nowrap;
+}
+.bar nav.desktop-nav { display: flex; align-items: center; gap: 16px; }
+.bar nav.desktop-nav a {
   font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
   color: #DCEBF5; white-space: nowrap; transition: color .18s;
 }
-.bar nav a:hover { color: var(--y); text-decoration: none; }
+.bar nav.desktop-nav a:hover { color: var(--y); text-decoration: none; }
+.nav-toggle {
+  display: none; align-items: center; gap: 8px;
+  padding: 8px 13px; border-radius: 10px;
+  background: rgba(255,208,72,.14); border: 1px solid rgba(255,208,72,.42);
+  color: #FFF4CC; font-family: var(--mono); font-size: 11px; font-weight: 800;
+  letter-spacing: .11em; text-transform: uppercase; cursor: pointer; flex: none;
+}
+.nav-toggle .burger { display: grid; gap: 3.5px; width: 14px; }
+.nav-toggle .burger i { display: block; height: 2px; border-radius: 2px; background: var(--y); transition: transform .2s, opacity .2s; }
+.nav-toggle[aria-expanded="true"] .burger i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .burger i:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .burger i:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+.mobile-nav {
+  position: fixed; top: 53px; left: 0; right: 0; z-index: 79;
+  display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  padding: 14px 16px 18px;
+  background: rgba(6, 17, 27, 0.96);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,208,72,.28);
+  box-shadow: 0 22px 48px rgba(0,0,0,.62);
+}
+.mobile-nav.open { display: grid; }
+.mobile-nav a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 13px; border-radius: 10px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.11);
+  color: #EAF5FC; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+  letter-spacing: .09em; text-transform: uppercase; text-decoration: none;
+}
+.mobile-nav a:hover, .mobile-nav a:active { background: rgba(255,208,72,.16); border-color: rgba(255,208,72,.45); color: var(--y); }
+.mobile-nav a::after { content: "→"; color: var(--y); opacity: .75; }
 .progress {
   position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
   background: linear-gradient(90deg, var(--g), var(--y), var(--ep), var(--t));
@@ -488,7 +523,7 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
 .wheel p { margin: 0; font-size: 13.5px; color: var(--mute); }
 
 /* Go-To-Market & Kickstarter Validation (#gtm) */
-.gtm-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 42px; }
+.gtm-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 42px; }
 .gtm-col { padding: 22px; border-radius: 18px; background: rgba(8, 28, 22, 0.84); border: 1px solid rgba(255,255,255,.14); border-top: 4px solid var(--g); }
 .gtm-col small { display: block; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--y); margin-bottom: 7px; }
 .gtm-col h3 { font-size: 19px; color: #fff; margin-bottom: 9px; }
@@ -582,7 +617,12 @@ footer { padding: 22px 20px 34px; text-align: center; font-size: 12px; color: #8
 
 /* Responsive Mobile Polish (393x852) */
 @media (max-width: 1080px) {
-  .bar nav { display: none; }
+  .bar { padding: 8px 14px; }
+  .bar .brand img { height: 32px; }
+  .bar .brand .brand-full { display: none; }
+  .bar .brand .brand-short { display: inline; }
+  .bar nav.desktop-nav { display: none; }
+  .nav-toggle { display: inline-flex; }
   .hero-grid, .intro-grid, .card-inspector, .unlock-grid, .terms-grid, .op-scale { grid-template-columns: 1fr; }
   .rar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stats, .sku-grid, .ks-grid, .road, .wheel, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -887,6 +927,21 @@ if(cycleBtn){{
 }}
 setPhase(0);
 
+var navToggle = document.getElementById('nav-toggle');
+var mobileNav = document.getElementById('mobile-nav');
+if (navToggle && mobileNav) {{
+  var closeNav = function () {{
+    mobileNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }};
+  navToggle.addEventListener('click', function () {{
+    var isOpen = mobileNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }});
+  mobileNav.querySelectorAll('a').forEach(function (a) {{ a.addEventListener('click', closeNav); }});
+  document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') closeNav(); }});
+}}
+
 var prog = document.getElementById('progress');
 window.addEventListener('scroll', function(){{
   var y = window.scrollY || window.pageYOffset;
@@ -911,11 +966,12 @@ HTML = r"""<!doctype html>
 <body>
 
 <header class="bar">
-  <div class="brand">
+  <a class="brand" href="#top" style="text-decoration:none">
     <img src="assets/rag/royal-authority-logo.png" alt="Royal Authority Games">
-    <span>Royal Authority Games &middot; Terraria TCG Proposal</span>
-  </div>
-  <nav>
+    <span class="brand-full">Royal Authority Games &middot; Terraria TCG Proposal</span>
+    <span class="brand-short">Terraria TCG</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Primary sections">
     <a href="#opportunity">Opportunity</a>
     <a href="#proposal">Proposal</a>
     <a href="#cards">Cards</a>
@@ -926,8 +982,23 @@ HTML = r"""<!doctype html>
     <a href="#roadmap">Roadmap</a>
     <a href="#track-record">Team</a>
   </nav>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Jump to section">
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Sections</span>
+  </button>
   <span class="progress" id="progress"></span>
 </header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Jump to section">
+  <a href="#opportunity">Opportunity</a>
+  <a href="#proposal">Proposal</a>
+  <a href="#cards">Cards</a>
+  <a href="#gameplay">Gameplay</a>
+  <a href="#products">Products</a>
+  <a href="#synergy">Physical + Digital</a>
+  <a href="#gtm">Go-To-Market</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#track-record">Team</a>
+</nav>
 
 <section class="hero" id="top">
   <div class="hero-bg-photo" aria-hidden="true"></div>
@@ -1093,7 +1164,7 @@ HTML = r"""<!doctype html>
       <div>
         <div class="ci-head">
           <span class="ci-badge" id="ci-tier">Tier 04 &middot; Gold</span>
-          <span class="ci-badge sub" id="ci-rarity">24K Gold &middot; BTW 134/120</span>
+          <span class="ci-badge sub" id="ci-rarity">24K Gold &middot; BTW 051/120</span>
           <span class="ci-badge sub" id="ci-role">Boss &middot; Jungle Sovereign</span>
         </div>
         <h3 id="ci-name" style="font-size:clamp(26px,3vw,36px);color:var(--y)">Queen Bee</h3>
@@ -1227,7 +1298,7 @@ HTML = r"""<!doctype html>
         <div class="sku-body">
           <div class="sku-top"><small>SKU 03 &middot; Onboarding</small><span class="sku-tag">50-Card Decks</span></div>
           <h3>Ready-to-Play Starter Decks</h3>
-          <p>Two balanced 50-card decks (Solar Vanguard Melee Rush vs. Shadow Seeker Control), each complete with a foil Terrarian Hero card, Depth dial, Day/Night token, quick-start rules, and cosmetic voucher.</p>
+          <p>Two balanced 50-card entry decks built around Terraria's four core classes (Melee, Ranged, Magic, and Summoner), each complete with a foil Terrarian Hero card, Depth dial, Day/Night token, quick-start rules, and cosmetic voucher.</p>
         </div>
       </article>
 
@@ -1296,24 +1367,29 @@ HTML = r"""<!doctype html>
 
     <div class="gtm-band">
       <div class="gtm-col rv">
-        <small>01 &middot; KICKSTARTER FIRST</small>
-        <h3>Community &amp; Retailer Launch</h3>
-        <p>In-house pre-launch acquisition, creator seeding across Terraria YouTube and Twitch voices, coordinated Re-Logic community beats (Steam News, Discord, socials), and a Verified Retailer tier for local game stores.</p>
+        <small>01 &middot; T-90 DAYS PRE-LAUNCH</small>
+        <h3>Community &amp; Creator Seeding</h3>
+        <p>In-house pre-launch waitlist acquisition, early prototype seeding with Terraria YouTube and Twitch creators, and coordinated Re-Logic community announcements across Steam News, Discord, and socials.</p>
       </div>
       <div class="gtm-col rv" style="--d:1">
-        <small>02 &middot; GLOBAL HOBBY RETAIL</small>
-        <h3>Worldwide Distribution</h3>
-        <p>Post-Kickstarter rollout into hundreds of local game stores across North America, Europe, Asia, LATAM, and Australia through Tier-1 hobby distributors, supported by demo decks and retailer kits.</p>
+        <small>02 &middot; MONTH 0 LAUNCH</small>
+        <h3>30-Day Kickstarter Campaign</h3>
+        <p>Flagship crowdfunding debut turning Terraria's global player base into founding tabletop collectors while onboarding local game stores early through a dedicated Verified Retailer program.</p>
       </div>
       <div class="gtm-col rv" style="--d:2">
-        <small>03 &middot; CONTINUAL SETS</small>
-        <h3>Multi-Year Expansion Line</h3>
-        <p>Planned 2 to 3 expansions per year stepping naturally through Terraria's progression, building an evergreen tabletop line with sustained retail sell-through.</p>
+        <small>03 &middot; MONTHS 1 TO 5</small>
+        <h3>Print Run &amp; Distributor Lock-In</h3>
+        <p>Kickstarter demand directly sizes the initial print run and locks in Tier-1 hobby distributor allocations across North America, Europe, Asia, LATAM, and Australia ahead of street date.</p>
+      </div>
+      <div class="gtm-col rv" style="--d:3">
+        <small>04 &middot; MONTH 6+ RETAIL</small>
+        <h3>Global LGS Rollout &amp; Set Cadence</h3>
+        <p>Backer fulfillment transitions directly into worldwide local game store retail with demo decks, store event kits, and 2 to 3 expansions per year stepping through Terraria's progression.</p>
       </div>
     </div>
 
     <div class="k rv">Kickstarter Market Validation</div>
-    <p class="lead rv" style="margin-bottom:16px">Brand-new TCGs with zero built-in fanbase have raised millions on Kickstarter, and Terraria's own audience has already proven it backs physical tabletop releases at scale.</p>
+    <p class="lead rv" style="margin-bottom:16px">Healthy modern TCGs have proven Kickstarter as a springboard into lasting local game store retail, and Terraria's own audience already backs physical tabletop launches at scale.</p>
     <div class="ks-grid">
       <div class="ks-card hl rv">
         <div class="ks-badge">OUTLIER &middot; VIDEO GAME IP UPSIDE</div>
@@ -1323,22 +1399,22 @@ HTML = r"""<!doctype html>
         <p>Category outlier showing the ceiling of a beloved video-game IP trading card game on Kickstarter.</p>
       </div>
       <div class="ks-card rv" style="--d:1">
-        <div class="ks-num">$6.73M</div>
-        <div class="ks-title">Altered TCG</div>
-        <div class="ks-sub">14,997 Backers</div>
-        <p>New original TCG that scaled straight from Kickstarter into global hobby retail.</p>
-      </div>
-      <div class="ks-card rv" style="--d:2">
-        <div class="ks-num">$3.62M</div>
+        <div class="ks-num">~$4.1M</div>
         <div class="ks-title">Sorcery: Contested Realm</div>
-        <div class="ks-sub">6,456 Backers</div>
-        <p>Original fantasy TCG launched via Kickstarter into local game stores worldwide.</p>
+        <div class="ks-sub">NZ$5.78M &middot; 6,456 Backers</div>
+        <p>Thriving hand-painted fantasy TCG that launched on Kickstarter and scaled into global hobby retail.</p>
       </div>
-      <div class="ks-card hl rv" style="--d:3">
+      <div class="ks-card hl rv" style="--d:2">
         <div class="ks-num">$2.08M</div>
         <div class="ks-title">Terraria: The Board Game</div>
         <div class="ks-sub">&pound;1.63M &middot; 15,237 Backers</div>
         <p>Direct proof of Terraria fan demand for physical tabletop products on Kickstarter.</p>
+      </div>
+      <div class="ks-card rv" style="--d:3">
+        <div class="ks-num">$1.47M</div>
+        <div class="ks-title">Elestrals TCG</div>
+        <div class="ks-sub">7,530 Backers &middot; Active Retail Line</div>
+        <p>Healthy creator-backed TCG that transitioned from Kickstarter into ongoing retail sets and Organized Play.</p>
       </div>
     </div>
   </div>

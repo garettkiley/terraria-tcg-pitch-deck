@@ -61,7 +61,7 @@ CARDS = [
         "kw_color": "#991b1b",
         "rules": "Whenever Eater of Worlds takes non-lethal damage, create a <b>2/2 Segment</b> token in your frontline.",
         "art": "assets/art-eater-of-worlds.jpg",
-        "num": "126/120 · BLOOD MOON",
+        "num": "042/120 · BLOOD MOON",
         "pip": "#f43f5e",
     },
     {
@@ -79,7 +79,7 @@ CARDS = [
         "kw_color": "#b45309",
         "rules": "On attack, summon two <b>1/1 Stinger</b> tokens. Whenever a Jungle ally attacks, restore <b>1 HP</b> to Queen Bee.",
         "art": "assets/art-queen-bee.jpg",
-        "num": "134/120 · 24K GOLD",
+        "num": "051/120 · 24K GOLD",
         "pip": "#facc15",
     },
     {
@@ -97,7 +97,7 @@ CARDS = [
         "kw_color": "#c2410c",
         "rules": "Enters triggering <b>Hardmode</b>. All enemy units lose 1 HP at end of turn. Your Ore generation doubles.",
         "art": "assets/art-wall-of-flesh.jpg",
-        "num": "140/120 · SERIALIZED CHASE",
+        "num": "088/120 · SERIALIZED CHASE",
         "serial": "001 / 100",
         "pip": "#fbbf24",
     },
@@ -117,15 +117,15 @@ CARDS = [
         "rules": "Guards the Dungeon Gate. Opponents cannot play Relics costing 4 or less while Skeletron is ready.",
         "art": "assets/art-journeys-night.jpg",
         "sprite": "assets/sprites/sprite-skeletron.png",
-        "num": "148/120 · VIDEO GAME ALT-ART",
+        "num": "120/120 · VIDEO GAME ALT-ART",
         "pip": "#34d399",
     },
     {
         "file": "card-solar-vanguard.png",
         "tier": "foil",
         "name": "Solar Vanguard",
-        "type_line": "TERRARIAN HERO · SOLAR CLASS",
-        "badge": "SOLAR CLASS",
+        "type_line": "TERRARIAN HERO · MELEE CLASS",
+        "badge": "MELEE CLASS",
         "accent": "#f97316",
         "accent2": "#fde047",
         "cost": "5",
@@ -142,8 +142,8 @@ CARDS = [
         "file": "card-shadow-seeker.png",
         "tier": "normal",
         "name": "Shadow Seeker",
-        "type_line": "TERRARIAN HERO · RANGER",
-        "badge": "SHADOW CLASS",
+        "type_line": "TERRARIAN HERO · RANGED CLASS",
+        "badge": "RANGED CLASS",
         "accent": "#8b5cf6",
         "accent2": "#c4b5fd",
         "cost": "4",
@@ -171,6 +171,7 @@ CARDS = [
         "kw_color": "#15803d",
         "rules": "Once per turn, look at the top 3 cards of your deck. Reveal a <b>Relic</b> or <b>Biome</b> and add it to your hand.",
         "art": "assets/art-the-guide.jpg",
+        "art_pos": "24% 38%",
         "num": "001/120 · UNCOMMON",
         "pip": "#4ade80",
     },
@@ -259,7 +260,7 @@ def card_html(c, port):
   /* Full-bleed edge-to-edge art */
   .art {{
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    object-position: center 22%;
+    object-position: {c.get("art_pos", "center 22%")};
     transform: scale(1.03);
     filter: contrast(1.06) saturate(1.12);
   }}
