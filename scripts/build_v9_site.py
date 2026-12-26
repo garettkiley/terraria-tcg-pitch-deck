@@ -381,12 +381,40 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
 .tcard img { width: 100%; border-radius: 12px; }
 
 /* Interactive 6-Tier Card Showcase (#cards) */
+
+.vtabs {
+  display: inline-flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px;
+  padding: 6px; border-radius: 999px;
+  background: rgba(15, 23, 42, .72); border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(10px);
+}
+.vtab {
+  appearance: none; border: 1px solid transparent; background: transparent;
+  color: rgba(236, 244, 251, .78); font: 800 12px/1 var(--ui);
+  letter-spacing: .09em; text-transform: uppercase;
+  padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+}
+.vtab:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.vtab.active {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0b111c; border-color: rgba(255, 255, 255, .45);
+  box-shadow: 0 6px 18px rgba(250, 204, 21, .28);
+}
+@media (max-width: 640px) {
+  .vtabs { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; border-radius: 14px; gap: 5px; padding: 5px; }
+  .vtab { padding: 9px 6px; font-size: 10px; letter-spacing: .04em; text-align: center; border-radius: 10px; }
+}
+
 .tiers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .tiers span {
   padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
   background: rgba(18, 12, 36, 0.8); border: 1.5px solid color-mix(in srgb, var(--t, var(--y)) 58%, transparent);
   color: var(--t, var(--y));
 }
+.rar.five { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 980px) { .rar.five { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .rar.five { grid-template-columns: repeat(2, 1fr); } }
 .rar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
 .rar figure {
   margin: 0; cursor: pointer; text-align: center; padding: 10px 8px 12px; border-radius: 16px;
@@ -842,10 +870,47 @@ if(reduce || !('IntersectionObserver' in window)){{
 var CARDS = {json.dumps(data['cards'])};
 var PHASES = {json.dumps(data['phases'])};
 
-var rarFigs = [].slice.call(document.querySelectorAll('.rar figure'));
+var VARIANT_MODES = {{
+  ladder: [
+    {{key:'guide_norm', title:'The Guide', sub:'Tier 01 · Normal'}},
+    {{key:'eye_foil', title:'Eye of Cthulhu', sub:'Tier 02 · Foil'}},
+    {{key:'truffle_fa', title:'The Truffle', sub:'Tier 03 · Full Art'}},
+    {{key:'skeletron_ink', title:'Skeletron', sub:'Tier 04 · Ink Variant'}},
+    {{key:'dryad_pixel', title:'The Dryad', sub:'Tier 05 · Pixel Variant'}},
+    {{key:'queen_bee', title:'Queen Bee', sub:'Tier 06 · 24K Gold'}}
+  ],
+  framed: [
+    {{key:'guide_norm', title:'The Guide', sub:'Framed Base · 001/120'}},
+    {{key:'eye_norm', title:'Eye of Cthulhu', sub:'Framed Base · 014/120'}},
+    {{key:'dryad_norm', title:'The Dryad', sub:'Framed Base · 022/120'}},
+    {{key:'skeletron_norm', title:'Skeletron', sub:'Framed Base · 068/120'}},
+    {{key:'truffle_norm', title:'The Truffle', sub:'Framed Base · 095/120'}}
+  ],
+  fullart: [
+    {{key:'guide_fa', title:'The Guide', sub:'Full Art · 001/120'}},
+    {{key:'eye_fa', title:'Eye of Cthulhu', sub:'Full Art · 014/120'}},
+    {{key:'dryad_fa', title:'The Dryad', sub:'Full Art · 022/120'}},
+    {{key:'skeletron_fa', title:'Skeletron', sub:'Full Art · 068/120'}},
+    {{key:'truffle_fa', title:'The Truffle', sub:'Full Art · 095/120'}}
+  ],
+  ink: [
+    {{key:'guide_ink', title:'The Guide', sub:'Ink Variant · 001/120'}},
+    {{key:'eye_ink', title:'Eye of Cthulhu', sub:'Ink Variant · 014/120'}},
+    {{key:'dryad_ink', title:'The Dryad', sub:'Ink Variant · 022/120'}},
+    {{key:'skeletron_ink', title:'Skeletron', sub:'Ink Variant · 068/120'}},
+    {{key:'truffle_ink', title:'The Truffle', sub:'Ink Variant · 095/120'}}
+  ]
+}};
+
+var rarFigs = [].slice.call(document.querySelectorAll('#rar-grid figure'));
 function selectCard(key){{
   var d = CARDS[key]; if(!d) return;
   rarFigs.forEach(function(f){{ f.classList.toggle('active', f.getAttribute('data-card') === key); }});
+  var isClassic = (key === 'eater' || key === 'queen_bee' || key === 'wall_of_flesh');
+  document.getElementById('ci-lbl-cost').textContent = isClassic ? 'Cost:' : 'Biome:';
+  document.getElementById('ci-lbl-atk').textContent = isClassic ? 'Attack:' : 'Power:';
+  document.getElementById('ci-lbl-hp').textContent = isClassic ? 'Health:' : 'Grit:';
+  document.getElementById('ci-lbl-depth').textContent = isClassic ? 'Unlock:' : 'Role:';
   document.getElementById('ci-tier').textContent = d.tier;
   document.getElementById('ci-rarity').textContent = d.rarity;
   document.getElementById('ci-role').textContent = d.role;
@@ -858,6 +923,31 @@ function selectCard(key){{
   document.getElementById('ci-trig-p').textContent = d.trigText;
   document.getElementById('ci-lore-p').textContent = d.loreNote;
 }}
+function setVariantMode(mode){{
+  var list = VARIANT_MODES[mode]; if(!list) return;
+  [].slice.call(document.querySelectorAll('.vtab')).forEach(function(b){{
+    var on = b.getAttribute('data-vmode') === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  }});
+  var grid = document.getElementById('rar-grid');
+  if(grid) grid.classList.toggle('five', list.length === 5);
+  rarFigs.forEach(function(fig, idx){{
+    var item = list[idx];
+    if(!item){{ fig.style.display = 'none'; return; }}
+    fig.style.display = '';
+    var d = CARDS[item.key];
+    fig.setAttribute('data-card', item.key);
+    var img = fig.querySelector('img');
+    if(img && d){{ img.src = d.img; img.alt = d.name + ' Terraria TCG card'; }}
+    var cap = fig.querySelector('figcaption');
+    if(cap){{ cap.innerHTML = '<b>' + item.title + '</b><i>' + item.sub + '</i>'; }}
+  }});
+  selectCard(list[1] ? list[1].key : list[0].key);
+}}
+[].slice.call(document.querySelectorAll('.vtab')).forEach(function(btn){{
+  btn.addEventListener('click', function(){{ setVariantMode(btn.getAttribute('data-vmode')); }});
+}});
 rarFigs.forEach(function(fig){{
   var c = fig.querySelector('.card');
   if(c){{
@@ -872,7 +962,7 @@ rarFigs.forEach(function(fig){{
   }}
   fig.addEventListener('click', function(){{ selectCard(fig.getAttribute('data-card')); }});
 }});
-selectCard('queen_bee');
+selectCard('truffle_fa');
 
 var boardShell = document.getElementById('board-shell');
 var abTurn = document.getElementById('ab-turn');
@@ -1037,10 +1127,10 @@ HTML = r"""<!doctype html>
         </div>
       </div>
 
-      <div class="hfan" aria-label="Featured Terraria TCG sample cards">
-        <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v9/card-solar-vanguard.png" alt="Solar Vanguard Terrarian Hero sample card"></figure>
-        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v9/tier-3-blood-moon.png" alt="Eater of Worlds Blood Moon sample card"></figure>
-        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee 24K Gold sample card" fetchpriority="high"></figure>
+      <div class="hfan" aria-label="Featured Terraria TCG print-ready concept cards">
+        <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v98/fullart-the-guide.jpg" alt="The Guide Full Art print-ready Terraria TCG card"></figure>
+        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v98/ink-skeletron.jpg" alt="Skeletron Ink Variant print-ready Terraria TCG card"></figure>
+        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v98/fullart-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Full Art print-ready Terraria TCG card" fetchpriority="high"></figure>
       </div>
     </div>
   </div>
@@ -1102,16 +1192,16 @@ HTML = r"""<!doctype html>
       <div>
         <div class="pillar rv"><h3>Set 1: Beneath the World (120-Card Pre-Hardmode Core)</h3><p>48 Common, 36 Uncommon, 24 Rare, and 12 Mythic cards anchoring Terraria's Pre-Hardmode journey: Surface Forest, Glowing Mushroom, Jungle Hive, Corruption, Dungeon, and Underworld, climaxing with Wall of Flesh.</p></div>
         <div class="pillar rv" style="--d:1"><h3>50-Card Decks + 1 Hero Built for Box Velocity</h3><p>Fast 15 to 20 minute matches with zero dead land draws. Players dig through Depth 1 to 4, mine Ore from their Active Biome, forge weapons onto their Terrarian Hero, and summon Nightfall bosses.</p></div>
-        <div class="pillar rv" style="--d:2"><h3>6 Collector Rarity Tiers &amp; Local Store Play</h3><p>Normal, Foil, Blood Moon, 24K Gold, Serialized (/100), and an optional retro 16-bit tribute chase tier paired with DRM-free cosmetic pack codes.</p></div>
+        <div class="pillar rv" style="--d:2"><h3>6 Collector Rarity Tiers &amp; Local Store Play</h3><p>Framed Normal, Holographic Foil, Borderless Full Art, Manga-Style Ink Variants, Hi-Bit Pixel Variants, and 24K Gold / Serialized (/100) chases paired with DRM-free cosmetic pack codes.</p></div>
       </div>
       <div>
         <div class="k" style="justify-content:center;width:100%">Set 1 Sample Card Showcase</div>
         <div class="fan">
-          <figure class="tcard"><img src="assets/cards_v9/card-the-guide.png" alt="The Guide Town NPC sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v9/card-solar-vanguard.png" alt="Solar Vanguard Hero sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee 24K Gold sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v9/card-glowing-mushroom.png" alt="Glowing Mushroom Biome sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v9/card-shadow-seeker.png" alt="Shadow Seeker Hero sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-the-guide.jpg" alt="The Guide Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-the-dryad.jpg" alt="The Dryad Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/pixel-the-dryad.jpg" alt="The Dryad Pixel Variant concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-skeletron.jpg" alt="Skeletron Full Art concept card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v98/fullart-the-truffle.jpg" alt="The Truffle Full Art concept card" loading="lazy"></figure>
         </div>
       </div>
     </div>
@@ -1120,69 +1210,76 @@ HTML = r"""<!doctype html>
 
 <section class="s s-corruption" id="cards">
   <div class="wrap">
-    <div class="k rv"><span class="marker">2</span>Interactive 6-Tier Card Showcase</div>
-    <h2 class="rv" style="--d:1">Six collector tiers.<br><span class="y">Every pack tells a story.</span></h2>
+    <div class="k rv"><span class="marker">2</span>Print-Ready 2027 Collector Variants</div>
+    <h2 class="rv" style="--d:1">Six distinct rarity tiers.<br><span class="y">Every pack tells a story.</span></h2>
     <div class="tape"></div>
-    <p class="lead rv">From crisp tournament-grade Normals to 24K Gold chase cards and Serialized /100 collector chases. Hover any card to tilt in 3D, or tap to inspect its Set 1 stats, Ore cost, and Pre-Hardmode rules.</p>
+    <p class="lead rv">See the complete visual progression from Framed Normal and Foil to Borderless Full Art, Manga-style Ink Variants, Hi-Bit Pixel Variants, and 24K Gold / Serialized /100 chases. Switch views below to compare all 16 print-ready concept cards and tap any card to inspect its exact stats, abilities, and Terraria lore.</p>
     <div class="tiers rv">
-      <span style="--t:#DCEBF5">01 Normal</span>
+      <span style="--t:#DCEBF5">01 Normal (Framed)</span>
       <span style="--t:var(--b)">02 Foil</span>
-      <span style="--t:#f43f5e">03 Blood Moon</span>
-      <span style="--t:var(--y)">04 24K Gold</span>
-      <span style="--t:var(--fire)">05 Serialized /100</span>
-      <span style="--t:var(--ep)">06 Video Game Alt-Art</span>
+      <span style="--t:#4ade80">03 Full Art</span>
+      <span style="--t:#e2e8f0">04 Ink Variant</span>
+      <span style="--t:#38bdf8">05 Pixel Variant</span>
+      <span style="--t:var(--y)">06 24K Gold / Serialized</span>
     </div>
 
-    <div class="rar">
-      <figure data-card="eye">
-        <div class="card"><img src="assets/cards_v9/tier-1-normal.png" alt="Eye of Cthulhu Tier 1 Normal card" loading="lazy"></div>
-        <figcaption><b>Eye of Cthulhu</b><i>Tier 01 &middot; Normal</i></figcaption>
+    <div class="vtabs rv" role="tablist" aria-label="Card variant collections">
+      <button class="vtab active" type="button" data-vmode="ladder" aria-selected="true">6-Tier Rarity Ladder</button>
+      <button class="vtab" type="button" data-vmode="framed" aria-selected="false">Framed Base (5)</button>
+      <button class="vtab" type="button" data-vmode="fullart" aria-selected="false">Full Art (5)</button>
+      <button class="vtab" type="button" data-vmode="ink" aria-selected="false">Ink Variants (5)</button>
+    </div>
+
+    <div class="rar" id="rar-grid">
+      <figure data-card="guide_norm">
+        <div class="card"><img src="assets/cards_v98/framed-the-guide.jpg" alt="The Guide Tier 01 Framed Normal card" loading="lazy"></div>
+        <figcaption><b>The Guide</b><i>Tier 01 &middot; Normal</i></figcaption>
       </figure>
-      <figure data-card="nights_edge">
-        <div class="card"><img src="assets/cards_v9/tier-2-foil.png" alt="Night's Edge Tier 2 Foil card" loading="lazy"></div>
-        <figcaption><b>Night's Edge</b><i>Tier 02 &middot; Foil</i></figcaption>
+      <figure data-card="eye_foil">
+        <div class="card"><img src="assets/cards_v98/foil-eye-of-cthulhu.jpg" alt="Eye of Cthulhu Tier 02 Foil card" loading="lazy"></div>
+        <figcaption><b>Eye of Cthulhu</b><i>Tier 02 &middot; Foil</i></figcaption>
       </figure>
-      <figure data-card="eater">
-        <div class="card"><img src="assets/cards_v9/tier-3-blood-moon.png" alt="Eater of Worlds Tier 3 Blood Moon card" loading="lazy"></div>
-        <figcaption><b>Eater of Worlds</b><i>Tier 03 &middot; Blood Moon</i></figcaption>
+      <figure class="active" data-card="truffle_fa">
+        <div class="card"><img src="assets/cards_v98/fullart-the-truffle.jpg" alt="The Truffle Tier 03 Borderless Full Art card" loading="lazy"></div>
+        <figcaption><b>The Truffle</b><i>Tier 03 &middot; Full Art</i></figcaption>
       </figure>
-      <figure class="active" data-card="queen_bee">
-        <div class="card"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Tier 4 24K Gold card" loading="lazy"></div>
-        <figcaption><b>Queen Bee</b><i>Tier 04 &middot; Gold</i></figcaption>
+      <figure data-card="skeletron_ink">
+        <div class="card"><img src="assets/cards_v98/ink-skeletron.jpg" alt="Skeletron Tier 04 Ink Variant card" loading="lazy"></div>
+        <figcaption><b>Skeletron</b><i>Tier 04 &middot; Ink Variant</i></figcaption>
       </figure>
-      <figure data-card="wall_of_flesh">
-        <div class="card"><img src="assets/cards_v9/tier-5-serialized.png" alt="Wall of Flesh Tier 5 Serialized card" loading="lazy"></div>
-        <figcaption><b>Wall of Flesh</b><i>Tier 05 &middot; Serialized</i></figcaption>
+      <figure data-card="dryad_pixel">
+        <div class="card"><img src="assets/cards_v98/pixel-the-dryad.jpg" alt="The Dryad Tier 05 Pixel Variant card" loading="lazy"></div>
+        <figcaption><b>The Dryad</b><i>Tier 05 &middot; Pixel Variant</i></figcaption>
       </figure>
-      <figure data-card="skeletron">
-        <div class="card"><img src="assets/cards_v9/tier-6-vg-altart.png" alt="Skeletron Tier 6 Video Game Alt-Art card" loading="lazy"></div>
-        <figcaption><b>Skeletron</b><i>Tier 06 &middot; Retro Tribute</i></figcaption>
+      <figure data-card="queen_bee">
+        <div class="card"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Tier 06 24K Gold card" loading="lazy"></div>
+        <figcaption><b>Queen Bee</b><i>Tier 06 &middot; 24K Gold</i></figcaption>
       </figure>
     </div>
 
     <div class="card-inspector rv" id="card-inspector">
       <div>
         <div class="ci-head">
-          <span class="ci-badge" id="ci-tier">Tier 04 &middot; Gold</span>
-          <span class="ci-badge sub" id="ci-rarity">24K Gold &middot; BTW 051/120</span>
-          <span class="ci-badge sub" id="ci-role">Boss &middot; Jungle Sovereign</span>
+          <span class="ci-badge" id="ci-tier">Full Art &middot; Print-Ready Concept</span>
+          <span class="ci-badge sub" id="ci-rarity">Full Art &middot; BTW 014/120</span>
+          <span class="ci-badge sub" id="ci-role">Nightfall &middot; Pre-Hardmode Boss</span>
         </div>
-        <h3 id="ci-name" style="font-size:clamp(26px,3vw,36px);color:var(--y)">Queen Bee</h3>
+        <h3 id="ci-name" style="font-size:clamp(26px,3vw,36px);color:var(--y)">Eye of Cthulhu</h3>
         <div class="ci-stats">
-          <div class="ci-stat"><b>Cost:</b> <span id="ci-cost">5 Ore</span></div>
-          <div class="ci-stat"><b>Attack:</b> <span id="ci-atk">6 ATK</span></div>
-          <div class="ci-stat"><b>Health:</b> <span id="ci-hp">6 HP</span></div>
-          <div class="ci-stat"><b>Unlock:</b> <span id="ci-depth">Depth 2</span></div>
+          <div class="ci-stat"><b id="ci-lbl-cost">Biome:</b> <span id="ci-cost">Nightfall</span></div>
+          <div class="ci-stat"><b id="ci-lbl-atk">Power:</b> <span id="ci-atk">7 PWR</span></div>
+          <div class="ci-stat"><b id="ci-lbl-hp">Grit:</b> <span id="ci-hp">10 GRIT</span></div>
+          <div class="ci-stat"><b id="ci-lbl-depth">Role:</b> <span id="ci-depth">Pre-Hardmode Boss</span></div>
         </div>
       </div>
       <div class="ci-abilities">
         <div class="ci-box">
-          <small id="ci-trig-t">Swift</small>
-          <p id="ci-trig-p">On attack, summon two 1/1 Stinger tokens. Whenever a Jungle ally attacks, restore 1 HP to Queen Bee.</p>
+          <small id="ci-trig-t">Swarm Attack &amp; Rapid Dash</small>
+          <p id="ci-trig-p">Swarm Attack: Summon 2 Servants to intercept incoming attacks. Rapid Dash: Ram forward with fury. Deal massive impact damage to one foe.</p>
         </div>
         <div class="ci-box ult">
-          <small>Collector Print Treatment</small>
-          <p id="ci-lore-p">Full 24K gilded metallic gold chase card with etched foil relief and beveled gold borders.</p>
+          <small>Terraria Lore &amp; Print Treatment</small>
+          <p id="ci-lore-p">Terraria's signature first night-time boss encounter, showcasing Phase 2 jaws and Servants of Cthulhu in full-bleed print-ready art.</p>
         </div>
       </div>
     </div>
