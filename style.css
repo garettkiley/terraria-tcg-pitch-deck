@@ -599,3 +599,58 @@ footer { padding: 22px 20px 34px; text-align: center; font-size: 12px; color: #8
   .road-banner-lbl { height: auto !important; min-height: 118px !important; padding: 16px !important; align-items: center !important; align-content: center !important; }
 }
 
+
+/* v9.2 Complete 15-Brand Full-Color Publisher Wall (RAG Company Deck Full-Color Standard) */
+.brands-wrap {
+  background: linear-gradient(155deg, rgba(16, 36, 62, 0.94), rgba(8, 18, 34, 0.98)) !important;
+  border: 1.5px solid rgba(255, 208, 72, 0.42) !important;
+  padding: 28px !important;
+}
+.logo-square {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 1px !important;
+  background: rgba(15, 23, 42, 0.10) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 208, 72, 0.35) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38) !important;
+}
+.logo-tile {
+  background: linear-gradient(180deg, #faf8f3 0%, #f1eee6 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  height: 92px !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transition: background .2s ease !important;
+}
+.logo-tile:hover {
+  background: #ffffff !important;
+  transform: none !important;
+}
+.logo-tile img {
+  max-width: 82% !important;
+  max-height: 44px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.logo-tile.emblem img {
+  max-height: 58px !important;
+  max-width: 76% !important;
+}
+@media (max-width: 900px) {
+  .brands-wrap { padding: 20px !important; }
+  .logo-square { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1px !important; }
+  .logo-tile { height: 78px !important; padding: 12px 10px !important; }
+  .logo-tile img { max-width: 84% !important; max-height: 36px !important; }
+  .logo-tile.emblem img { max-height: 48px !important; max-width: 78% !important; }
+}
+

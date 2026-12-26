@@ -605,6 +605,61 @@ footer { padding: 22px 20px 34px; text-align: center; font-size: 12px; color: #8
   .road-banner-lbl { height: auto !important; min-height: 118px !important; padding: 16px !important; align-items: center !important; align-content: center !important; }
 }
 
+
+/* v9.2 Complete 15-Brand Full-Color Publisher Wall (RAG Company Deck Full-Color Standard) */
+.brands-wrap {
+  background: linear-gradient(155deg, rgba(16, 36, 62, 0.94), rgba(8, 18, 34, 0.98)) !important;
+  border: 1.5px solid rgba(255, 208, 72, 0.42) !important;
+  padding: 28px !important;
+}
+.logo-square {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 1px !important;
+  background: rgba(15, 23, 42, 0.10) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 208, 72, 0.35) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38) !important;
+}
+.logo-tile {
+  background: linear-gradient(180deg, #faf8f3 0%, #f1eee6 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  height: 92px !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transition: background .2s ease !important;
+}
+.logo-tile:hover {
+  background: #ffffff !important;
+  transform: none !important;
+}
+.logo-tile img {
+  max-width: 82% !important;
+  max-height: 44px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.logo-tile.emblem img {
+  max-height: 58px !important;
+  max-width: 76% !important;
+}
+@media (max-width: 900px) {
+  .brands-wrap { padding: 20px !important; }
+  .logo-square { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1px !important; }
+  .logo-tile { height: 78px !important; padding: 12px 10px !important; }
+  .logo-tile img { max-width: 84% !important; max-height: 36px !important; }
+  .logo-tile.emblem img { max-height: 48px !important; max-width: 78% !important; }
+}
+
 """
 
 JS = f"""(function(){{
@@ -1240,18 +1295,21 @@ HTML = r"""<!doctype html>
         <span>Team Member Industry Experience</span>
       </div>
       <div class="logo-square">
-        <div class="logo-tile crest"><img src="assets/rag/logo_mha.png" alt="My Hero Academia" loading="lazy"></div>
-        <div class="logo-tile crest"><img src="assets/rag/logo_bandai.png" alt="Bandai" loading="lazy"></div>
-        <div class="logo-tile"><img src="assets/rag/mono/logo_lorcana.png" alt="Disney Lorcana" loading="lazy"></div>
-        <div class="logo-tile crest"><img src="assets/rag/logo_play_dark.png" alt="Play! Pokemon" loading="lazy"></div>
-        <div class="logo-tile"><img src="assets/rag/mono/logo_jasco.svg" alt="Jasco Games / UniVersus" loading="lazy"></div>
-        <div class="logo-tile"><img src="assets/rag/mono/g_onepiece.png" alt="One Piece Card Game" loading="lazy"></div>
-        <div class="logo-tile crest"><img src="assets/rag/l_wb.png" alt="Warner Bros." loading="lazy"></div>
-        <div class="logo-tile"><img src="assets/rag/mono/l_capcom.png" alt="Capcom" loading="lazy"></div>
-        <div class="logo-tile"><img src="assets/rag/mono/l_crunchyroll.png" alt="Crunchyroll" loading="lazy"></div>
-        <div class="logo-tile crest toei"><img src="assets/rag/l_toei.png" alt="Toei Animation" loading="lazy"></div>
-        <div class="logo-tile crest"><img src="assets/rag/mono/l_paramount.png" alt="Paramount" loading="lazy"></div>
-        <div class="logo-tile"><img src="assets/rag/mono/l_sony.png" alt="Sony" loading="lazy"></div>
+        <div class="logo-tile emblem"><img src="assets/rag/color/logo_mha.png" alt="My Hero Academia CCG" loading="lazy"></div>
+        <div class="logo-tile emblem"><img src="assets/rag/color/logo_play_dark.png" alt="Play! Pokemon" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/logo_lorcana.png" alt="Disney Lorcana" loading="lazy"></div>
+        <div class="logo-tile emblem"><img src="assets/rag/color/logo_bandai.png" alt="Bandai" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/g_digimon.png" alt="Digimon Card Game" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/g_onepiece.png" alt="One Piece Card Game" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/g_dbs.png" alt="Dragon Ball Super CG" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/logo_jasco.png" alt="Jasco Games" loading="lazy"></div>
+        <div class="logo-tile emblem"><img src="assets/rag/color/l_wb.png" alt="Warner Bros." loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/l_capcom.png" alt="Capcom" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/l_crunchyroll.png" alt="Crunchyroll" loading="lazy"></div>
+        <div class="logo-tile emblem"><img src="assets/rag/color/l_toei.png" alt="Toei Animation" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/l_studiocanal.png" alt="StudioCanal" loading="lazy"></div>
+        <div class="logo-tile emblem"><img src="assets/rag/color/l_paramount.png" alt="Paramount" loading="lazy"></div>
+        <div class="logo-tile wide"><img src="assets/rag/color/l_sony.png" alt="Sony" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -1261,7 +1319,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="k rv" style="justify-content:center">Next Step</div>
     <h2 class="rv" style="--d:1">Bring <span class="y">Terraria</span><br>to every game store table.</h2>
-    <p class="lead rv" style="margin:16px auto 0;text-align:center">Let's schedule a 20-minute introductory call with Re-Logic and Bits + Pixels to walk through the Set 1 concept, art direction, and partnership vision.</p>
+    <p class="lead rv" style="margin:16px auto 0;text-align:center">We would love to schedule a meeting with Re-Logic and Bits + Pixels to discuss a potential Terraria TCG partnership.</p>
     <div class="who rv" style="--d:2">
       <img src="assets/rag/rag-inverse.png" alt="Royal Authority Games logo">
       <div>
