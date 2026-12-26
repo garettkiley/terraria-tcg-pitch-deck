@@ -34,7 +34,7 @@ with sync_playwright() as p:
         }""")
         if broken:
             raise RuntimeError(f"Slide {n} has broken images: {broken}")
-        out = os.path.join(QA_DIR, f"v6-slide-{n:02d}.png")
+        out = os.path.join(QA_DIR, f"v7-slide-{n:02d}.png")
         page.screenshot(path=out)
         pngs.append(out)
         print(f"Rendered {out}")
@@ -43,7 +43,7 @@ with sync_playwright() as p:
 httpd.shutdown()
 
 # Build crisp, compressed multi-page 16:9 PDF from the 15 print-locked high-res renders (zero HUD, 100% locked positions)
-pdf_v6 = os.path.join(DELIV, "Terraria_TCG_Licensor_Pitch_Deck_v6.pdf")
+pdf_v6 = os.path.join(DELIV, "Terraria_TCG_Licensor_Pitch_Deck_v7.pdf")
 pdf_final = os.path.join(DELIV, "Terraria_TCG_Licensor_Pitch_Deck_Final.pdf")
 
 pages = []
