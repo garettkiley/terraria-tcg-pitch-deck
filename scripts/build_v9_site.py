@@ -220,6 +220,83 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.05; font-weight: 900; c
 .hfan .hc:hover { z-index: 5; transform: translate(var(--x, 0), calc(var(--yy, 0) - 16px)) rotate(0deg) scale(1.06); }
 .hfan .hc img { width: 100%; height: auto; }
 
+/* Animated Terraria Hero Chase Track (cleanly below hero grid, never overlaps text/cards) */
+.chase-track {
+  position: relative; z-index: 3; width: 100%; height: 78px;
+  margin-top: -6px; margin-bottom: 0; overflow: hidden; pointer-events: none;
+}
+.chase-group {
+  position: absolute; left: 0; bottom: 4px;
+  display: flex; align-items: flex-end; gap: 28px;
+  will-change: transform; animation: chaseRun 16s linear infinite;
+}
+.chase-group img {
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  display: block; width: auto;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.55));
+}
+.chase-eye { height: 64px; margin-bottom: 10px; animation: eyeSwoop 1.15s ease-in-out infinite; }
+.chase-slime { height: 28px; animation: slimeHop .55s ease-in-out infinite; }
+.chase-hero { height: 62px; animation: sprintBob .42s ease-in-out infinite; }
+.chase-bunny { height: 30px; animation: scamperBob .36s ease-in-out infinite; }
+.chase-fairy { height: 22px; margin-bottom: 34px; animation: fairyFloat 1.4s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(84,216,255,.85)); }
+
+@keyframes chaseRun { 0% { transform: translateX(-340px); } 100% { transform: translateX(calc(100vw + 120px)); } }
+@keyframes eyeSwoop { 0%, 100% { transform: translateY(0) rotate(-82deg); } 50% { transform: translateY(-10px) rotate(-76deg); } }
+@keyframes slimeHop { 0%, 100% { transform: translateY(0) scaleY(1); } 45% { transform: translateY(-14px) scaleY(1.08); } 85% { transform: translateY(0) scaleY(.92); } }
+@keyframes sprintBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes scamperBob { 0%, 100% { transform: scaleX(-1) translateY(0) rotate(2deg); } 50% { transform: scaleX(-1) translateY(-9px) rotate(-4deg); } }
+@keyframes fairyFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Gameplay Demo Living Terraria Sprite Stage */
+.sprite-stage {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin: 14px 0 18px; padding: 10px 18px 8px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(61,214,140,.10), rgba(8,18,30,.55) 48%, rgba(255,98,89,.12));
+  border: 1px solid rgba(255,255,255,.10);
+  overflow: hidden;
+}
+.sprite-side { display: flex; align-items: flex-end; gap: 16px; }
+.sprite-side img {
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  display: block; width: auto;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.5));
+}
+.sprite-hero { height: 48px; animation: sprintBob .52s ease-in-out infinite; }
+.sprite-fairy { height: 20px; margin-bottom: 24px; animation: fairyFloat 1.5s ease-in-out infinite; }
+.sprite-bee { height: 52px; animation: beeHover 1.3s ease-in-out infinite; }
+.sprite-kingslime { height: 44px; animation: slimeHop .85s ease-in-out infinite; }
+.sprite-greenslime { height: 24px; animation: slimeHop .6s ease-in-out infinite .2s; }
+.sprite-vs {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--y); opacity: .88; padding-bottom: 12px; text-align: center;
+}
+@keyframes beeHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+@media (max-width: 720px) {
+  .chase-track { height: 60px; margin-top: 2px; }
+  .chase-group { gap: 18px; }
+  .chase-eye { height: 48px; margin-bottom: 6px; }
+  .chase-hero { height: 46px; }
+  .chase-slime { height: 22px; }
+  .chase-bunny { height: 22px; }
+  .chase-fairy { height: 18px; margin-bottom: 24px; }
+  .sprite-stage { padding: 8px 12px 6px; gap: 6px; }
+  .sprite-side { gap: 8px; }
+  .sprite-hero { height: 36px; }
+  .sprite-fairy { height: 16px; margin-bottom: 18px; }
+  .sprite-bee { height: 38px; }
+  .sprite-kingslime { height: 32px; }
+  .sprite-side .sprite-greenslime { display: none; }
+  .sprite-vs { font-size: 9px; letter-spacing: .08em; padding-bottom: 8px; max-width: 112px; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chase-group, .chase-group img, .sprite-side img { animation: none !important; }
+  .chase-group { left: 50%; transform: translateX(-50%); }
+}
+
 /* Hero Marquee Strip */
 .marquee {
   position: relative; z-index: 2; width: 100%; overflow: hidden;
@@ -866,10 +943,20 @@ HTML = r"""<!doctype html>
       </div>
 
       <div class="hfan" aria-label="Featured Terraria TCG sample cards">
-        <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v8/card-solar-vanguard.png" alt="Solar Vanguard Terrarian Hero sample card"></figure>
-        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v8/tier-3-fullart.png" alt="Eater of Worlds Full Art sample card"></figure>
-        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v8/tier-4-gold.png" alt="Queen Bee Etched Gold Foil sample card" fetchpriority="high"></figure>
+        <figure class="hc" style="--x:-56%;--yy:6%;--rot:-12deg"><img src="assets/cards_v9/card-solar-vanguard.png" alt="Solar Vanguard Terrarian Hero sample card"></figure>
+        <figure class="hc" style="--x:56%;--yy:6%;--rot:12deg"><img src="assets/cards_v9/tier-3-fullart.png" alt="Eater of Worlds Full Art sample card"></figure>
+        <figure class="hc mid" style="--x:0%;--yy:-4%;--rot:0deg"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Etched Gold Foil sample card" fetchpriority="high"></figure>
       </div>
+    </div>
+  </div>
+
+  <div class="chase-track" aria-hidden="true">
+    <div class="chase-group">
+      <img class="chase-eye" src="assets/sprites/eye-of-cthulhu.gif" alt="" width="110" height="162">
+      <img class="chase-slime" src="assets/sprites/blue-slime.gif" alt="" width="32" height="24">
+      <img class="chase-hero" src="assets/sprites/terrarian-walk.gif" alt="" width="32" height="50">
+      <img class="chase-bunny" src="assets/sprites/bunny.gif" alt="" width="30" height="28">
+      <img class="chase-fairy" src="assets/sprites/blue-fairy.gif" alt="" width="16" height="18">
     </div>
   </div>
 
@@ -925,11 +1012,11 @@ HTML = r"""<!doctype html>
       <div>
         <div class="k" style="justify-content:center;width:100%">Set 1 Sample Card Showcase</div>
         <div class="fan">
-          <figure class="tcard"><img src="assets/cards_v8/card-the-guide.png" alt="The Guide Town NPC sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v8/card-solar-vanguard.png" alt="Solar Vanguard Hero sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v8/tier-4-gold.png" alt="Queen Bee Etched Gold Foil sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v8/card-glowing-mushroom.png" alt="Glowing Mushroom Biome sample card" loading="lazy"></figure>
-          <figure class="tcard"><img src="assets/cards_v8/card-shadow-seeker.png" alt="Shadow Seeker Hero sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v9/card-the-guide.png" alt="The Guide Town NPC sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v9/card-solar-vanguard.png" alt="Solar Vanguard Hero sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Etched Gold Foil sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v9/card-glowing-mushroom.png" alt="Glowing Mushroom Biome sample card" loading="lazy"></figure>
+          <figure class="tcard"><img src="assets/cards_v9/card-shadow-seeker.png" alt="Shadow Seeker Hero sample card" loading="lazy"></figure>
         </div>
       </div>
     </div>
@@ -953,27 +1040,27 @@ HTML = r"""<!doctype html>
 
     <div class="rar">
       <figure class="rv" data-card="eye" style="--d:0">
-        <div class="card"><img src="assets/cards_v8/tier-1-normal.png" alt="Eye of Cthulhu Tier 1 Normal card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v9/tier-1-normal.png" alt="Eye of Cthulhu Tier 1 Normal card" loading="lazy"></div>
         <figcaption><b>Eye of Cthulhu</b><i>Tier 01 &middot; Normal</i></figcaption>
       </figure>
       <figure class="rv" data-card="nights_edge" style="--d:1">
-        <div class="card"><img src="assets/cards_v8/tier-2-foil.png" alt="Night's Edge Tier 2 Foil card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v9/tier-2-foil.png" alt="Night's Edge Tier 2 Foil card" loading="lazy"></div>
         <figcaption><b>Night's Edge</b><i>Tier 02 &middot; Foil</i></figcaption>
       </figure>
       <figure class="rv" data-card="eater" style="--d:2">
-        <div class="card"><img src="assets/cards_v8/tier-3-fullart.png" alt="Eater of Worlds Tier 3 Full Art card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v9/tier-3-fullart.png" alt="Eater of Worlds Tier 3 Full Art card" loading="lazy"></div>
         <figcaption><b>Eater of Worlds</b><i>Tier 03 &middot; Full Art</i></figcaption>
       </figure>
       <figure class="rv active" data-card="queen_bee" style="--d:3">
-        <div class="card"><img src="assets/cards_v8/tier-4-gold.png" alt="Queen Bee Tier 4 Etched Gold card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v9/tier-4-gold.png" alt="Queen Bee Tier 4 Etched Gold card" loading="lazy"></div>
         <figcaption><b>Queen Bee</b><i>Tier 04 &middot; Gold</i></figcaption>
       </figure>
       <figure class="rv" data-card="wall_of_flesh" style="--d:4">
-        <div class="card"><img src="assets/cards_v8/tier-5-serialized.png" alt="Wall of Flesh Tier 5 Serialized card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v9/tier-5-serialized.png" alt="Wall of Flesh Tier 5 Serialized card" loading="lazy"></div>
         <figcaption><b>Wall of Flesh</b><i>Tier 05 &middot; Serialized</i></figcaption>
       </figure>
       <figure class="rv" data-card="skeletron" style="--d:5">
-        <div class="card"><img src="assets/cards_v8/tier-6-vg-altart.png" alt="Skeletron Tier 6 Video Game Alt-Art card" loading="lazy"></div>
+        <div class="card"><img src="assets/cards_v9/tier-6-vg-altart.png" alt="Skeletron Tier 6 Video Game Alt-Art card" loading="lazy"></div>
         <figcaption><b>Skeletron</b><i>Tier 06 &middot; Retro Tribute</i></figcaption>
       </figure>
     </div>
@@ -1024,6 +1111,19 @@ HTML = r"""<!doctype html>
           <span class="d-node">4 Underworld</span>
         </div>
         <button type="button" class="cycle-btn" id="cycle-btn">Cycle: DAYLIGHT (Town NPC Buff)</button>
+      </div>
+
+      <div class="sprite-stage" aria-hidden="true">
+        <div class="sprite-side">
+          <img class="sprite-hero" src="assets/sprites/terrarian-walk.gif" alt="" width="32" height="50">
+          <img class="sprite-fairy" src="assets/sprites/blue-fairy.gif" alt="" width="16" height="18">
+        </div>
+        <div class="sprite-vs">SURFACE &rarr; UNDERWORLD ENCOUNTER</div>
+        <div class="sprite-side">
+          <img class="sprite-greenslime" src="assets/sprites/green-slime.gif" alt="" width="32" height="24">
+          <img class="sprite-kingslime" src="assets/sprites/king-slime.gif" alt="" width="166" height="152">
+          <img class="sprite-bee" src="assets/sprites/queen-bee.gif" alt="" width="168" height="134">
+        </div>
       </div>
 
       <div class="ore-bar">
@@ -1113,7 +1213,7 @@ HTML = r"""<!doctype html>
       <div class="insert rv">
         <div class="k" style="color:var(--y)">Physical Pack Insert</div>
         <h3>Terraria Cosmetic Voucher</h3>
-        <div class="ib"><img src="assets/cards_v8/card-digital-code.png" alt="Terraria TCG Cosmetic Voucher sample insert card" loading="lazy"></div>
+        <div class="ib"><img src="assets/cards_v9/card-digital-code.png" alt="Terraria TCG Cosmetic Voucher sample insert card" loading="lazy"></div>
         <div class="code">TRR-0000 &middot; Sample only, no reward</div>
       </div>
 
