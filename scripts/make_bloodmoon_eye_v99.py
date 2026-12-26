@@ -2,7 +2,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 from pathlib import Path
 import numpy as np
 
-SRC = Path("/workspace/terraria-tcg-pitch-deck/assets/cards_v98/fullart-eye-of-cthulhu.jpg")
+# v10.2: base = the NEW fullart Eye rebuilt with "BLOOD MOON CHASE · DEPTH 2" set natively along its ribbon centerline
+SRC = Path("/workspace/terraria-tcg-pitch-deck/v102work/png/fullart-eye-bloodmoon-base.png")
+import json as _json
+_G = _json.load(open("/workspace/terraria-tcg-pitch-deck/v102work/geom.json"))["fullart-eye-of-cthulhu"]
 OUT = Path("/workspace/terraria-tcg-pitch-deck/assets/cards_v98/bloodmoon-eye-of-cthulhu.jpg")
 QA = Path("/workspace/terraria-tcg-pitch-deck/qa_renders/v99-bloodmoon-preview.jpg")
 
@@ -88,7 +91,7 @@ def draw_rot_pill(base_im, cx, cy, w, h, ang, bg, txt, fg, fs=26):
     rot = layer.rotate(ang, resample=Image.Resampling.BICUBIC, expand=True)
     base_im.paste(rot, (int(cx - rot.width // 2), int(cy - rot.height // 2)), rot)
 
-draw_rot_pill(out_im, 368, 356, 488, 44, 11.2, (132, 14, 28), "BLOOD MOON CHASE \u00b7 DEPTH 2", (255, 240, 242), fs=27)
+# v10.2: no pill; ribbon text already set natively in the base card
 
 # 7. v10.1: NO floating chase pill over the art. BLOOD MOON CHASE · DEPTH 2 lives inside the subtitle ribbon (step 6),
 #    and the top-left sculpted Ore Cost hex is re-struck in the Blood Moon ruby palette after grading.
@@ -96,7 +99,7 @@ import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ore_hex_v101 import paste_hex
 _rgba = out_im.convert("RGBA")
-paste_hex(_rgba, 120, 398, 116, "bloodmoon", 5)
+paste_hex(_rgba, _G["hex"][0], _G["hex"][1], _G["hex"][2], "bloodmoon", 5)
 out_im = _rgba.convert("RGB")
 draw = ImageDraw.Draw(out_im, "RGBA")
 
