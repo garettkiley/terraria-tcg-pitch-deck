@@ -4,10 +4,10 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
 var targets = [].slice.call(document.querySelectorAll('.rv'));
 
 function count(n){
-  if(n._done) return; n._done = 1; if(reduce) return;
+  n._done = 1; return; // Static final KPI values rendered directly in HTML
   var to = parseFloat(n.getAttribute('data-count')), dec = +n.getAttribute('data-dec') || 0,
       pre = n.getAttribute('data-pre') || '', suf = n.getAttribute('data-suf') || '';
-  var t0 = null, dur = 1200, finalTxt = n.textContent;
+  var t0 = null, dur = 1100, finalTxt = n.textContent;
   function step(t){
     if(!t0) t0 = t;
     var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
@@ -30,7 +30,7 @@ if(reduce || !('IntersectionObserver' in window)){
     es.forEach(function(en){
       if(en.isIntersecting){ show(en.target); io.unobserve(en.target); }
     });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 });
   targets.forEach(function(el){ io.observe(el); });
 }
 
@@ -58,8 +58,8 @@ rarFigs.forEach(function(fig){
   if(c){
     c.addEventListener('pointermove', function(e){
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-      c.style.setProperty('--ry', (x * 18).toFixed(1) + 'deg');
-      c.style.setProperty('--rx', (-y * 18).toFixed(1) + 'deg');
+      c.style.setProperty('--ry', (x * 16).toFixed(1) + 'deg');
+      c.style.setProperty('--rx', (-y * 16).toFixed(1) + 'deg');
     });
     c.addEventListener('pointerleave', function(){
       c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg');
@@ -83,7 +83,6 @@ var zones = {
   biome: document.getElementById('zone-biome'),
   boss: document.getElementById('zone-boss')
 };
-var nightOverride = null;
 
 function applyNight(isNight){
   if(!boardShell) return;
@@ -112,16 +111,13 @@ function setPhase(idx){
     var st = el.querySelector('.z-status');
     if(st) st.textContent = cfg.status;
   });
-  nightOverride = null;
   applyNight(!!ph.isNight);
 }
 
 steps.forEach(function(s, i){ s.addEventListener('click', function(){ setPhase(i); }); });
 if(cycleBtn){
   cycleBtn.addEventListener('click', function(){
-    var cur = boardShell.classList.contains('night');
-    nightOverride = !cur;
-    applyNight(nightOverride);
+    applyNight(!boardShell.classList.contains('night'));
   });
 }
 setPhase(0);

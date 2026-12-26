@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const W = window.innerWidth;
+const H = window.innerHeight;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(2);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.44;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+
+// Studio Camera: slightly elevated 3/4 product-photography angle so rear SKUs & front packs have ZERO overlap!
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.1, 100);
+camera.position.set(0.10, 5.25, 13.8);
+camera.lookAt(0.0, 1.38, 0.65);
+
+// 3-Point Studio Lighting + Diagonal Specular Foil Strip Lights
+const hemi = new THREE.HemisphereLight(0xe4efff, 0x141a26, 1.0);
+scene.add(hemi);
+
+const keyLight = new THREE.DirectionalLight(0xfff6e5, 2.45);
+keyLight.position.set(-5.0, 9.5, 8.0);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 30;
+keyLight.shadow.camera.left = -9;
+keyLight.shadow.camera.right = 9;
+keyLight.shadow.camera.top = 7;
+keyLight.shadow.camera.bottom = -7;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0x9ac8ff, 1.55);
+rimLight.position.set(7.5, 6.0, -5.0);
+scene.add(rimLight);
+
+const foilSweepLight = new THREE.SpotLight(0xfff0c8, 4.2, 26, Math.PI / 3.5, 0.5, 1.1);
+foilSweepLight.position.set(3.8, 6.8, 7.6);
+foilSweepLight.target.position.set(0, 1.0, 2.8);
+scene.add(foilSweepLight);
+scene.add(foilSweepLight.target);
+
+const fillLight = new THREE.PointLight(0xffd28a, 0.95, 20);
+fillLight.position.set(-6.0, 3.0, 5.5);
+scene.add(fillLight);
+
+// Studio Environment Map with diagonal overhead softboxes for glossy foil highlights
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.background = new THREE.Color(0x0b101d);
+const mkStrip = (col, w, h, x, y, z) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col }));
+  m.position.set(x, y, z);
+  m.lookAt(0, 0, 0);
+  envScene.add(m);
+};
+mkStrip(0xfff5dc, 20, 2.8, -5, 8, 7);
+mkStrip(0xa8d4ff, 16, 2.4, 8, 6, 5);
+mkStrip(0xffd98a, 14, 2.0, 0, 10, -2);
+mkStrip(0xffffff, 10, 1.2, 3, 4, 9);
+scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+
+// Pure Transparent Grounded Shadow Receiver (zero dark bounding box, zero slicing shelf line!)
+const floorGeo = new THREE.PlaneGeometry(40, 26);
+const floorMat = new THREE.ShadowMaterial({ opacity: 0.56 });
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const loader = new THREE.TextureLoader();
+const loadTex = (path) => new Promise((resolve, reject) => {
+  loader.load(path, (t) => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    resolve(t);
+  }, undefined, reject);
+});
+
+const TEX_BASE = '../assets/packaging_v6/textures/';
+const [
+  tPack1, tPack2, tPack3, tPack4,
+  tDispFront, tDispSide, tDispHeader,
+  tStart1F, tStart1S, tStart2F, tStart2S,
+  tSlipFront
+] = await Promise.all([
+  loadTex(TEX_BASE + 'pack-1-solar.png'),
+  loadTex(TEX_BASE + 'pack-2-eye.png'),
+  loadTex(TEX_BASE + 'pack-3-nights.png'),
+  loadTex(TEX_BASE + 'pack-4-queen.png'),
+  loadTex(TEX_BASE + 'display-front.png'),
+  loadTex(TEX_BASE + 'display-side.png'),
+  loadTex(TEX_BASE + 'display-header.png'),
+  loadTex(TEX_BASE + 'starter-1-front.png'),
+  loadTex(TEX_BASE + 'starter-1-spine.png'),
+  loadTex(TEX_BASE + 'starter-2-front.png'),
+  loadTex(TEX_BASE + 'starter-2-spine.png'),
+  loadTex(TEX_BASE + 'slipcase-front.png'),
+]);
+
+// 3D PILLOWED FOIL BOOSTER PACK GEOMETRY with fine serrated crimp corrugations
+function createPillowedPackGeo(w = 1.24, h = 2.08, maxThick = 0.24) {
+  const geo = new THREE.BoxGeometry(w, h, maxThick, 20, 30, 2);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const nx = x / (w / 2);
+    const ny = y / (h / 2);
+    let pillow = 0;
+    if (Math.abs(ny) > 0.85) {
+      const ridge = Math.sin(x * 84.0) * 0.022;
+      pillow = 0.13 + ridge;
+    } else {
+      const yNorm = ny / 0.85;
+      const curveY = Math.cos(yNorm * Math.PI * 0.5);
+      const curveX = Math.cos(nx * Math.PI * 0.48);
+      pillow = 0.18 + 0.82 * Math.pow(Math.max(0, curveX * curveY), 0.52);
+    }
+    pos.setZ(i, z * pillow);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+const packGeo = createPillowedPackGeo(1.24, 2.08, 0.24);
+const packBackMat = new THREE.MeshPhysicalMaterial({ color: 0x161c2a, metalness: 0.55, roughness: 0.25, clearcoat: 0.6 });
+const packEdgeMat = new THREE.MeshPhysicalMaterial({ color: 0xe6c878, metalness: 0.78, roughness: 0.20 });
+
+function makeBoosterPack(tex) {
+  const frontMat = new THREE.MeshPhysicalMaterial({
+    map: tex,
+    metalness: 0.48,
+    roughness: 0.14,
+    clearcoat: 0.96,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.75
+  });
+  const mesh = new THREE.Mesh(packGeo, [packEdgeMat, packEdgeMat, packEdgeMat, packEdgeMat, frontMat, packBackMat]);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+const REAR_Y = 0.0;
+
+// =========================================================================
+// 1. REAL OPEN-TRAY 24-PACK TCG HOBBY COUNTER BOOSTER DISPLAY (CENTER HERO)
+// =========================================================================
+const displayGroup = new THREE.Group();
+const trayW = 2.74;
+const trayD = 2.52;
+const trayH = 1.24;   // ~58% of pack height (2.08)
+const wallT = 0.088;  // Visible cardboard wall thickness
+
+const cardboardEdgeMat = new THREE.MeshStandardMaterial({ color: 0xd4ba8a, roughness: 0.72, metalness: 0.05 });
+const darkInsideMat = new THREE.MeshStandardMaterial({ color: 0x101522, roughness: 0.65, metalness: 0.1 });
+const frontWallMat = new THREE.MeshPhysicalMaterial({ map: tDispFront, roughness: 0.24, metalness: 0.16, clearcoat: 0.6 });
+const sideWallMat = new THREE.MeshPhysicalMaterial({ map: tDispSide, roughness: 0.24, metalness: 0.16, clearcoat: 0.6 });
+
+const trayFloor = new THREE.Mesh(new THREE.BoxGeometry(trayW, wallT, trayD), darkInsideMat);
+trayFloor.position.set(0, wallT / 2, 0);
+trayFloor.castShadow = true;
+trayFloor.receiveShadow = true;
+displayGroup.add(trayFloor);
+
+const frontWall = new THREE.Mesh(
+  new THREE.BoxGeometry(trayW, trayH, wallT),
+  [cardboardEdgeMat, cardboardEdgeMat, cardboardEdgeMat, darkInsideMat, frontWallMat, darkInsideMat]
+);
+frontWall.position.set(0, trayH / 2, trayD / 2 - wallT / 2);
+frontWall.castShadow = true;
+frontWall.receiveShadow = true;
+displayGroup.add(frontWall);
+
+const backWallH = 1.65;
+const backWall = new THREE.Mesh(
+  new THREE.BoxGeometry(trayW, backWallH, wallT),
+  [cardboardEdgeMat, cardboardEdgeMat, cardboardEdgeMat, darkInsideMat, darkInsideMat, frontWallMat]
+);
+backWall.position.set(0, backWallH / 2, -trayD / 2 + wallT / 2);
+backWall.castShadow = true;
+displayGroup.add(backWall);
+
+const sideWallGeo = new THREE.BoxGeometry(wallT, trayH, trayD - wallT * 2);
+const leftWall = new THREE.Mesh(
+  sideWallGeo,
+  [darkInsideMat, sideWallMat, cardboardEdgeMat, darkInsideMat, cardboardEdgeMat, cardboardEdgeMat]
+);
+leftWall.position.set(-trayW / 2 + wallT / 2, trayH / 2, 0);
+leftWall.castShadow = true;
+leftWall.receiveShadow = true;
+displayGroup.add(leftWall);
+
+const rightWall = new THREE.Mesh(
+  sideWallGeo,
+  [sideWallMat, darkInsideMat, cardboardEdgeMat, darkInsideMat, cardboardEdgeMat, cardboardEdgeMat]
+);
+rightWall.position.set(trayW / 2 - wallT / 2, trayH / 2, 0);
+rightWall.castShadow = true;
+rightWall.receiveShadow = true;
+displayGroup.add(rightWall);
+
+const divider = new THREE.Mesh(new THREE.BoxGeometry(0.045, trayH * 0.92, trayD - wallT * 2), cardboardEdgeMat);
+divider.position.set(0, trayH * 0.46, 0);
+displayGroup.add(divider);
+
+// Perforated POP-UP DIE-CUT DISPLAY HEADER
+const headerW = trayW - 0.04;
+const headerH = 1.72;
+const headerMat = new THREE.MeshPhysicalMaterial({
+  map: tDispHeader,
+  transparent: true,
+  alphaTest: 0.2,
+  side: THREE.DoubleSide,
+  roughness: 0.20,
+  metalness: 0.20,
+  clearcoat: 0.68
+});
+const headerMesh = new THREE.Mesh(new THREE.PlaneGeometry(headerW, headerH), headerMat);
+headerMesh.position.set(0, backWallH + headerH / 2 - 0.08, -trayD / 2 + wallT + 0.01);
+headerMesh.rotation.x = -0.04;
+headerMesh.castShadow = true;
+displayGroup.add(headerMesh);
+
+// 2 UPRIGHT COLUMNS OF 12 VISIBLE FOIL BOOSTER PACKS (24 PACKS TOTAL)
+const packTextures = [tPack1, tPack2, tPack3, tPack4];
+const colXs = [-0.65, 0.65];
+const zStart = trayD / 2 - wallT - 0.13;
+const zStep = 0.188;
+for (let c = 0; c < 2; c++) {
+  for (let i = 0; i < 12; i++) {
+    const tex = packTextures[(i + c * 2) % 4];
+    const pk = makeBoosterPack(tex);
+    const jitterX = Math.sin(i * 2.1 + c) * 0.012;
+    pk.position.set(colXs[c] + jitterX, wallT + 2.08 / 2 + 0.02, zStart - i * zStep);
+    pk.rotation.x = -0.035 + i * 0.002;
+    displayGroup.add(pk);
+  }
+}
+
+displayGroup.scale.set(1.16, 1.16, 1.16);
+displayGroup.position.set(0.0, REAR_Y, -2.35);
+displayGroup.rotation.y = 0.22;
+scene.add(displayGroup);
+
+// =========================================================================
+// 2. TALL 2-DECK TCG RIGID SLIPCASE (LEFT — ZERO BOARD-GAME BOX!)
+// =========================================================================
+const slipW = 1.82, slipH = 2.34, slipD = 0.88;
+const slipFrontMat = new THREE.MeshPhysicalMaterial({ map: tSlipFront, roughness: 0.22, metalness: 0.18, clearcoat: 0.68 });
+const slipSideMat = new THREE.MeshPhysicalMaterial({ map: tStart1S, roughness: 0.25, metalness: 0.20, clearcoat: 0.55 });
+const slipTopMat = new THREE.MeshStandardMaterial({ color: 0x121826, roughness: 0.32, metalness: 0.25 });
+const slipcase = new THREE.Mesh(
+  new THREE.BoxGeometry(slipW, slipH, slipD),
+  [slipSideMat, slipSideMat, slipTopMat, slipTopMat, slipFrontMat, slipTopMat]
+);
+slipcase.position.set(-4.25, REAR_Y + slipH / 2, -2.05);
+slipcase.rotation.y = 0.30;
+slipcase.castShadow = true;
+slipcase.receiveShadow = true;
+scene.add(slipcase);
+
+// =========================================================================
+// 3. TWO SLIM 50-CARD STARTER DECK TUCK BOXES (RIGHT — ACCURATE SCALE)
+// =========================================================================
+const deckW = 1.28, deckH = 1.94, deckD = 0.58;
+const d1Front = new THREE.MeshPhysicalMaterial({ map: tStart1F, roughness: 0.22, metalness: 0.16, clearcoat: 0.62 });
+const d1Spine = new THREE.MeshPhysicalMaterial({ map: tStart1S, roughness: 0.24, metalness: 0.18, clearcoat: 0.52 });
+const d2Front = new THREE.MeshPhysicalMaterial({ map: tStart2F, roughness: 0.22, metalness: 0.16, clearcoat: 0.62 });
+const d2Spine = new THREE.MeshPhysicalMaterial({ map: tStart2S, roughness: 0.24, metalness: 0.18, clearcoat: 0.52 });
+
+const starter1 = new THREE.Mesh(
+  new THREE.BoxGeometry(deckW, deckH, deckD),
+  [d1Spine, d1Spine, slipTopMat, slipTopMat, d1Front, slipTopMat]
+);
+starter1.position.set(3.35, REAR_Y + deckH / 2, -1.85);
+starter1.rotation.y = -0.38;
+starter1.castShadow = true;
+starter1.receiveShadow = true;
+scene.add(starter1);
+
+const starter2 = new THREE.Mesh(
+  new THREE.BoxGeometry(deckW, deckH, deckD),
+  [d2Spine, d2Spine, slipTopMat, slipTopMat, d2Front, slipTopMat]
+);
+starter2.position.set(4.92, REAR_Y + deckH / 2, -2.15);
+starter2.rotation.y = -0.44;
+starter2.castShadow = true;
+starter2.receiveShadow = true;
+scene.add(starter2);
+
+// =========================================================================
+// 4. FOUR PILLOWED FOIL BOOSTER PACKS (CLEAN FOREGROUND ROW — ZERO OVERLAP!)
+// =========================================================================
+const fgPositions = [
+  { x: -3.15, z: 3.45, ry:  0.16, tex: tPack1 },
+  { x: -1.05, z: 3.65, ry:  0.05, tex: tPack2 },
+  { x:  1.05, z: 3.65, ry: -0.05, tex: tPack3 },
+  { x:  3.15, z: 3.45, ry: -0.16, tex: tPack4 },
+];
+for (const fp of fgPositions) {
+  const pk = makeBoosterPack(fp.tex);
+  pk.scale.set(0.92, 0.92, 1.15);
+  // Reclined at a crisp 56-degree studio display angle in front so ZERO rear SKU text is blocked and foil pillows gleam!
+  pk.position.set(fp.x, 0.56, fp.z);
+  pk.rotation.y = fp.ry;
+  pk.rotation.x = -0.98;
+  scene.add(pk);
+}
+
+renderer.render(scene, camera);
+window.__RENDER_DONE__ = true;
+</script>
+</body>
+</html>
