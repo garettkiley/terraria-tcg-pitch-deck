@@ -764,15 +764,18 @@ html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,h
 </div>
 <script id="tr-track-js">
 (function(){
-  /* Email entry gate + visit tracking: entered email and time, open time, active time on page, link tag (?r=), max scroll, sections viewed, device. */
+  /* Email entry gate + visit tracking: entered email and time, open time, active time on page, link tag (?r=), max scroll, sections viewed, device. Events are sealed with the WWE collector public key and posted to the persistent Google Form. */
   try{
-  var ENDPOINT='https://ntfy.adminforge.de/rag-terraria-7e59be4ffdebc29633ac9b4c5cd1d4e4', HEARTBEAT_MS=30000;
-  var KEY_EMAIL='tr_email', KEY_EMAIL_AT='tr_email_at', KEY_BROWSER='tr_browser';
+  var PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtX7870+SKqlvlIOGNsOy6FggVmNcJK/i43K1mXQWDiow+jH7az1hV75Ef6QLBbpd+SjnTOZDwgloIXTBjDIM6zpLo14wmosfP5WU6TcuL4LDKwrzaTPqw/Qd+3jyhQhSqvVeWIAyqHuqbyubOVn7EPqWmJ4lfZN+w2JjzyvaC2DnWdhDHv7vRSRMdIwejjLzAq5pXSSZREYRNqNKIFTjYErl+kjm9BN7v3RCOc/0tWYzpm4HAEsXqMnHLk0xL1ceIaSpk8JzKbhJIiHCyQM2xt/2oLGqSoZ9A8HhNHbpDCVVt/z74awmY+tEt6eNYTSsi3mcAMCDEG+euHjyHA42DwIDAQAB';
+  var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSerH9TJMAbpmtCKnDBHps0cnnRdG-SYGaHZzHLEgR3hteR7jw/formResponse', FIELD='entry.931489162', HEARTBEAT_MS=60000;
+  var KEY_EMAIL='tr_email', KEY_EMAIL_AT='tr_email_at', KEY_BROWSER='tr_browser', KEY_NAME='tr_name';
   var root=document.documentElement, gate=document.getElementById('tr-gate');
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
   function uuid(){try{return crypto.randomUUID();}catch(e){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
+  function b64(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+  function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
   function valid(e){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(e);}
-  var email=ls(KEY_EMAIL)||'', emailAt=ls(KEY_EMAIL_AT)||'', returning=!!email, enteredNow=false;
+  var email=ls(KEY_EMAIL)||'', emailAt=ls(KEY_EMAIL_AT)||'', visitorName=(ls(KEY_NAME)||'').trim(), returning=!!email, enteredNow=false;
   if(email&&!valid(email)){email='';returning=false;}
   var browser=ls(KEY_BROWSER)||'';
   if(!browser){browser=uuid();ls(KEY_BROWSER,browser);}
@@ -782,17 +785,19 @@ html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,h
   else{try{sessionStorage.setItem('tr_tag',tag);}catch(e){}}
   var pageOpenedAt=new Date().toISOString();
   var vid=uuid(), openedAt=null, openedMs=0;
-  var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, maxScroll=0;
+  var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, maxScroll=0, sealed=null, enc=null;
   var LABELS={top:'Hero / cover',opportunity:'The opportunity',proposal:'The proposal',cards:'Cards',vol1:'Vol. 1 treatments',gameplay:'Gameplay',products:'Products',synergy:'Physical + Digital',gtm:'Go-To-Market',roadmap:'Roadmap','track-record':'Team',contact:'Contact'};
-  function beacon(body){
-    try{return !!(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,new Blob([body],{type:'text/plain'})));}catch(e){return false;}
-  }
-  function post(body,preferBeacon){
+  var cryptoReady=(function(){try{if(!(window.crypto&&crypto.subtle))return Promise.resolve();
+    return crypto.subtle.importKey('spki',unb64(PK),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){
+      return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']).then(function(k){
+        return crypto.subtle.exportKey('raw',k).then(function(raw){return crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);}).then(function(wk){enc={k:k,wk:b64(wk)};});});}).catch(function(){});}catch(e){return Promise.resolve();}})();
+  function seal(o){if(!enc)return Promise.reject(new Error('no crypto'));var iv=crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},enc.k,new TextEncoder().encode(JSON.stringify(o))).then(function(ct){return 'v1.'+enc.wk+'.'+b64(iv)+'.'+b64(ct);});}
+  function post(body){
     if(!body)return;
-    if(preferBeacon&&beacon(body))return;
-    try{
-      fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors',headers:{'Content-Type':'text/plain'}}).catch(function(){beacon(body);});
-    }catch(e){beacon(body);}
+    var fb=FIELD+'='+encodeURIComponent(body);
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,new Blob([fb],{type:'application/x-www-form-urlencoded'})))return;}catch(e){}
+    try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fb});}catch(e){}
   }
   function setupSections(){
     Object.keys(LABELS).forEach(function(id){var el=document.getElementById(id);if(el){sections.push({label:LABELS[id],el:el});spent[LABELS[id]]=0;}});
@@ -817,31 +822,41 @@ html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,h
   function payload(kind){
     var secs={};Object.keys(spent).forEach(function(k){if(spent[k]>=1)secs[k]=Math.round(spent[k]);});
     var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-    return {kind:kind,deck:'terraria-tcg-pitch',visit_id:vid,browser_id:browser,email:email,email_entered_at:emailAt||openedAt,entered_now:enteredNow,returning:returning,tag:tag,
+    var ev={kind:kind,deck:'terraria-tcg-pitch-deck',visit_id:vid,browser_id:browser,email:email,email_entered_at:emailAt||openedAt,entered_now:enteredNow,returning:returning,tag:tag,r:tag,
       page_opened_at:pageOpenedAt,opened_at:openedAt,sent_at:new Date().toISOString(),
       active_seconds:Math.round(totalActive),elapsed_seconds:openedMs?Math.round((Date.now()-openedMs)/1000):0,sections:secs,max_scroll_pct:maxScroll,
       user_agent:navigator.userAgent.slice(0,250),referrer:(document.referrer||'').slice(0,200),screen:screen.width+'x'+screen.height,
       viewport:window.innerWidth+'x'+window.innerHeight,lang:navigator.language||'',tz:tz,page:location.pathname};
+    if(visitorName)ev.name=visitorName;
+    return ev;
   }
-  function send(kind,force,preferBeacon){
+  function send(kind,force){
     if(!email||locked)return;
     tick();
     var a=Math.round(totalActive);
     if(!force&&a===lastSentActive)return;
     lastSentActive=a;
-    post(JSON.stringify(payload(kind)),preferBeacon);
+    var p=payload(kind);
+    cryptoReady.then(function(){return seal(p);}).then(function(b){post(b);}).catch(function(){});
+  }
+  function refreshSnapshot(){
+    if(!email||locked||!enc)return;
+    tick();
+    seal(payload('close')).then(function(b){sealed={body:b,active:Math.round(totalActive)};}).catch(function(){});
   }
   var lastHide=0;
   function onHide(){
     if(!email||locked)return;
     var nowMs=Date.now(); if(nowMs-lastHide<1500)return; lastHide=nowMs;
-    send('hidden',true,true);
+    tick();
+    if(sealed&&sealed.active!==lastSentActive){post(sealed.body);lastSentActive=sealed.active;}
+    send('hidden',true);
   }
   function unlock(em){
     email=em; locked=false; gate.hidden=true; root.classList.remove('tr-locked');
     openedAt=new Date().toISOString(); openedMs=Date.now(); lastTick=performance.now();
     if(!emailAt){emailAt=openedAt;}
-    send('open',true);
+    cryptoReady.then(function(){send('open',true);refreshSnapshot();});
   }
   function lock(){locked=true;gate.hidden=false;root.classList.add('tr-locked');setTimeout(function(){try{var i=gate.querySelector('input[type=email]');if(i)i.focus({preventScroll:true});}catch(e){}},50);}
   function init(){
@@ -860,6 +875,7 @@ html.tr-locked body>header,html.tr-locked body>nav,html.tr-locked body>section,h
       });
       if(email)unlock(email); else lock();
       setInterval(tick,1000);
+      setInterval(refreshSnapshot,5000);
       setInterval(function(){if(document.visibilityState==='visible')send('heartbeat');},HEARTBEAT_MS);
       document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();else{if(!locked)lastTick=performance.now();lastHide=0;}});
       window.addEventListener('pagehide',onHide);
